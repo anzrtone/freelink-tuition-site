@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Interest inbox (team) — FreeLink Tuition</title>
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/admin.css">
+<link rel="stylesheet" href="/assets/css/pages/admin-inbox.css">
+</head>
+<body>
+
+<site-header></site-header>
+
+<main id="main" class="admin-page">
+  <div class="wrap">
+    <!-- TODO(owner): reading post_interests needs authentication plus row-level security (only signed-in team
+         members may read tutor names and phone numbers). Until then this page reads mock data only and makes no
+         Supabase request in live mode. Not linked from the site navigation. -->
+    <div class="teamnote">Team view · mock data only for now. Needs a login and row-level security before it reads the live inbox.</div>
+    <div class="eyebrow">Interest inbox</div>
+    <h1>Who wants which tuition. <span class="hand">at a glance.</span></h1>
+    <p class="lede">Every “I’m interested” lands here under its tuition. Call the tutor, confirm with the guardian, then mark the match. The board stamps it for everyone to see.</p>
+    <div class="notice" id="liveNotice" hidden><b>Live inbox not connected.</b> This page does not read <code>post_interests</code> from Supabase yet. Open it on localhost or with <code>?mock=1</code> to see the demo inbox.</div>
+    <div class="inbox" id="inboxList"></div>
+  </div>
+</main>
+
+<site-footer></site-footer>
+
+<script type="module" src="/assets/js/pages/admin-inbox.js"></script>
+</body>
+</html>

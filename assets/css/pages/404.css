@@ -1,0 +1,5 @@
+.notfound{padding-top:var(--s-7);padding-bottom:var(--s-8);min-height:60vh}
+.notfound h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08}
+.notfound h1 .hand{color:var(--stamp-red);font-size:1.1em}
+.notfound .lede{margin:16px 0 28px;color:var(--ink-soft);max-width:52ch}
+.links{display:flex;gap:12px;flex-wrap:wrap}
