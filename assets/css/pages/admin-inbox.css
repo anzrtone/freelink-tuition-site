@@ -13,7 +13,7 @@
 .apps tr:last-child td{border-bottom:none}
 .apps .who b{display:block}
 .apps .who small{color:var(--ink-faint)}
-.apps .who a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--brand);font-weight:600}
+.apps td a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--brand);font-weight:600}
 .apps .act{text-align:right;white-space:nowrap}
 .chosen{color:var(--ok);font-weight:700}
 .noapps{padding:14px 16px;color:var(--ink-faint);font-size:.88rem}
