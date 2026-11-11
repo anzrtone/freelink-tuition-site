@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Tuition Posts — FreeLink Tuition</title>
+<meta name="description" content="Every request a guardian submits shows up here. Tutors can browse and mark interest. FreeLink follows up to confirm the match.">
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/posts.css">
+</head>
+<body>
+
+<site-header current="posts"></site-header>
+
+<main id="main" class="ruled margined board-page">
+  <div class="wrap">
+    <div class="eyebrow">The noticeboard</div>
+    <h1>Open tuitions. <span class="hand">no media fee.</span></h1>
+    <p class="lede">Every request a guardian submits shows up here. Tutors can browse and mark interest. FreeLink follows up to confirm the match. You keep every taka you earn.</p>
+
+    <div class="stats" id="stats" hidden>
+      <div class="stat"><b id="sOpen">0</b><small>open tuitions right now</small></div>
+      <div class="stat"><b id="sMatched">0</b><small>tutors matched</small></div>
+      <div class="stat saved" id="sSavedBox" hidden><b id="sSaved">Tk 0</b><small>kept by tutors vs. a 50% media fee</small></div>
+    </div>
+
+    <form class="filters" id="filters" role="search" aria-label="Filter tuition posts" onsubmit="return false">
+      <div class="f search"><label for="q">Search</label><input id="q" type="search" placeholder="Subject, grade, area or code"></div>
+      <div class="f" id="fAreaBox" hidden><label for="fArea">Area</label><select id="fArea"><option value="">All areas</option></select></div>
+      <div class="f" id="fCurBox" hidden><label for="fCur">Curriculum</label><select id="fCur"><option value="">All</option></select></div>
+      <div class="f" id="fFeeBox" hidden><label for="fFee">Minimum salary</label>
+        <select id="fFee"><option value="0">Any</option><option value="4000">Tk 4,000+</option><option value="6000">Tk 6,000+</option><option value="8000">Tk 8,000+</option><option value="10000">Tk 10,000+</option></select></div>
+      <label class="chk"><input type="checkbox" id="fMatched" checked> Show matched</label>
+    </form>
+
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="board" id="boardGrid"><p class="board-msg">Loading open posts...</p></div>
+  </div>
+</main>
+
+<site-footer></site-footer>
+
+<dialog id="applyDlg" aria-labelledby="applyTitle"><div class="dlg" id="applyBody"></div></dialog>
+
+<script type="module" src="/assets/js/pages/posts.js"></script>
+</body>
+</html>
