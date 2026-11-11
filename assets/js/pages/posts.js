@@ -2,7 +2,7 @@ import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
 import { isMock } from '../mode.js';
-import { $, esc, tk, ago } from '../lib/format.js';
+import { $, esc, tk, ago, slug } from '../lib/format.js';
 import { loadPosts } from '../lib/posts.js';
 import { submitInterest } from '../lib/interests.js';
 import { whatsappLink } from '../lib/registration-form.js';
@@ -19,7 +19,7 @@ const STATUS_LABEL = { available: 'Available', matched: 'Matched', unavailable: 
 function fillSelect(boxId, selectId, options, current, allLabel) {
   const box = $(boxId), sel = $(selectId);
   box.hidden = options.length === 0;                     // hide filters the data can't support
-  sel.innerHTML = `<option value="">${allLabel}</option>` + options.map((o) => `<option>${esc(o)}</option>`).join('');
+  sel.innerHTML = `<option value="">${allLabel}</option>` + options.map((o) => `<option value="${esc(slug(o))}">${esc(o)}</option>`).join('');
   sel.value = matchOption(options, current);
 }
 

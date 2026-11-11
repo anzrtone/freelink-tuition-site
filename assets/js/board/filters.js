@@ -48,9 +48,10 @@ export function optionsFor(posts, field) {
   return Array.from(new Set(posts.map((p) => p[field]).filter(Boolean))).sort((a, b) => a.localeCompare(b));
 }
 
-/** Pick the option matching a (possibly partial) URL value. */
+/** Pick the option matching a (possibly partial) URL value; returns that option's slug (its <option value>). */
 export function matchOption(options, param) {
   if (!param) return '';
   const exact = options.find((o) => slug(o) === slug(param));
-  return exact || options.find((o) => slug(o).includes(slug(param))) || '';
+  const hit = exact || options.find((o) => slug(o).includes(slug(param)));
+  return hit ? slug(hit) : '';
 }
