@@ -4,393 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeLink Tuition — Zero Commission Tutor Matching in Bangladesh</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap');
-
-  :root{
-    --paper: #F1ECDD;
-    --paper-dark: #E8E1CC;
-    --ink: #14243F;
-    --ink-soft: #4B5768;
-    --brand: #2258D3;
-    --brand-dark: #163B8E;
-    --rule-blue: #7C93B8;
-    --rule-blue-strong: #2258D3;
-    --margin-red: #B23A2E;
-    --stamp-red: #C0392B;
-    --chalk: #0E1E3B;
-    --chalk-line: #26407A;
-    --chalk-text: #ECEFF6;
-    --highlight: #6FA8FF;
-    --radius: 4px;
-    --max: 1120px;
-  }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Inter', sans-serif;
-    color:var(--ink);
-    background:var(--paper);
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    letter-spacing:-0.01em;
-    color:var(--ink);
-  }
-  .hand{
-    font-family:'Caveat', cursive;
-    font-weight:700;
-  }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
-  ul{list-style:none;}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
-  }
-
-  /* ---------- ruled paper texture ---------- */
-  .ruled{
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 35px,
-      rgba(76,111,165,0.28) 36px
-    );
-    position:relative;
-  }
-  .ruled.margined{ padding-left:56px; }
-  .ruled.margined::before{
-    content:"";
-    position:absolute;
-    top:0; bottom:0; left:40px;
-    width:2px;
-    background:rgba(178,58,46,0.55);
-  }
-  @media (max-width:720px){
-    .ruled.margined{ padding-left:34px; }
-    .ruled.margined::before{ left:22px; }
-  }
-
-  /* ---------- nav: notebook tabs ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:var(--paper);
-    border-bottom:2px solid var(--ink);
-  }
-  .navrow{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px 28px;
-    max-width:var(--max); margin:0 auto;
-    gap:20px;
-  }
-  .brand{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700; font-size:1.25rem;
-    display:flex; align-items:baseline; gap:8px;
-  }
-  .brand .tag{
-    font-family:'Inter', sans-serif; font-weight:600; font-size:0.62rem;
-    text-transform:uppercase; letter-spacing:0.12em;
-    color:var(--stamp-red);
-    border:1.5px solid var(--stamp-red);
-    border-radius:20px; padding:3px 9px;
-  }
-  .brand-logo{ height:38px; width:auto; display:block; }
-  nav.pages{ display:flex; gap:6px; flex-wrap:wrap; }
-  nav.pages a{
-    font-size:0.85rem; font-weight:600;
-    padding:8px 14px;
-    border:1.5px solid var(--ink);
-    border-bottom:none;
-    border-radius:8px 8px 0 0;
-    background:var(--paper-dark);
-    display:flex; gap:6px; align-items:baseline;
-    transition:background 0.15s ease, transform 0.15s ease;
-  }
-  nav.pages a .num{ color:var(--stamp-red); font-size:0.72rem; }
-  nav.pages a:hover{ background:var(--highlight); transform:translateY(-2px); }
-  .navcta{
-    font-size:0.82rem; font-weight:700;
-    background:var(--brand); color:var(--paper);
-    padding:10px 16px; border-radius:6px;
-    white-space:nowrap;
-  }
-  .navcta:hover{ background:var(--stamp-red); }
-  @media (max-width:860px){
-    nav.pages{ display:none; }
-  }
-
-  /* ---------- hero ---------- */
-  .hero{ padding:72px 0 90px; }
-  .hero-grid{
-    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;
-  }
-  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
-
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;
-    color:var(--rule-blue-strong);
-    margin-bottom:18px;
-  }
-  .eyebrow::before{ content:"—"; color:var(--stamp-red); }
-
-  h1.headline{
-    font-size:clamp(2.4rem, 5vw, 3.6rem);
-    line-height:1.06;
-  }
-  h1.headline .strike{
-    color:var(--ink-soft);
-    text-decoration: line-through;
-    text-decoration-color: var(--margin-red);
-    text-decoration-thickness: 3px;
-    text-decoration-skip-ink: none;
-  }
-  h1.headline .corrected{
-    color:var(--stamp-red);
-    font-family:'Caveat', cursive;
-    font-weight:700;
-    font-size:1.15em;
-    margin-left:10px;
-  }
-
-  .hero p.lede{
-    margin-top:22px; max-width:52ch;
-    font-size:1.08rem; color:var(--ink-soft);
-  }
-  .hero-ctas{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
-  .btn{
-    display:inline-block; padding:14px 24px; border-radius:6px;
-    font-weight:700; font-size:0.95rem; border:2px solid var(--ink);
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn-primary{ background:var(--brand); color:var(--paper); border-color:var(--brand-dark); }
-  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--stamp-red); background:var(--brand-dark); }
-  .btn-ghost{ background:transparent; color:var(--ink); }
-  .btn-ghost:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); }
-
-  .hero-note{
-    margin-top:26px; font-size:0.85rem; color:var(--ink-soft);
-    display:flex; align-items:center; gap:8px;
-  }
-  .hero-note .check{ color:var(--stamp-red); font-weight:700; }
-
-  /* stamp */
-  .stamp-panel{ position:relative; padding-top:8px; }
-  .stamp{
-    width:220px; height:220px; border-radius:50%;
-    border:5px solid var(--stamp-red);
-    color:var(--stamp-red);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; margin:0 auto;
-    transform:rotate(-9deg);
-    font-family:'Space Grotesk', sans-serif;
-    position:relative;
-    animation:stampIn 0.6s cubic-bezier(.2,1.4,.4,1) 0.15s both;
-  }
-  .stamp::before, .stamp::after{
-    content:""; position:absolute; border-radius:50%; border:1.5px solid var(--stamp-red);
-  }
-  .stamp::before{ inset:10px; }
-  .stamp .big{ font-size:2.3rem; font-weight:700; line-height:1; }
-  .stamp .small{ font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-top:6px; max-width:130px; }
-  @keyframes stampIn{
-    0%{ opacity:0; transform:rotate(-9deg) scale(1.6); }
-    100%{ opacity:1; transform:rotate(-9deg) scale(1); }
-  }
-
-  .grade-row{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:32px;
-  }
-  .grade{
-    background:var(--paper-dark); border:1.5px solid var(--ink);
-    border-radius:8px; padding:14px 16px;
-  }
-  .grade .num{ font-family:'Space Grotesk', sans-serif; font-size:1.5rem; font-weight:700; }
-  .grade .label{ font-size:0.76rem; color:var(--ink-soft); margin-top:2px; }
-
-  /* ---------- section shell ---------- */
-  section{ padding:70px 0; }
-  .section-head{ max-width:60ch; margin-bottom:44px; }
-  .section-head .eyebrow::before{ content:"—"; }
-  .section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.3rem); margin-top:8px; }
-  .section-head p{ margin-top:14px; color:var(--ink-soft); font-size:1.02rem; }
-
-  /* ---------- how it works: workbook exercises ---------- */
-  .exercises{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
-  }
-  @media (max-width:820px){ .exercises{ grid-template-columns:1fr; } }
-  .exercise{
-    background:var(--paper-dark);
-    border:1.5px solid var(--ink);
-    border-radius:10px;
-    padding:26px 24px;
-    position:relative;
-  }
-  .exercise .qnum{
-    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:0.9rem;
-    color:var(--stamp-red);
-    margin-bottom:10px;
-  }
-  .exercise h3{ font-size:1.15rem; margin-bottom:8px; }
-  .exercise p{ color:var(--ink-soft); font-size:0.95rem; }
-  .exercise::after{
-    content:"✓";
-    position:absolute; top:18px; right:20px;
-    color:var(--stamp-red); font-weight:700; font-size:1.3rem;
-    font-family:'Caveat', cursive;
-  }
-
-  /* ---------- why us: chalkboard checklist ---------- */
-  .chalkboard{ background:var(--chalk); color:var(--chalk-text); }
-  .chalkboard .eyebrow{ color:var(--highlight); }
-  .chalkboard .eyebrow::before{ color:var(--highlight); }
-  .chalkboard .section-head h2{ color:var(--chalk-text); }
-  .chalkboard .section-head p{ color:#B9C3DE; }
-  .checklist{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
-    background:var(--chalk-line);
-    border:1px solid var(--chalk-line);
-    border-radius:10px; overflow:hidden;
-  }
-  @media (max-width:720px){ .checklist{ grid-template-columns:1fr; } }
-  .check-item{
-    background:var(--chalk);
-    padding:24px 26px;
-    display:flex; gap:16px; align-items:flex-start;
-  }
-  .check-item .mark{
-    font-family:'Caveat', cursive; font-weight:700; font-size:1.8rem;
-    color:var(--highlight); line-height:1;
-  }
-  .check-item h3{ color:var(--chalk-text); font-size:1.05rem; margin-bottom:5px; }
-  .check-item p{ color:#B9C3DE; font-size:0.9rem; }
-
-  /* ---------- open posts noticeboard ---------- */
-  .posts-list{ display:flex; flex-direction:column; gap:16px; }
-  .post-card{
-    border:1.5px solid var(--ink); border-radius:10px;
-    padding:22px 24px; background:var(--paper-dark);
-    display:flex; flex-direction:column; gap:10px;
-  }
-  .post-image{
-    width:100%; max-width:340px; border-radius:8px;
-    border:1.5px solid var(--ink); margin-bottom:4px;
-  }
-  .post-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-  .post-status{
-    font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;
-    border-radius:20px; padding:4px 12px; white-space:nowrap;
-  }
-  .post-status.available{ background:var(--brand); color:var(--paper); }
-  .post-status.matched{ background:var(--chalk); color:var(--chalk-text); }
-  .post-status.unavailable{ background:transparent; color:var(--ink-soft); border:1.5px solid var(--ink-soft); }
-  .post-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.15rem; }
-  .post-meta{ display:flex; flex-wrap:wrap; gap:8px 18px; font-size:0.88rem; color:var(--ink-soft); }
-  .post-meta span b{ color:var(--ink); font-weight:600; }
-  .post-notes{ font-size:0.9rem; color:var(--ink-soft); }
-  .post-bottom{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:4px; }
-  .post-interest-count{ font-size:0.82rem; color:var(--ink-soft); }
-  .post-interest-form{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .post-interest-form input{
-    padding:8px 10px; border:1.5px solid var(--rule-blue); border-radius:6px;
-    font-family:'Inter', sans-serif; font-size:0.85rem; background:var(--paper);
-  }
-  .post-interest-form .btn{ padding:9px 16px; font-size:0.85rem; }
-
-  /* ---------- join: two tabs ---------- */
-  .join-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  @media (max-width:720px){ .join-grid{ grid-template-columns:1fr; } }
-  .join-card{
-    border:2px solid var(--ink); border-radius:12px;
-    padding:32px 28px; background:var(--paper-dark);
-    display:flex; flex-direction:column; gap:14px;
-  }
-  .join-card .tab-label{
-    font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;
-    color:var(--stamp-red); background:var(--paper);
-    border:1.5px solid var(--stamp-red); border-radius:20px;
-    padding:4px 10px; width:fit-content;
-  }
-  .join-card h3{ font-size:1.4rem; }
-  .join-card p{ color:var(--ink-soft); font-size:0.95rem; }
-  .join-card .btn{ margin-top:4px; width:fit-content; }
-  .join-form{ display:flex; flex-direction:column; gap:14px; margin-top:6px; }
-  .field label{
-    display:block; font-size:0.78rem; font-weight:600; color:var(--ink-soft);
-    text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;
-  }
-  .field input, .field select, .field textarea{
-    width:100%; padding:10px 4px; font-family:'Inter', sans-serif; font-size:0.95rem;
-    background:transparent; border:none; border-bottom:2px solid var(--rule-blue);
-    color:var(--ink); outline:none; resize:none;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{ border-bottom-color:var(--brand); }
-  .field input::placeholder, .field textarea::placeholder{ color:#9AA3B5; }
-  .form-note{ font-size:0.82rem; color:var(--ink-soft); }
-  .honey{ position:absolute; left:-9999px; opacity:0; height:0; width:0; }
-
-
-  /* ---------- footer ---------- */
-  footer{
-    background:var(--ink); color:var(--paper);
-    padding:56px 0 30px;
-  }
-  .foot-grid{
-    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px;
-  }
-  @media (max-width:720px){ .foot-grid{ grid-template-columns:1fr; gap:30px; } }
-  footer h4{
-    font-family:'Space Grotesk', sans-serif; font-size:1.05rem; margin-bottom:14px;
-  }
-  footer p, footer li{ color:#C7CCD8; font-size:0.92rem; }
-  footer .brand-line{
-    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.3rem; color:var(--paper);
-    margin-bottom:10px;
-  }
-  footer ul li{ margin-bottom:8px; }
-  footer a:hover{ color:var(--highlight); }
-  .foot-bottom{
-    margin-top:44px; padding-top:22px; border-top:1px solid #3A4358;
-    font-size:0.82rem; color:#8891A5;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }
-
-  /* ---------- reveal on scroll ---------- */
-  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.5s ease, transform 0.5s ease; }
-  .reveal.visible{ opacity:1; transform:translateY(0); }
-
-  a:focus-visible, .btn:focus-visible, nav.pages a:focus-visible{
-    outline:3px solid var(--rule-blue-strong); outline-offset:2px;
-  }
-</style>
+<meta name="description" content="FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. No media fee, no commission, no middleman taking a cut.">
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/home.css">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-<header>
-  <div class="navrow">
-    <div class="brand"><img src="freelink-logo.png" alt="FreeLink Tuition" class="brand-logo"> <span class="tag">0% commission</span></div>
-    <nav class="pages">
-      <a href="#home"><span class="num">01</span>Home</a>
-      <a href="#how"><span class="num">02</span>How it works</a>
-      <a href="#why"><span class="num">03</span>Why us</a>
-      <a href="#posts"><span class="num">04</span>Posts</a>
-      <a href="#join"><span class="num">05</span>Join</a>
-      <a href="#contact"><span class="num">06</span>Contact</a>
-    </nav>
-    <a class="navcta" href="#join">Get started</a>
-  </div>
-</header>
+<site-header current="home"></site-header>
+
+<main id="main">
 
 <section id="home" class="hero ruled margined">
-  <div class="wrap" style="padding-left:0;">
+  <div class="wrap">
     <div class="hero-grid">
       <div>
         <div class="eyebrow">By a student, for students</div>
@@ -401,8 +31,8 @@
         </h1>
         <p class="lede">FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. No media fee, no commission, no middleman taking a cut. You talk to your tutor. Your tutor keeps what they earn.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#join">Find a tutor</a>
-          <a class="btn btn-ghost" href="#join">Become a tutor</a>
+          <a class="btn btn-primary" href="/join/guardian/">Find a tutor</a>
+          <a class="btn btn-ghost" href="/join/tutor/">Become a tutor</a>
         </div>
         <div class="hero-note"><span class="check">✓</span> Free to join. Free to browse. Always zero commission.</div>
       </div>
@@ -474,9 +104,7 @@
       <div class="eyebrow">The noticeboard</div>
       <h2>Open tuition posts</h2>
       <p>Every request a guardian submits shows up here. Tutors can browse and mark interest. FreeLink follows up to confirm the match.</p>
-    </div>
-    <div id="posts-list" class="posts-list">
-      <p style="color:var(--ink-soft);">Loading open posts...</p>
+      <p><a class="btn btn-primary posts-cta" href="/posts/">See the open posts</a></p>
     </div>
   </div>
 </section>
@@ -489,226 +117,27 @@
       <p>Join the guardians and student tutors already connected through FreeLink Tuition.</p>
     </div>
     <div class="join-grid">
-      <div class="join-card reveal">
+      <div class="card join-card reveal">
         <div class="tab-label">For guardians</div>
         <h3>Find a tutor</h3>
         <p>Search by subject, area, and budget, then reach out directly. No fee, ever.</p>
-
-        <form class="join-form" data-role="guardian" action="https://script.google.com/macros/s/AKfycbxQMyeqhErZ4hwABj4x_aTUUJq0LSzQXeHpv9CtuSLw1DTo609WglekyIo3VnLOdgHgyQ/exec" method="POST" target="hidden_iframe">
-          <input type="hidden" name="form" value="guardian">
-          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
-          <div class="field"><label for="g-name">Your name</label><input id="g-name" type="text" name="Name" placeholder="e.g. Rahima Begum" required></div>
-          <div class="field"><label for="g-phone">Phone number</label><input id="g-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
-          <div class="field"><label for="g-nid">NID or passport number</label><input id="g-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
-          <div class="field"><label for="g-address">Exact address</label><input id="g-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Mirpur, Dhaka" required></div>
-          <div class="field"><label for="g-subject">Subject(s) needed</label><input id="g-subject" type="text" name="Subjects needed" placeholder="e.g. Class 9 Math, Physics" required></div>
-          <div class="field"><label for="g-curriculum">Curriculum</label><input id="g-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
-          <div class="field"><label for="g-grade">Grade</label><input id="g-grade" type="text" name="Grade" placeholder="e.g. Class 9"></div>
-          <div class="field"><label for="g-institution">Institution name</label><input id="g-institution" type="text" name="Institution name" placeholder="e.g. Viqarunnisa Noon School"></div>
-          <div class="field"><label for="g-budget">Budget</label><input id="g-budget" type="text" name="Budget" placeholder="e.g. 3000 to 5000 taka per month"></div>
-          <div class="field"><label for="g-start">Preferred start date</label><input id="g-start" type="text" name="Preferred start date" placeholder="e.g. Within this week, or a date"></div>
-          <div class="field"><label for="g-notes">Notes</label><textarea id="g-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
-          <button class="btn btn-primary" type="submit">Register as a guardian</button>
-        </form>
+        <a class="btn btn-primary" href="/join/guardian/">Register as a guardian</a>
       </div>
-      <div class="join-card reveal">
+      <div class="card join-card reveal">
         <div class="tab-label">For tutors</div>
         <h3>Become a tutor</h3>
         <p>List what you teach and where. Keep every taka you earn from your students.</p>
-
-        <form class="join-form" data-role="tutor" action="https://script.google.com/macros/s/AKfycbxQMyeqhErZ4hwABj4x_aTUUJq0LSzQXeHpv9CtuSLw1DTo609WglekyIo3VnLOdgHgyQ/exec" method="POST" target="hidden_iframe">
-          <input type="hidden" name="form" value="tutor">
-          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
-          <div class="field"><label for="t-name">Your name</label><input id="t-name" type="text" name="Name" placeholder="e.g. Arif Hasan" required></div>
-          <div class="field"><label for="t-phone">Phone number</label><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
-          <div class="field"><label for="t-nid">NID or passport number</label><input id="t-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
-          <div class="field"><label for="t-subject">Subject(s) you teach</label><input id="t-subject" type="text" name="Subjects taught" placeholder="e.g. English, Chemistry" required></div>
-          <div class="field"><label for="t-address">Exact address</label><input id="t-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Chittagong" required></div>
-          <div class="field"><label for="t-curriculum">Curriculum</label><input id="t-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
-          <div class="field"><label for="t-school">School name</label><input id="t-school" type="text" name="School name" placeholder="e.g. Chittagong Collegiate School"></div>
-          <div class="field"><label for="t-college">College name</label><input id="t-college" type="text" name="College name" placeholder="e.g. Chittagong College"></div>
-          <div class="field"><label for="t-uni">University name</label><input id="t-uni" type="text" name="University name" placeholder="e.g. Dhaka University"></div>
-          <div class="field"><label for="t-cgpa">CGPA at university/institution</label><input id="t-cgpa" type="text" name="CGPA" placeholder="e.g. 3.75 out of 4.00"></div>
-          <div class="field"><label for="t-ssc">SSC/equivalent grades</label><input id="t-ssc" type="text" name="SSC or equivalent grades" placeholder="e.g. GPA 5.00"></div>
-          <div class="field"><label for="t-hsc">HSC/equivalent grades</label><input id="t-hsc" type="text" name="HSC or equivalent grades" placeholder="e.g. GPA 4.83"></div>
-          <div class="field"><label for="t-notes">Notes</label><textarea id="t-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
-          <button class="btn btn-primary" type="submit">Register as a tutor</button>
-        </form>
+        <a class="btn btn-primary" href="/join/tutor/">Register as a tutor</a>
       </div>
     </div>
+    <p class="match-line reveal">Rather have someone do the sorting for you? <a href="/match/">Try FreeLink Match</a>.</p>
   </div>
 </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="brand-line">FreeLink Tuition</div>
-        <p>Connecting guardians with qualified student tutors across Bangladesh. By a student, for students. No media fee.</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>Dhaka, Bangladesh</li>
-          <li>freelinktuitions@gmail.com</li>
-          <li>01963774455</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Find us online</h4>
-        <ul>
-          <li><a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook page</a></li>
-          <li><a href="https://www.facebook.com/groups/580300287838586" target="_blank" rel="noopener">Facebook group</a></li>
-          <li><a href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 FreeLink Tuition. All rights reserved.</span>
-      <span>By a student, for students. No media fee.</span>
-    </div>
-  </div>
-</footer>
+</main>
 
-<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+<site-footer></site-footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  document.querySelectorAll('.join-form').forEach(form => {
-    form.addEventListener('submit', function(){
-      setTimeout(() => {
-        form.style.display = 'none';
-        const msg = document.createElement('p');
-        msg.textContent = 'Thanks! We got your registration and will be in touch soon.';
-        msg.style.fontWeight = '700';
-        msg.style.color = 'var(--brand)';
-        msg.style.marginTop = '6px';
-        form.parentNode.insertBefore(msg, form.nextSibling);
-      }, 700);
-    });
-  });
-
-  const SUPABASE_URL = 'https://aqxxhskxspopyoqudniw.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFxeHhoc2t4c3BvcHlvcXVkbml3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3NDUzNDksImV4cCI6MjEwMDMyMTM0OX0.FpdLE95boHpS4ujGAVkm8d-mWb-gYuJCV_j2EC63iw4';
-  let sbClient = null;
-  try {
-    sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  } catch(err) {
-    console.error('Supabase client failed to initialize:', err);
-  }
-
-  // Load and render the open posts noticeboard
-  async function loadPosts(){
-    const listEl = document.getElementById('posts-list');
-    if(!sbClient){ listEl.innerHTML = '<p style="color:var(--ink-soft);">Posts are temporarily unavailable.</p>'; return; }
-    const { data, error } = await sbClient.from('posts_public').select('*').limit(100);
-    if(error){
-      listEl.innerHTML = '<p style="color:var(--ink-soft);">Could not load posts right now.</p>';
-      return;
-    }
-    if(!data || data.length === 0){
-      listEl.innerHTML = '<p style="color:var(--ink-soft);">No posts yet. Guardian requests will show up here.</p>';
-      return;
-    }
-    listEl.innerHTML = '';
-    data.forEach(post => {
-      const card = document.createElement('div');
-      card.className = 'post-card reveal visible';
-
-      const statusLabel = post.status === 'available' ? 'Available' : post.status === 'matched' ? 'Matched' : 'Unavailable';
-      const when = new Date(post.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
-
-      let metaParts = [];
-      if(post.grade) metaParts.push('<span><b>Grade:</b> ' + escapeHtml(post.grade) + '</span>');
-      if(post.curriculum) metaParts.push('<span><b>Curriculum:</b> ' + escapeHtml(post.curriculum) + '</span>');
-      if(post.institution_name) metaParts.push('<span><b>Institution:</b> ' + escapeHtml(post.institution_name) + '</span>');
-      if(post.budget) metaParts.push('<span><b>Budget:</b> ' + escapeHtml(post.budget) + '</span>');
-      if(post.start_date) metaParts.push('<span><b>Start:</b> ' + escapeHtml(post.start_date) + '</span>');
-      metaParts.push('<span><b>Posted:</b> ' + when + '</span>');
-
-      card.innerHTML =
-        (post.image_url ? '<img src="' + escapeHtml(post.image_url) + '" alt="' + escapeHtml(post.subject || 'Tuition post') + '" class="post-image">' : '') +
-        '<div class="post-top">' +
-          '<div class="post-title">' + escapeHtml(post.subject || 'Tuition needed') + '</div>' +
-          '<span class="post-status ' + post.status + '">' + statusLabel + '</span>' +
-        '</div>' +
-        '<div class="post-meta">' + metaParts.join('') + '</div>' +
-        (post.notes ? '<div class="post-notes">' + escapeHtml(post.notes) + '</div>' : '') +
-        '<div class="post-bottom">' +
-          '<div class="post-interest-count">' + (post.interest_count || 0) + ' tutor' + (post.interest_count === 1 ? '' : 's') + ' interested</div>' +
-          (post.status === 'available' ? interestFormHtml(post.id) : '') +
-        '</div>';
-
-      listEl.appendChild(card);
-
-      if(post.status === 'available'){
-        wireInterestForm(card, post.id);
-      }
-    });
-  }
-
-  function interestFormHtml(postId){
-    return '<div class="post-interest-form">' +
-      '<input type="text" class="int-name" placeholder="Your name" style="width:120px;">' +
-      '<input type="tel" class="int-phone" placeholder="Your phone" style="width:130px;">' +
-      '<button type="button" class="btn btn-primary int-btn">I\'m interested</button>' +
-      '</div>';
-  }
-
-  function wireInterestForm(card, postId){
-    const btn = card.querySelector('.int-btn');
-    const nameInput = card.querySelector('.int-name');
-    const phoneInput = card.querySelector('.int-phone');
-    btn.addEventListener('click', async () => {
-      const name = nameInput.value.trim();
-      const phone = phoneInput.value.trim();
-      if(!name || !phone){ alert('Please enter your name and phone number.'); return; }
-      btn.disabled = true; btn.textContent = 'Sending...';
-
-      const { error } = await sbClient.from('post_interests').insert({ post_id: postId, tutor_name: name, tutor_phone: phone });
-      if(error){
-        alert('Something went wrong. Please try again.');
-        btn.disabled = false; btn.textContent = "I'm interested";
-        return;
-      }
-
-      // Notify via the existing email workflow too
-      const hf = document.createElement('form');
-      hf.method = 'POST';
-      hf.action = 'https://script.google.com/macros/s/AKfycbxQMyeqhErZ4hwABj4x_aTUUJq0LSzQXeHpv9CtuSLw1DTo609WglekyIo3VnLOdgHgyQ/exec';
-      hf.target = 'hidden_iframe';
-      hf.style.display = 'none';
-      const fields = { form: 'interest', 'Tutor name': name, 'Tutor phone': phone, 'Post subject': card.querySelector('.post-title').textContent, 'Post ID': postId };
-      Object.keys(fields).forEach(k => {
-        const inp = document.createElement('input');
-        inp.name = k; inp.value = fields[k];
-        hf.appendChild(inp);
-      });
-      document.body.appendChild(hf);
-      hf.submit();
-
-      btn.textContent = 'Interest sent!';
-      const countEl = card.querySelector('.post-interest-count');
-      const current = parseInt(countEl.textContent) || 0;
-      countEl.textContent = (current + 1) + ' tutor' + (current + 1 === 1 ? '' : 's') + ' interested';
-    });
-  }
-
-  function escapeHtml(str){
-    const div = document.createElement('div');
-    div.textContent = str == null ? '' : str;
-    return div.innerHTML;
-  }
-
-  loadPosts();
-</script>
-
+<script type="module" src="/assets/js/pages/home.js"></script>
 </body>
 </html>
