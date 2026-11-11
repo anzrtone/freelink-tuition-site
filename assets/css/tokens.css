@@ -1,0 +1,50 @@
+/* Design tokens: fonts, colours, spacing. Brand = the live freelinktuition.com look. */
+
+/* ---------- fonts (self-hosted, see assets/fonts/README.txt) ---------- */
+@font-face{font-family:'Space Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-500.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-600.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-700.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/inter-700.woff2') format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/caveat-700.woff2') format('woff2')}
+/* Poppins is only used by the Instagram card canvas (assets/js/board/card-canvas.js) */
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/poppins-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url('../fonts/poppins-800.woff2') format('woff2')}
+
+:root{
+  /* colours (same values as the previous index.html) */
+  --paper:#F1ECDD;
+  --paper-dark:#E8E1CC;
+  --ink:#14243F;
+  --ink-soft:#4B5768;
+  --ink-faint:#5E6A80;          /* small secondary text, passes contrast on paper */
+  --brand:#2258D3;
+  --brand-dark:#163B8E;
+  --rule-blue:#7C93B8;
+  --rule-blue-strong:#2258D3;
+  --margin-red:#B23A2E;
+  --stamp-red:#C0392B;
+  --chalk:#0E1E3B;
+  --chalk-line:#26407A;
+  --chalk-text:#ECEFF6;
+  --highlight:#6FA8FF;
+  --ok:#2F7D4F;
+  --ok-bg:#E3EEE4;
+  --white:#fff;
+
+  /* type */
+  --font-head:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-hand:'Caveat','Comic Sans MS',cursive;
+
+  /* spacing (4px scale) and shape */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
+  --radius:6px; --radius-lg:10px; --radius-xl:12px;
+  --max:1120px;
+  --gutter:16px;                /* grows on wider screens in base.css */
+  --tap:44px;                   /* minimum touch target */
+}
