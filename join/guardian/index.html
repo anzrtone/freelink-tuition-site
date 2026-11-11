@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find a Tutor — FreeLink Tuition</title>
+<meta name="description" content="Register as a guardian with FreeLink Tuition. Search by subject, area, and budget, then reach out directly. No fee, ever.">
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/join.css">
+</head>
+<body>
+
+<site-header current="join"></site-header>
+
+<main id="main">
+  <section class="join-page">
+    <div class="wrap">
+      <div class="card join-card">
+        <div class="tab-label">For guardians</div>
+        <h1>Find a tutor</h1>
+        <p>Search by subject, area, and budget, then reach out directly. No fee, ever.</p>
+
+        <form class="form join-form" data-role="guardian">
+          <input type="hidden" name="form" value="guardian">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="g-name">Your name</label><input id="g-name" type="text" name="Name" placeholder="e.g. Rahima Begum" required></div>
+          <div class="field"><label for="g-phone">Phone number</label><input id="g-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
+          <!-- TODO(owner): NID/passport number and exact address are collected in a public form. Move them out
+               (collect only after a match is agreed, over a private channel) once the owner agrees. Left as-is for now. -->
+          <div class="field"><label for="g-nid">NID or passport number</label><input id="g-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
+          <div class="field"><label for="g-address">Exact address</label><input id="g-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Mirpur, Dhaka" required></div>
+          <div class="field"><label for="g-subject">Subject(s) needed</label><input id="g-subject" type="text" name="Subjects needed" placeholder="e.g. Class 9 Math, Physics" required></div>
+          <div class="field"><label for="g-curriculum">Curriculum</label><input id="g-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
+          <div class="field"><label for="g-grade">Grade</label><input id="g-grade" type="text" name="Grade" placeholder="e.g. Class 9"></div>
+          <div class="field"><label for="g-institution">Institution name</label><input id="g-institution" type="text" name="Institution name" placeholder="e.g. Viqarunnisa Noon School"></div>
+          <div class="field"><label for="g-budget">Budget</label><input id="g-budget" type="text" name="Budget" placeholder="e.g. 3000 to 5000 taka per month"></div>
+          <div class="field"><label for="g-start">Preferred start date</label><input id="g-start" type="text" name="Preferred start date" placeholder="e.g. Within this week, or a date"></div>
+          <div class="field"><label for="g-notes">Notes</label><textarea id="g-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
+          <button class="btn btn-primary" type="submit">Register as a guardian</button>
+        </form>
+      </div>
+      <p class="other-role">Are you a tutor? <a href="/join/tutor/">Become a tutor</a>.</p>
+    </div>
+  </section>
+</main>
+
+<site-footer></site-footer>
+
+<script type="module" src="/assets/js/pages/guardian.js"></script>
+</body>
+</html>

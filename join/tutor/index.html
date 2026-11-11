@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Tutor — FreeLink Tuition</title>
+<meta name="description" content="Register as a tutor with FreeLink Tuition. List what you teach and where. Keep every taka you earn from your students.">
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/join.css">
+</head>
+<body>
+
+<site-header current="join"></site-header>
+
+<main id="main">
+  <section class="join-page">
+    <div class="wrap">
+      <div class="card join-card">
+        <div class="tab-label">For tutors</div>
+        <h1>Become a tutor</h1>
+        <p>List what you teach and where. Keep every taka you earn from your students.</p>
+
+        <form class="form join-form" data-role="tutor">
+          <input type="hidden" name="form" value="tutor">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="t-name">Your name</label><input id="t-name" type="text" name="Name" placeholder="e.g. Arif Hasan" required></div>
+          <div class="field"><label for="t-phone">Phone number</label><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
+          <!-- TODO(owner): NID/passport number and exact address are collected in a public form. Move them out
+               (collect only after a match is agreed, over a private channel) once the owner agrees. Left as-is for now. -->
+          <div class="field"><label for="t-nid">NID or passport number</label><input id="t-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
+          <div class="field"><label for="t-subject">Subject(s) you teach</label><input id="t-subject" type="text" name="Subjects taught" placeholder="e.g. English, Chemistry" required></div>
+          <div class="field"><label for="t-address">Exact address</label><input id="t-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Chittagong" required></div>
+          <div class="field"><label for="t-curriculum">Curriculum</label><input id="t-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
+          <div class="field"><label for="t-school">School name</label><input id="t-school" type="text" name="School name" placeholder="e.g. Chittagong Collegiate School"></div>
+          <div class="field"><label for="t-college">College name</label><input id="t-college" type="text" name="College name" placeholder="e.g. Chittagong College"></div>
+          <div class="field"><label for="t-uni">University name</label><input id="t-uni" type="text" name="University name" placeholder="e.g. Dhaka University"></div>
+          <div class="field"><label for="t-cgpa">CGPA at university/institution</label><input id="t-cgpa" type="text" name="CGPA" placeholder="e.g. 3.75 out of 4.00"></div>
+          <div class="field"><label for="t-ssc">SSC/equivalent grades</label><input id="t-ssc" type="text" name="SSC or equivalent grades" placeholder="e.g. GPA 5.00"></div>
+          <div class="field"><label for="t-hsc">HSC/equivalent grades</label><input id="t-hsc" type="text" name="HSC or equivalent grades" placeholder="e.g. GPA 4.83"></div>
+          <div class="field"><label for="t-notes">Notes</label><textarea id="t-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
+          <button class="btn btn-primary" type="submit">Register as a tutor</button>
+        </form>
+      </div>
+      <p class="other-role">Looking for a tutor? <a href="/join/guardian/">Find a tutor</a>.</p>
+    </div>
+  </section>
+</main>
+
+<site-footer></site-footer>
+
+<script type="module" src="/assets/js/pages/tutor.js"></script>
+</body>
+</html>
