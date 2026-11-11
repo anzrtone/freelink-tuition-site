@@ -1,0 +1,24 @@
+// ONE place for every backend setting. Nothing else in the site hardcodes these.
+// Values are copied unchanged from the previous single-file index.html.
+//
+// The Supabase anon key is a *public* key by design: it ships to every browser.
+// What protects the data is Row Level Security on the Supabase side, not this file.
+
+export const SUPABASE_URL = 'https://aqxxhskxspopyoqudniw.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFxeHhoc2t4c3BvcHlvcXVkbml3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3NDUzNDksImV4cCI6MjEwMDMyMTM0OX0.FpdLE95boHpS4ujGAVkm8d-mWb-gYuJCV_j2EC63iw4';
+
+// Google Apps Script web app that receives the guardian / tutor / interest submissions.
+export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQMyeqhErZ4hwABj4x_aTUUJq0LSzQXeHpv9CtuSLw1DTo609WglekyIo3VnLOdgHgyQ/exec';
+
+// supabase-js is loaded on demand, and only in live mode (never in mock mode).
+// Same package and major version as the old <script> tag, in its ES-module build.
+export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Table / view names (unchanged)
+export const POSTS_VIEW = 'posts_public';
+export const INTERESTS_TABLE = 'post_interests';
+export const POSTS_LIMIT = 100;
+
+// Contact (used for WhatsApp fallbacks and the FreeLink Match call to action)
+export const WHATSAPP_LOCAL = '01963774455';
+export const WHATSAPP_INTL = '8801963774455';
