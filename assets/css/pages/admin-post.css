@@ -1,0 +1,17 @@
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+@media (min-width:900px){.post-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel.form{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:480px){.panel.form{grid-template-columns:1fr 1fr}}
+.panel.form .full{grid-column:1/-1}
+.panel .field input,.panel .field select,.panel .field textarea{background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;padding:0 11px}
+.panel .field input:focus,.panel .field select:focus{outline:3px solid rgba(34,88,211,.3);outline-offset:1px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.hint{font-size:.78rem;color:var(--ink-faint)}
+.out-empty{border:1.5px dashed var(--ink-faint);border-radius:14px;padding:36px 24px;text-align:center;color:var(--ink-soft)}
+.out-empty b{font-family:var(--font-head);display:block;font-size:1.1rem;color:var(--ink);margin-bottom:4px}
+.cardprev{width:100%;max-width:420px;aspect-ratio:1080/1350;border-radius:10px;display:block;box-shadow:0 12px 30px -12px rgba(14,30,59,.6);margin:0 auto}
+.outs{display:flex;flex-direction:column;gap:16px}
+.outhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.outhead h2{font-size:1rem}
+.cap{white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;font-size:.82rem;max-height:230px;overflow:auto;margin:0;font-family:var(--font-body)}
+.done{display:flex;align-items:center;gap:10px;background:var(--ok-bg);border:1.5px solid var(--ok);color:#1d5434;border-radius:10px;padding:10px 14px;font-size:.9rem}

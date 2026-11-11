@@ -1,0 +1,8 @@
+/* Shared by the team-only pages */
+.admin-page{padding:var(--s-6) 0 var(--s-8)}
+.admin-page h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.08;margin:6px 0 10px}
+.admin-page h1 .hand{color:var(--stamp-red);font-size:1.05em}
+.admin-page .lede{color:var(--ink-soft);max-width:62ch;margin-bottom:18px}
+.teamnote{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:6px 14px;margin-bottom:12px}
+.teamnote::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--stamp-red)}
+.panel{background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:14px;padding:20px}

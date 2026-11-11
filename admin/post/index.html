@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Post once (team) — FreeLink Tuition</title>
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/admin.css">
+<link rel="stylesheet" href="/assets/css/pages/admin-post.css">
+</head>
+<body>
+
+<site-header></site-header>
+
+<main id="main" class="admin-page">
+  <div class="wrap">
+    <!-- TODO(owner): this page needs real authentication (e.g. Supabase Auth + row-level security) before it
+         ever writes to Supabase. Today it is client-side only: it never writes to any database, and it is not
+         linked from the site navigation. -->
+    <div class="teamnote">Team view · client-side only, no database writes. Needs a login before it ever publishes.</div>
+    <div class="eyebrow">Post once</div>
+    <h1>One form. <span class="hand">three outputs.</span></h1>
+    <p class="lede" id="lede">Type a guardian’s request once and get the Instagram card and both captions, ready to post.</p>
+
+    <div class="post-grid">
+      <form class="panel form" id="postForm" novalidate autocomplete="off">
+        <div class="field full"><label for="pCode">Tuition code</label><input id="pCode" placeholder="e.g. FL-0151" pattern="FL-[0-9]{4}" required></div>
+        <div class="field"><label for="pGrade">Class / level</label>
+          <select id="pGrade" required>
+            <option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC candidate</option><option>HSC 1st year</option><option>HSC 2nd year</option><option>O Level</option><option>AS Level</option><option>A2 Level</option><option>Admission prep</option>
+          </select></div>
+        <div class="field"><label for="pCur">Curriculum</label>
+          <select id="pCur"><option>Bangla Medium</option><option>English Version</option><option>English Medium (Cambridge)</option><option>English Medium (Edexcel)</option></select></div>
+        <div class="field full"><label for="pSubj">Subject(s)</label><input id="pSubj" placeholder="e.g. Physics, Chemistry" required></div>
+        <div class="field full"><label for="pArea">Area</label><input id="pArea" placeholder="e.g. Sector 7, Uttara" required list="areaList"><datalist id="areaList"></datalist></div>
+        <div class="field"><label for="pDays">Days per week</label><select id="pDays"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field"><label for="pFee">Monthly salary (Tk)</label><input id="pFee" type="number" inputmode="numeric" min="500" step="500" placeholder="e.g. 8000" required></div>
+        <div class="field"><label for="pGender">Tutor preference</label><select id="pGender"><option>Any</option><option>Female tutor</option><option>Male tutor</option></select></div>
+        <div class="field"><label for="pMode">Mode</label><select id="pMode"><option>Home tuition</option><option>Online</option></select></div>
+        <div class="field full"><label for="pNote">Note for tutors (optional)</label><input id="pNote" placeholder="e.g. Student is preparing for May exams"></div>
+        <div class="actions full">
+          <button class="btn btn-primary" type="submit" id="pSubmit">Generate card and captions</button>
+          <span class="hint">Guardian contact stays private. Only FreeLink sees it.</span>
+        </div>
+        <div class="form-error full" id="postErr" role="alert" hidden></div>
+      </form>
+
+      <div id="outputs">
+        <div class="out-empty" id="outEmpty"><b>Your outputs appear here</b>Fill the form. The card and captions are generated instantly.</div>
+        <div class="outs" id="outs" hidden>
+          <div class="done" id="doneMsg"></div>
+          <div class="panel">
+            <div class="outhead"><h2>Instagram card · 1080×1350</h2><button class="btn btn-sm" id="dlCard" type="button">Download PNG</button></div>
+            <canvas id="card" class="cardprev" width="1080" height="1350" aria-label="Generated Instagram card"></canvas>
+          </div>
+          <div class="panel">
+            <div class="outhead"><h2>Instagram caption</h2><button class="btn btn-sm" data-copy="capIG" type="button">Copy</button></div>
+            <pre class="cap" id="capIG"></pre>
+          </div>
+          <div class="panel">
+            <div class="outhead"><h2>Facebook group post</h2><button class="btn btn-sm" data-copy="capFB" type="button">Copy</button></div>
+            <pre class="cap" id="capFB"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<site-footer></site-footer>
+
+<script type="module" src="/assets/js/pages/admin-post.js"></script>
+</body>
+</html>
