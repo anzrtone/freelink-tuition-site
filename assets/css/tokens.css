@@ -16,24 +16,39 @@
 @font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url('../fonts/poppins-800.woff2') format('woff2')}
 
 :root{
-  /* colours (same values as the previous index.html) */
+  /* colours: FreeLink blue is navy #1B2A63 on the cream notebook look (ADR-0004).
+     Contrast (WCAG): white on brand 13.48, brand on paper 11.41, highlight on brand 5.60.
+     RULES: never put --stamp-red or --ink on --brand/--chalk (2.48 / 1.15). On navy use
+     --chalk-text, --chalk-muted or --highlight. Body links are underlined because the
+     brand navy is too close to --ink to tell apart by colour. */
   --paper:#F1ECDD;
   --paper-dark:#E8E1CC;
   --ink:#14243F;
   --ink-soft:#4B5768;
-  --ink-faint:#5E6A80;          /* small secondary text, passes contrast on paper */
-  --brand:#2258D3;
-  --brand-dark:#163B8E;
-  --rule-blue:#7C93B8;
-  --rule-blue-strong:#2258D3;
+  --ink-faint:#535F76;          /* small secondary text: 4.92 on paper-dark, 5.44 on paper */
+  --brand:#1B2A63;              /* FreeLink blue */
+  --brand-dark:#121D47;         /* borders on brand-coloured things */
+  --brand-hover:#2A3C85;        /* hover goes LIGHTER: darker would be invisible on navy */
+  --brand-tint:#EAEDF7;         /* pale navy for chips/pills; brand text on it 11.52 */
+  --rule-blue:#7C93B8;          /* paper ruling, decorative */
+  --rule-blue-strong:#1B2A63;
   --margin-red:#B23A2E;
-  --stamp-red:#C0392B;
-  --chalk:#0E1E3B;
-  --chalk-line:#26407A;
-  --chalk-text:#ECEFF6;
-  --highlight:#6FA8FF;
+  --stamp-red:#B33427;          /* accent on cream/white only: 4.68 on paper-dark, 5.17 on paper (was #C0392B, 4.16 on paper-dark) */
+  --chalk:#1B2A63;              /* dark sections = brand navy (merged, ADR-0004) */
+  --chalk-line:#2E3F80;
+  --chalk-text:#ECEFF6;         /* 11.71 on navy */
+  --chalk-muted:#B9C3DE;        /* 7.65 on navy */
+  --highlight:#6FA8FF;          /* accent on navy */
+  --focus-ring:rgba(27,42,99,.35);
+  --placeholder:#7A8499;
+  --err-bg:#F7E4E1;
+  --err-ink:#7A1F16;
+  --foot-text:#C7CCD8;          /* 8.38 on navy */
+  --foot-muted:#A3ABBD;         /* 5.85 on navy */
+  --foot-line:#3A4D8F;
   --ok:#2F7D4F;
   --ok-bg:#E3EEE4;
+  --ok-ink:#1D5434;
   --white:#fff;
 
   /* type */

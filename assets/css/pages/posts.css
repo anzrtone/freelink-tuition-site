@@ -18,7 +18,7 @@
 .f label{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
 .f input,.f select{border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);padding:0 10px;min-height:var(--tap);width:100%}
 .f.search{flex:2;min-width:200px}
-.f input:focus,.f select:focus{outline:3px solid rgba(34,88,211,.3);outline-offset:1px}
+.f input:focus,.f select:focus{outline:3px solid var(--focus-ring);outline-offset:1px}
 .chk{display:flex;align-items:center;gap:8px;font-size:.85rem;min-height:var(--tap);white-space:nowrap;cursor:pointer}
 .chk input{accent-color:var(--stamp-red);width:20px;height:20px}
 @media (max-width:600px){.f,.f.search{min-width:100%}}
@@ -34,7 +34,7 @@
 }
 .ticket.matched,.ticket.unavailable{opacity:.82}
 .ticket .row1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.code{font-family:var(--font-head);font-weight:700;font-size:.8rem;background:var(--chalk);color:#fff;border-radius:6px;padding:3px 8px;letter-spacing:.5px}
+.code{font-family:var(--font-head);font-weight:700;font-size:.8rem;background:var(--brand);color:var(--white);border-radius:6px;padding:3px 8px;letter-spacing:.5px}
 .ago{font-size:.75rem;color:var(--ink-faint);margin-left:auto}
 .post-image{width:100%;max-height:220px;object-fit:cover;border-radius:8px;border:1.5px solid var(--ink)}
 .ticket h2{font-size:1.2rem;line-height:1.2}
@@ -60,7 +60,7 @@
   margin:0 -16px;padding:10px 16px;min-height:var(--tap);background:var(--chalk);color:var(--chalk-text);font-size:.82rem;font-weight:500;
 }
 .match-banner b{color:var(--highlight);text-decoration:underline;white-space:nowrap}
-.match-banner:hover b{color:#fff}
+.match-banner:hover b{color:var(--white)}
 
 /* interest dialog */
 .dlg .form{gap:12px}

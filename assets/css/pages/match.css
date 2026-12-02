@@ -20,6 +20,6 @@
 .steps li{display:flex;gap:14px;align-items:flex-start;background:var(--chalk);color:var(--chalk-text);border-radius:var(--radius-lg);padding:22px}
 .steps .qnum{font-family:var(--font-hand);font-weight:700;font-size:2rem;line-height:1;color:var(--highlight)}
 .steps h3{color:var(--chalk-text);font-size:1.05rem;margin-bottom:4px}
-.steps p{color:#B9C3DE;font-size:.92rem}
+.steps p{color:var(--chalk-muted);font-size:.92rem}
 .fine-print{margin-top:var(--s-5);font-size:.85rem;color:var(--ink-soft)}
 .cta-end{margin-top:var(--s-5)}

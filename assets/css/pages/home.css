@@ -47,13 +47,13 @@ h1.headline .corrected{color:var(--stamp-red);font-family:var(--font-hand);font-
 .chalkboard{background:var(--chalk);color:var(--chalk-text)}
 .chalkboard .eyebrow,.chalkboard .eyebrow::before{color:var(--highlight)}
 .chalkboard .section-head h2{color:var(--chalk-text)}
-.chalkboard .section-head p{color:#B9C3DE}
+.chalkboard .section-head p{color:var(--chalk-muted)}
 .checklist{display:grid;grid-template-columns:1fr;gap:1px;background:var(--chalk-line);border:1px solid var(--chalk-line);border-radius:var(--radius-lg);overflow:hidden}
 @media (min-width:721px){.checklist{grid-template-columns:repeat(2,1fr)}}
 .check-item{background:var(--chalk);padding:24px 26px;display:flex;gap:16px;align-items:flex-start}
 .check-item .mark{font-family:var(--font-hand);font-weight:700;font-size:1.8rem;color:var(--highlight);line-height:1}
 .check-item h3{color:var(--chalk-text);font-size:1.05rem;margin-bottom:5px}
-.check-item p{color:#B9C3DE;font-size:.9rem}
+.check-item p{color:var(--chalk-muted);font-size:.9rem}
 
 /* posts teaser + join */
 .section-head .posts-cta{margin-top:var(--s-2)}
