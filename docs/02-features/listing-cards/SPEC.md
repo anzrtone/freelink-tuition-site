@@ -87,7 +87,7 @@ Why: it doubles as a list a tutor can scan top-to-bottom (how people read WhatsA
 | Element | Compact | Detail | Shared link / screenshot |
 |---|---|---|---|
 | Brand-blue left band | ✅ | ✅ | ✅ |
-| FL code chip (blue bg, white text, 5.60) | ✅ | ✅ | ✅ (in page title too) |
+| FL code chip (navy `#1B2A63` bg, white text, 13.48) | ✅ | ✅ | ✅ (in page title too) |
 | "Tutors pay FreeLink nothing" line | — | ✅ | ✅ |
 | FreeLink logo mark | — | — (header already shows it) | ✅ on the single-post view (header) |
 | MATCHED stamp | small red pill instead of the big rotated stamp | rotated stamp (kept, it's on-brand) | ✅ |
@@ -178,6 +178,6 @@ No new table. Read-only use of `posts_public`. Adds an optional `code` column (p
 - [ ] `/posts/?id=FL-0150&mock=1` opens with that card expanded and in view; unknown id shows "This tuition is no longer listed".
 - [ ] Live request URL (stubbed in tests) contains `order=created_at.desc` and a `limit`/`offset` or `Range` header.
 - [ ] "Matched with <name>" never appears on the public board (text search on rendered page).
-- [ ] Each card contains an element with class `code` styled with background `rgb(0, 89, 245)`.
+- [ ] Each card contains an element with class `code` styled with background `rgb(27, 42, 99)` (`--brand`).
 - [ ] Throttled first load of `/posts/` transfers ≤ 250 KB excluding images (TEST-PLAN P1-L1).
 - [ ] axe-core: 0 serious/critical violations on `/posts/` in both views.

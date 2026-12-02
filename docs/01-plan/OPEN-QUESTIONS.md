@@ -12,7 +12,7 @@ Who: **O** = owner (founder), **L** = lawyer, **A** = accountant/tax adviser, **
 |---|---|---|---|---|
 | 1 | H-1 | Who controls the domain `freelinktuition.com` (registrar login), where is DNS, and where are files uploaded today? | All of Cloudflare (Phase 2) | Unknown host; a discovery runbook is step 1 |
 | 2 | M-1 | Is FreeLink Match live and charging parents today? How is money taken (bKash/Nagad/cash) and is there a refund rule? | Truthful wording (ADR-0006), refund policy | Match is a pilot, paid via bKash on WhatsApp, no written refund rule |
-| 3 | B-1 | Keep the cream "notebook" look with `#0059F5` as the accent, or go fully blue (blue page backgrounds)? | Brand colours spec | Keep notebook, swap blue (ADR-0004) |
+| 3 | B-1 | Keep the cream "notebook" look with navy `#1B2A63` as the brand colour, or go navy-heavy (navy page backgrounds)? | Brand colours spec | Keep notebook, navy brand (ADR-0004) |
 | 4 | D-1 | May we remove NID/passport number and exact address from the public join forms now, and collect them only after a match is confirmed? | Phase 1 safety fix | Yes (ADR-0010). This is the single biggest risk on the live site today |
 | 5 | S-1 | When will Supabase access exist, and will it be the **same** project (`aqxxhskxspopyoqudniw`) or a new one? Who is the org owner? | Phases 3–6 | Same project; the owner adds the developer as a member |
 | 6 | S-2 | What is the real table behind the `posts_public` view, what are its columns, and what RLS policies exist today on it and on `post_interests`? | Schema plan, threat model | Base table is `posts`; `post_interests` allows anon insert and possibly anon select (worst case assumed) |
@@ -26,7 +26,8 @@ Who: **O** = owner (founder), **L** = lawyer, **A** = accountant/tax adviser, **
 | ID | Question | Why it matters | Assumption | Who |
 |---|---|---|---|---|
 | B-1 | Notebook look vs fully blue (top 10 #3) | Changes scope from one token file to a redesign | Keep notebook | O |
-| B-2 | Can the logo be re-exported (SVG preferred) in exact `#0059F5`? Who has the source file? | The PNG is ≈`#0068F0` and 124 KB; an SVG would be ~2–5 KB and exact | Re-export to SVG; until then keep the PNG | O |
+| B-2 | The logo uses a **bright** blue (≈`#0068F0`) but FreeLink blue is navy `#1B2A63`. Should the logo become navy + black, or keep bright blue as a second brand colour? Can it be re-exported as SVG? Who has the source file? | Logo and site will clash or match; the PNG is 124 KB, an SVG ~2–5 KB | Keep the logo as is for now; re-export to SVG when the source is found | O |
+| B-6 | Do you want a warm accent colour (e.g. a yellow) alongside the navy, or keep red + light blue as the only accents? | Navy is very close to the text colour, so the site can feel flat | Red stamp on cream + light blue `#6FA8FF` on navy; no new colour | O |
 | B-3 | Is "FreeLink" or "FreeLink Tuition" the master brand for Studio and Headhunting? | Naming, domains, nav | "FreeLink" master brand; "FreeLink Tuition", "FreeLink Studio", "FreeLink Headhunting" as arms | O |
 | B-4 | The Instagram card uses Poppins and the site uses Space Grotesk/Inter. Keep Poppins on social? | Font weight on card generator; brand consistency | Keep Poppins on cards (already self-hosted), recolour only | O |
 | B-5 | Approve the replacement for "0% commission" taglines (ADR-0006 wording) | Truthfulness | ADR-0006 wording | O |

@@ -1,133 +1,147 @@
-Status: Draft · 2026-12-02 · Owner sign-off needed on OQ B-1, B-2, B-4
+Status: Draft · 2026-12-02 (revised after owner corrected the swatch to `#1B2A63`) · Owner sign-off needed on OQ B-1, B-2, B-4, B-6
 
-# Brand colours: FreeLink blue `#0059F5`
+# Brand colours: FreeLink blue `#1B2A63`
 
 Decision record: [ADR-0004](../../03-decisions/ADR-0004-colour-palette.md). Measurements: [R-004](../../06-research/R-004-brand-colour-sampling.md).
 
 ## Goal
 
-Make every blue on the site and on the Instagram card the owner's FreeLink blue **`#0059F5`**, while keeping text readable (WCAG AA) and keeping the change reversible in one file.
+Make the site's brand colour the owner's FreeLink blue **`#1B2A63`** (deep navy, the same navy as the Instagram cards), keep every text readable (WCAG AA), fix the near-invisible "TUTOR" on the Instagram card, and keep the change reversible.
 
 ## Users and stories
 
-- As the **owner**, I want the site to look like my logo and social posts, so the brand is recognisable.
-- As a **guardian on a cheap phone in sunlight**, I need text and buttons to stay readable after the change.
-- As a **team member making Instagram posts**, I want the generated card to use the same blue as the site.
+- As the **owner**, I want the site to look like my Instagram posts, so the brand is recognisable.
+- As a **guardian on a cheap phone in sunlight**, I need text, links and buttons to stay readable and obviously clickable.
+- As a **team member making Instagram posts**, I want the generated card to use the same blue, with every word readable.
 
 ## Scope
 
-**In:** `assets/css/tokens.css` colour tokens; the few hardcoded hex values in page CSS; `assets/js/board/card-canvas.js` colours; logo export request; before/after screenshots; contrast checks.
-**Out:** layout changes (see listing-cards spec), font changes (OQ B-4: keep), a full "all blue" redesign (only if the owner picks it in OQ B-1; then it becomes a separate spec).
+**In:** `assets/css/tokens.css` colour tokens; the stray hex values in page CSS; link styling (underline); `assets/js/board/card-canvas.js` colours; before/after screenshots; contrast checks.
+**Out:** layout changes (listing-cards spec), font changes (OQ B-4: keep), logo redesign (OQ B-2), a full "navy backgrounds everywhere" redesign (only if the owner picks it in OQ B-1).
 
-## Decision on "what is FreeLink blue"
+## What "FreeLink blue" means
 
-The owner supplied a swatch: sampled **`#0059F5`**. The logo PNG samples ≈`#0068F0` (an export difference). We use `#0059F5` everywhere and ask for the logo to be re-exported (OQ B-2). Default look: **keep the cream notebook look, swap the blue** (OQ B-1 assumption).
+Owner's swatch: **`#1B2A63`**, one flat colour. The Instagram card already uses ≈`#1f2b6b`, so this mostly brings the website in line with social media. The logo PNG's bright blue (≈`#0068F0`) is a **different colour**; OQ B-2 asks whether the logo changes to navy or keeps bright blue. Default look: **keep the cream notebook look, use navy as the brand colour** (OQ B-1 assumption).
+
+## The key design problem
+
+The navy is almost the same as the current body-text colour `--ink #14243F` (1.15:1) and the chalkboard `--chalk #0E1E3B` (1.23:1). So:
+
+1. **Merge the dark colours:** chalkboard sections become the brand navy. One dark colour on the page, not three near-identical ones.
+2. **Links are underlined** everywhere in body copy (they can't be distinguished from text by colour). Buttons stay solid navy with white text.
+3. **Accents come from elsewhere:** the red stamp on cream (4.61 ✅) and the light blue `#6FA8FF` on navy (5.60 ✅). A warm accent is optional (OQ B-6).
 
 ## Token table (`assets/css/tokens.css`)
 
 Usage counts are `var(--name)` occurrences in `assets/css/**` (measured 2026-12-02).
 
-| Token | Old | New | Uses | Where / why |
+| Token | Old | New | Uses | Where / check |
 |---|---|---|---|---|
-| `--brand` | `#2258D3` | **`#0059F5`** | 8 | Primary buttons, links, accents. White on it = 5.60 ✅ |
-| `--brand-dark` | `#163B8E` | **`#0046C2`** | 2 | Button hover/active. White on it = 7.91 ✅ |
-| `--brand-text` (new) | — | **`#0046C2`** | 0 → used for small blue text on `--paper-dark` and for links in body copy | `#0059F5` on `#E8E1CC` = 4.29 ❌; `#0046C2` on paper = 6.70 ✅ |
-| `--rule-blue-strong` | `#2258D3` | **`#0059F5`** | 2 | The strong ruled line. Decorative |
-| `--rule-blue` | `#7C93B8` | `#8FA6D6` (tint of new blue) | 6 | Paper ruling. Decorative (no text), ratio irrelevant. Optional: keep old if it looks fine |
-| `--highlight` | `#6FA8FF` | `#6FA8FF` (keep) | 6 | Blue **on chalkboard**. 6.88 on chalk ✅. `#0059F5` on chalk = 2.96 ❌, so the brand blue must **never** be used for text on `--chalk` |
-| `--chalk` | `#0E1E3B` | `#0B1C3F` (very slight shift toward the new blue) or keep | 7 | Dark sections. Keep unless screenshots look off |
-| `--chalk-line` | `#26407A` | `#1E3F8A` | 2 | Decorative |
-| `--paper`, `--paper-dark`, `--ink`, `--ink-soft`, `--ink-faint` | unchanged | unchanged | | Keeps the notebook look |
-| `--stamp-red`, `--margin-red`, `--ok`, `--ok-bg` | unchanged | unchanged | | Not blue |
+| `--brand` | `#2258D3` | **`#1B2A63`** | 8 | Buttons, chips, headings accents. White on it 13.48 ✅; it on paper 11.41 ✅ |
+| `--brand-dark` | `#163B8E` | **`#2A3C85`** (renamed meaning: hover state, **lighter** navy) | 2 | On a navy this dark, hover must go lighter to be visible. White on it 10.08 ✅. Rename to `--brand-hover` in the build session |
+| `--brand-tint` (new) | — | **`#EAEDF7`** | 0 → chip and code-pill backgrounds, selected filter | Navy on it 11.52 ✅ |
+| `--chalk` | `#0E1E3B` | **`#1B2A63`** (same as brand) | 7 | Dark sections become brand navy |
+| `--chalk-line` | `#26407A` | `#2E3F80` | 2 | Decorative lines on navy |
+| `--chalk-text` | `#ECEFF6` | `#ECEFF6` (keep) | 7 | On navy 11.71 ✅ |
+| `--chalk-muted` (new; replaces hardcoded `#B9C3DE`) | — | `#B9C3DE` | 0 → 3 | On navy 7.65 ✅ |
+| `--highlight` | `#6FA8FF` | `#6FA8FF` (keep) | 6 | Accent on navy 5.60 ✅ |
+| `--rule-blue-strong` | `#2258D3` | `#1B2A63` | 2 | Strong ruled line |
+| `--rule-blue` | `#7C93B8` | `#7C93B8` (keep) | 6 | Paper ruling, decorative |
+| `--ink` | `#14243F` | `#14243F` (keep) | 31 | Body text 13.13 on paper ✅. Optionally unify with brand later; keep for now |
+| `--paper`, `--paper-dark`, `--ink-soft`, `--ink-faint` | unchanged | | | Notebook look |
+| `--stamp-red`, `--margin-red` | unchanged | | | **Never on navy** (2.48 ❌) |
+| `--ok`, `--ok-bg` | unchanged | | | |
 
-### Hardcoded colours outside tokens (move into tokens while here)
+### Link style (new rule in `components.css`)
+
+Body-copy links: `color: var(--brand); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px`. Hover: `var(--brand-hover)`. Focus: existing outline, re-coloured to `var(--brand)` at 40% (the filter focus ring at `assets/css/pages/posts.css:20` hardcodes `rgba(34,88,211,.3)`; replace with a token).
+
+### Stray colours to move into tokens
 
 | File:line | Value | Action |
 |---|---|---|
-| `assets/css/pages/home.css:50`, `:56`, `assets/css/pages/match.css:23` | `#B9C3DE` | New token `--chalk-muted` (text on chalk; check ≥4.5 on `--chalk`) |
-| `assets/css/components.css:93` | `#7A8499` | Token `--ink-muted` or reuse `--ink-faint` |
-| `assets/css/components.css:97` | `#F7E4E1` / `#7A1F16` | Error box: tokens `--err-bg` / `--err-ink` |
-| `assets/css/components.css:126`, `:132` | `#C7CCD8`, `#A3ABBD`, `#3A4358` | Footer greys: tokens |
-| `assets/css/pages/admin-post.css:17`, `admin-inbox.css:9` | `#1d5434` | Use `--ok` |
-| various | `#fff` | Use `--white` |
+| `assets/css/pages/home.css:50`, `:56`, `assets/css/pages/match.css:23` | `#B9C3DE` | `--chalk-muted` |
+| `assets/css/pages/posts.css:20` | `rgba(34,88,211,.3)` (old brand) | `--focus-ring` token |
+| `assets/css/pages/posts.css:61` (`.stamp-m` bg) | `rgba(232,225,204,.8)` | token |
+| `assets/css/components.css:93` | `#7A8499` | reuse `--ink-faint` |
+| `assets/css/components.css:97` | `#F7E4E1` / `#7A1F16` | `--err-bg` / `--err-ink` |
+| `assets/css/components.css:126`, `:132` | `#C7CCD8`, `#A3ABBD`, `#3A4358` | footer tokens (the footer is on navy after the change: check each ≥4.5) |
+| `admin-post.css:17`, `admin-inbox.css:9` | `#1d5434` | `--ok` |
+| various | `#fff` | `--white` |
 
-After this, **all colour lives in `tokens.css`** except the canvas (JS can't read CSS variables reliably when drawing off-screen; see below).
+### Places where red currently sits on the dark chalk colour
+
+After `--chalk` becomes navy, any red on a chalk section fails (2.48). Build session must check: `.stamp-m` (sits on cards, fine), the home "0%" stat, footer, Match page hero. Rule: **red only on cream/white.** The automated contrast test catches misses.
 
 ## Instagram card (`assets/js/board/card-canvas.js`)
 
-Today: background `#1f2b6b` (navy), "TUTOR" in `#141c4d`, teal `#3a9a8f` code pill, label colour `#1f2b6b`.
-
 | Element | Old | New | Check |
 |---|---|---|---|
-| Card background | `#1f2b6b` | `#0059F5` | — |
-| "NO MEDIA FEE" (white, 34px bold) | `#fff` | `#fff` | 5.60 ✅ (also wording changes per ADR-0006: "TUTORS PAY NOTHING") |
-| "TUTOR" (132px) | `#141c4d` | `#000000` (logo black) | 3.75 ✅ large text; `#141c4d` on new blue = 2.88 ❌ |
-| "WANTED" (148px white) | `#fff` | `#fff` | ✅ |
-| Code pill stroke/fill | teal `#3a9a8f` / `#f3f8f7` | `#0059F5` / `#EAF1FF` | blue text on `#EAF1FF` ≥4.5 (verify in build) |
-| Labels inside white panel | `#1f2b6b` | `#0046C2` (`--brand-dark`) | on white 7.91 ✅ |
+| Card background | `#1f2b6b` | `#1B2A63` | Nearly invisible change |
+| "NO MEDIA FEE" (white) | `#fff` | `#fff` | 13.48 ✅ (wording → "TUTORS PAY NOTHING", ADR-0006) |
+| **"TUTOR" (132px)** | `#141c4d` | **`#6FA8FF`** | **Fixes a live bug**: 1.20 → 5.60 ✅ |
+| "WANTED" (white) | `#fff` | `#fff` | ✅ |
+| Code pill stroke/fill | teal `#3a9a8f` / `#f3f8f7` | `#1B2A63` / `#EAEDF7` | navy on tint 11.52 ✅ (teal can stay if the owner likes it; it's on the white panel) |
+| Labels in the white panel | `#1f2b6b` | `#1B2A63` | 13.48 ✅ |
 
-Implementation note (for the build session): put the card colours in **one exported constant object** at the top of `card-canvas.js` (`CARD_COLOURS`) with a comment pointing to `tokens.css`, so a future change is two files, both obvious. This is the honest answer to "is it a one-file change": **no, two files** (`tokens.css` + `card-canvas.js`), plus the logo image.
+Put the card colours in one exported constant (`CARD_COLOURS`) at the top of `card-canvas.js` with a comment pointing to `tokens.css`. So the honest answer to "one-file change?" is **two files** (`tokens.css` + `card-canvas.js`), plus one rule in `components.css` for underlined links.
 
 ## UX flow
 
-No new flows. Visual change only. Mock and live identical.
+No new flows. Mock and live identical.
 
 ## Mock vs live behaviour
 
 | | Mock | Live |
 |---|---|---|
-| Behaviour | Same CSS, same canvas | Same |
-| Testing | Screenshots taken in mock mode (`localhost`) so data is stable | Spot-check after upload |
+| Behaviour | Same CSS and canvas | Same |
+| Testing | Screenshots in mock mode (stable data) | Spot-check after upload |
 
-## Data model
+## Data model / Security
 
-None.
-
-## Security / privacy
-
-None. (Logo SVG, if supplied, must be sanitised: no scripts, no external references.)
+None. (A logo SVG, if supplied, must be sanitised: no scripts, no external references.)
 
 ## Performance
 
-- Swapping the 124 KB logo PNG for an SVG (~2–5 KB) saves roughly 120 KB on **every first page view** (it is also the favicon). Largest single win on page weight. Depends on OQ B-2.
-- No new fonts or images.
+No change from colours. Separately: swapping the 124 KB logo PNG for an SVG (~2–5 KB) saves ≈120 KB per first visit (OQ B-2).
 
 ## Dependencies
 
-- OQ B-1 (look), B-2 (logo file), B-5 (card wording). Nothing technical.
+OQ B-1 (look), B-2 (logo colour/file), B-5 (card wording), B-6 (warm accent, optional).
 
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| `#0059F5` is more saturated than `#2258D3`; large blue areas may look loud on cream | Medium | Low | Use brand blue for accents and buttons, not big fills; review screenshots with owner |
-| Someone later uses `--brand` for text on chalk | Medium | Medium (unreadable) | Comment in `tokens.css`; automated contrast test (TEST-PLAN P1-C3) |
-| Logo PNG blue ≠ site blue until re-exported | High | Low | Re-export (OQ B-2) |
+| Site feels dark/flat: navy is close to the text colour | Medium | Medium | Underlined links, red and light-blue accents, owner reviews screenshots; optional warm accent (B-6) |
+| Red left on a navy section | Medium | Medium (unreadable) | Rule in `tokens.css` comment; automated contrast test |
+| Logo bright blue clashes with navy | Medium | Low | OQ B-2; until answered the logo sits on cream where both read fine |
 
 ## Effort
 
-**S** (0.5–1.5 days): token edits are minutes; the time goes to moving hardcoded colours into tokens, the canvas constants, screenshots and owner review.
+**S** (1–2 days): token edits, link rule, moving stray colours, canvas constants, checking red-on-chalk spots, screenshots, owner review.
 
 ## Phase
 
-**Phase 1** (no backend needed).
+**Phase 1** (no backend needed). The "TUTOR" card fix can ship on its own immediately (one line).
 
 ## Rollback
 
-`git revert` the colour commit, or restore the old values in `tokens.css` and `card-canvas.js` (old values are in the table above). Re-upload those two files. No data involved.
+`git revert` the colour commit, or restore old values (table above) in `tokens.css`, `card-canvas.js` and the link rule. Re-upload those files. No data involved.
 
 ## Before/after screenshot test plan
 
-1. Before any change, run the screenshot script (TEST-PLAN P1) in mock mode at **390×844** and **1280×800** for: `/`, `/posts/`, `/join/guardian/`, `/join/tutor/`, `/match/`, `/404.html`, `/admin/post/` (with a generated card), `/admin/inbox/`. Save to `docs/02-features/brand-colours/screenshots/before/`.
-2. Apply the change. Re-run into `.../after/`.
-3. Put pairs side by side in `screenshots/README.md` for owner review.
-4. Export one generated Instagram card PNG before and after.
+1. Before any change, run the screenshot script (TEST-PLAN P1-V1) in mock mode at **390×844** and **1280×800** for `/`, `/posts/`, `/join/guardian/`, `/join/tutor/`, `/match/`, `/404.html`, `/admin/post/` (with a generated card), `/admin/inbox/`. Save to `docs/02-features/brand-colours/screenshots/before/`.
+2. Apply. Re-run into `.../after/`.
+3. Side-by-side pairs in `screenshots/README.md` for owner review.
+4. One generated Instagram card PNG before and after.
 
 ## Acceptance criteria (testable)
 
-- [ ] `grep -rniE "#2258D3|#163B8E|#1f2b6b|#141c4d|#3a9a8f" assets/` returns nothing.
-- [ ] `grep -rnoE "#[0-9a-fA-F]{3,8}" assets/css --include=*.css` finds hex values **only** in `assets/css/tokens.css`.
-- [ ] Automated contrast check (axe-core via Playwright) reports **0 colour-contrast violations** on the 8 pages above at both viewports, in mock mode.
-- [ ] Primary button computed background is `rgb(0, 89, 245)`.
-- [ ] Generated Instagram card: sampled background pixel at (10,10) is `#0059F5` ±2 per channel.
+- [ ] `grep -rniE "#2258D3|#163B8E|#1f2b6b|#141c4d|#0E1E3B|rgba\(34,88,211" assets/` returns nothing.
+- [ ] `grep -rnoE "#[0-9a-fA-F]{3,8}" assets/css --include=*.css` finds hex values only in `assets/css/tokens.css`.
+- [ ] axe-core via Playwright: **0 colour-contrast violations** on the 8 pages at both viewports, mock mode.
+- [ ] Primary button computed background is `rgb(27, 42, 99)`.
+- [ ] Links inside `main p` have `text-decoration-line: underline`.
+- [ ] Generated Instagram card: pixel at (10,10) is `#1B2A63` ±2 per channel; the "TUTOR" word's pixels are `#6FA8FF` ±4.
 - [ ] Owner has approved the before/after screenshots (recorded in this spec's status line).
