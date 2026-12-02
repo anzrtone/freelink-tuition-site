@@ -96,6 +96,8 @@ Who: **O** = owner (founder), **L** = lawyer, **A** = accountant/tax adviser, **
 | P-5 | How many posts per month now, and expected in 6 months? | Board pagination, cost | ~30–100 now; 300/month in 6 months | O |
 | P-6 | Competitors you watch, and what you like/dislike | Positioning | Caretutors + Facebook tuition pages | O |
 | P-7 | Should guardians be able to post a tuition themselves (self-serve), or does FreeLink always post? | Auth, moderation load | FreeLink posts (current model) until auth is live | O |
+| P-8 | Does "media revenue" also include paid/sponsored posts on FreeLink's own Instagram/Facebook (e.g. a coaching centre pays to be featured)? | How-we-earn page; labelling; conflict with tutors | Not now; if yes, every such post is labelled "Sponsored" | O |
+| P-9 | Can you arrange 3 tutors and 2 guardians for a 10-minute look at the new compact board cards? | Validates the listing-cards layout | Owner arranges in Phase 1 | O |
 
 ## Admin
 
