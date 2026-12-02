@@ -16,7 +16,7 @@ The site says "No fee, ever", "Always zero commission", "0% Commission, ever", "
 1. "0%", "no commission", "no media fee", "never pay", "keep every taka" are only said **about tutors** ("Tutors pay 0%", "Tutors pay nothing").
 2. To guardians: "free to post" / "free to join", and wherever Match is mentioned on the same page, the price and the word "optional".
 3. The how-we-earn page lists every revenue line and who pays.
-4. A test fails the build-check if banned phrases appear (TEST-PLAN P1-T2).
+4. A test in the suite fails if banned phrases appear (TEST-PLAN P1-T2). The suite runs before every upload (go-live checklist A2); there is no site build.
 
 ## Consequences
 20 strings change in one commit (table in about-and-policies SPEC). Header tag becomes "Tutors pay 0%". Instagram card says "TUTORS PAY NOTHING".

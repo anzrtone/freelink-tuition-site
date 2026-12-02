@@ -92,7 +92,7 @@ Guarantee/replacement: **60 days** placeholder (one free replacement search; no 
 ## CV storage plan (never public)
 
 - Supabase Storage bucket **`cvs`**, **private**. Path `cvs/{candidate_profile_id}/{uuid}.pdf`.
-- Upload: candidate (authenticated) uploads to own folder only (storage policy on `auth.uid()`). Before auth exists (Phase 6 runs after Phase 3, so auth exists).
+- Upload: candidate (logged in) uploads to their own folder only (storage policy on `auth.uid()`). Login exists by then, because Phase 6 runs after Phase 3. The optional early demand-test page collects **no** candidate data, so it needs no upload.
 - Read: candidate reads own; admin reads all via **signed URLs with 5-minute expiry**; employers **never** get bucket access. Shared CVs are sent as a watermarked PDF ("Shared with {employer} by FreeLink on {date}") by admin, or as a signed link that expires in 72h.
 - Validation: PDF only, ≤ 2 MB, MIME + magic-bytes check in the Edge Function; filename discarded.
 - Retention: deleted 12 months after last candidate activity, or on request; a scheduled function lists due deletions for admin confirmation.

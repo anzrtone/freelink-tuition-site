@@ -74,7 +74,7 @@ Recommended target (ADR-0005): **Cloudflare DNS + Cloudflare Pages**, deployed b
      Cache-Control: no-store
    ```
    CSP ships **Report-Only for 1–2 weeks**, then enforced.
-9. **Caching:** Pages caches static assets at the edge. Add `Cache-Control: public, max-age=31536000, immutable` for `/assets/fonts/*` (font files never change name-wise… they don't have hashes, so use 30 days, not immutable); `/assets/css/*` and `/assets/js/*`: `max-age=3600` (no file hashing without a build step, so short TTL + Cloudflare purge on deploy); HTML: `max-age=0, must-revalidate`. `/assets/data/mock-posts.json`: 1 hour.
+9. **Caching:** Pages caches static assets at the edge. Filenames have no content hashes (no build step), so nothing is marked `immutable`. `/assets/fonts/*` and `/assets/img/*`: `public, max-age=2592000` (30 days; fonts never change, and a changed image gets a new filename); `/assets/css/*` and `/assets/js/*`: `max-age=3600` (no file hashing without a build step, so short TTL + Cloudflare purge on deploy); HTML: `max-age=0, must-revalidate`. `/assets/data/mock-posts.json`: 1 hour.
 10. **Turnstile:** create one widget (managed mode) for the domain + `localhost`. Site key goes in `assets/js/config.js` (public). Secret goes in the Worker/Edge Function secret store only.
 11. **Worker `/api/*` route** (Part C): forms → Worker → Apps Script.
 12. **Rate limiting** (Free = 1 rule): `/api/*` POST, more than 10 requests per 1 minute per IP → block 1 minute. Supabase Edge Functions do their own per-phone limits.
@@ -162,7 +162,7 @@ What must change in code for this to work (build-session tasks):
 |---|---|---|---|
 | `posts` (base) | none (reads go via view) | none | all, via RPC + audit |
 | `posts_public` (view) | select (explicit safe columns) | select | select |
-| `post_interests` | insert only (Phase 2), then none (Phase 3: Edge Function) | select own (by `tutor_profile_id`) | select all |
+| `post_interests` | insert only (0003 step A, Phase 3 day 1), then none once the `submit-interest` Edge Function is live (0003 step B) | select own (by `tutor_profile_id`) | select all |
 | `profiles` | none | select/update own (not `is_*` flags) | all |
 | `profile_roles` | none | select own | insert/delete |
 | `matches` | none | select where party | all |

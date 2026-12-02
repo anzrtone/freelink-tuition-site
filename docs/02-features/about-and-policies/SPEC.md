@@ -118,7 +118,7 @@ Open point: does "media revenue" also mean **sponsored posts on FreeLink's own I
 **Bangladesh legal context:** the Personal Data Protection Ordinance 2025 and its status are summarised in R-001. Lawyer must confirm (OQ L-2, L-3). Do **not** cite section numbers in the published text until confirmed.
 
 ### Terms of use (outline, DRAFT)
-Service description (FreeLink introduces; it is not the employer of tutors); eligibility (18+ to register; guardians register on behalf of students); accuracy of info; acceptable use (no scraping, no fake posts, no contacting people outside the purpose); FreeLink can remove posts/accounts; Match terms → refunds page; liability limits (lawyer); governing law Bangladesh (lawyer).
+Service description (FreeLink introduces; it is not the employer of tutors); eligibility (minimum age: **open question L-8**: some tutors are HSC students under 18, so "18+" may exclude real tutors; guardians register on behalf of students); accuracy of info; acceptable use (no scraping, no fake posts, no contacting people outside the purpose); FreeLink can remove posts/accounts; Match terms → refunds page; liability limits (lawyer); governing law Bangladesh (lawyer).
 
 ### Tutor and guardian code of conduct
 Tutors: punctual, honest about qualifications, no requests for advance payment from guardians on FreeLink's behalf, no contact with students outside agreed sessions/channels, report concerns. Guardians: pay tutors on the agreed date, safe environment, a guardian or adult present at home for young students (recommended), respectful conduct. Both: no harassment; disputes → complaints process. Breach → warning, suspension, removal; serious → police.

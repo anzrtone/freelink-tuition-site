@@ -103,6 +103,7 @@ Arif H. · Dhaka University · ✓ Checked by FreeLink
 
 - **Auth (Phase 3)**: profiles, roles, `/login/`, `/account/`. Hard dependency: no ratings without identity.
 - **Matches**: admins must record matches (`/admin/matches/`, new in Phase 4, or the inbox's "Mark matched" action writes a `matches` row).
+- **Linking people who had no account at match time.** Today's guardians and tutors register through forms, not accounts, so `matches.guardian_profile_id` / `tutor_profile_id` will often be null. Flow: when the rating window opens, the admin sends the rating link; the person signs in with email OTP; the admin links the new profile to the match (`admin_link_match_party(match_id, role, profile_id)`, an audited RPC to add in 0004 during the build), after checking the phone number matches. Until linked, that party cannot rate (by design).
 - Tutor public profile opt-in (OQ P-4); legal review (OQ L-7).
 - `pg_cron` available on Supabase (verify on the plan in use).
 
