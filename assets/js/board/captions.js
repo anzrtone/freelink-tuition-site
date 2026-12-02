@@ -16,7 +16,7 @@ export function captionIG(l) {
     '👤 Tutor: ' + l.gender + '\n' +
     (l.notes ? '📝 ' + l.notes + '\n' : '') +
     '\nInterested? Apply on the board at freelinktuition.com with code ' + l.code + ', or DM us the code.\n\n' +
-    '0% commission. No media fee. You keep every taka you earn.\n\n' +
+    'Tutors pay 0% commission and no media fee. You keep every taka you earn.\n\n' +
     '#FreeLinkTuition #NoMediaFee #TuitionDhaka #HomeTutor #TutorWanted ' + areaTags;
 }
 
@@ -30,5 +30,5 @@ export function captionFB(l) {
     'Tutor preference: ' + l.gender + '\n' +
     (l.notes ? 'Note: ' + l.notes + '\n' : '') +
     '\nHow to apply: comment "' + l.code + '" below or apply at freelinktuition.com. We’ll call shortlisted tutors.\n\n' +
-    'No media fee, no commission, ever. 🙌';
+    'Tutors: no media fee, no commission, ever. 🙌';
 }

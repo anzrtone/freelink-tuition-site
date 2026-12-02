@@ -81,7 +81,7 @@ function cardHtml(p) {
     ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ''}
     <div class="foot"><div>${p.fee !== null ? `<div class="fee">${tk(p.fee)} <small>/month</small></div>` : (p.budget ? `<div class="budget-text">${esc(p.budget)}</div>` : '')}<div class="interest">${interestText}</div></div>
       ${p.status === 'available' ? `<button class="btn btn-primary btn-sm" type="button" data-apply="${esc(p.id)}">I’m interested</button>` : ''}</div>
-    ${p.status === 'matched' ? '<div class="stamp-m">MATCHED<small>0% FEE</small></div>' : ''}
+    ${p.status === 'matched' ? '<div class="stamp-m">MATCHED<small>0% FROM TUTOR</small></div>' : ''}
     <a class="match-banner" href="/match/">Don't want to sort through replies? <b>Let a FreeLink matcher do it.</b></a>
   </article>`;
 }

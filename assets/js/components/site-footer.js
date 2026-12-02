@@ -7,7 +7,7 @@ class SiteFooter extends HTMLElement {
     <div class="foot-grid">
       <div>
         <div class="brand-line">FreeLink Tuition</div>
-        <p>Connecting guardians with qualified student tutors across Bangladesh. By a student, for students. No media fee.</p>
+        <p>Connecting guardians with qualified student tutors across Bangladesh. By a student, for students. Tutors pay no media fee.</p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -28,7 +28,7 @@ class SiteFooter extends HTMLElement {
     </div>
     <div class="foot-bottom">
       <span>© 2026 FreeLink Tuition. All rights reserved.</span>
-      <span>By a student, for students. No media fee.</span>
+      <span>By a student, for students. Tutors pay no media fee.</span>
     </div>
   </div>
 </footer>`;

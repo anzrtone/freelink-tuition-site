@@ -22,7 +22,7 @@ function paint(ctx, l) {
   ctx.fillStyle = '#1f2b6b'; ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = 'rgba(255,255,255,.035)'; ctx.lineWidth = 2;
   for (let y = 40; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.fillStyle = '#fff'; ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.fillText('NO MEDIA FEE', W - 80, 130);
+  ctx.fillStyle = '#fff'; ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.fillText('TUTORS PAY NOTHING', W - 80, 130);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#141c4d'; ctx.font = '800 132px Poppins'; ctx.fillText('TUTOR', 92, 320);
   ctx.fillStyle = '#fff'; ctx.font = '800 148px Poppins'; ctx.fillText('WANTED', 88, 470);
