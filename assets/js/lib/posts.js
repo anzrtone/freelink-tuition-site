@@ -2,7 +2,8 @@
 // shape the board renders. Live rows only have the real view columns, so every extra
 // field is optional and the UI hides whatever the data does not have.
 import { isMock } from '../mode.js';
-import { fetchPosts } from './supabase.js';
+import { fetchPosts, fetchPost } from './supabase.js';
+import { POSTS_PAGE_SIZE } from '../config.js';
 import * as mock from './mock-store.js';
 
 const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
@@ -34,11 +35,29 @@ export function normalizePost(r) {
 }
 
 const ORDER = { available: 0, matched: 1, unavailable: 2 };
-export function sortPosts(list) {
-  return list.slice().sort((a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3) || b.createdAt - a.createdAt);
+const SORTS = {
+  newest: (a, b) => b.createdAt - a.createdAt,
+  pay: (a, b) => (b.fee ?? -1) - (a.fee ?? -1) || b.createdAt - a.createdAt,
+  open: (a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3) || b.createdAt - a.createdAt,
+};
+export const SORT_KEYS = Object.keys(SORTS);
+
+/** Sort loaded posts: 'newest' (default), 'pay' (highest fee first), 'open' (open first, then newest). */
+export function sortPosts(list, by = 'newest') {
+  return list.slice().sort(SORTS[by] || SORTS.newest);
 }
 
-export async function loadPosts() {
-  const rows = isMock ? await mock.listPosts() : await fetchPosts();
-  return sortPosts(rows.map(normalizePost));
+/**
+ * One page of posts, newest first. hasMore is true when the page came back full,
+ * so "Load more" may find more (one extra empty fetch at the very end is fine).
+ */
+export async function loadPage(offset = 0, limit = POSTS_PAGE_SIZE) {
+  const rows = isMock ? await mock.listPosts({ offset, limit }) : await fetchPosts({ offset, limit });
+  return { posts: rows.map(normalizePost), hasMore: rows.length === limit };
+}
+
+/** One post by FL code or id (for /posts/?id=), or null. */
+export async function loadOne(key) {
+  const row = isMock ? await mock.getPost(key) : await fetchPost(key);
+  return row ? normalizePost(row) : null;
 }

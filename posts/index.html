@@ -28,16 +28,32 @@
     </div>
 
     <form class="filters" id="filters" role="search" aria-label="Filter tuition posts" onsubmit="return false">
-      <div class="f search"><label for="q">Search</label><input id="q" type="search" placeholder="Subject, grade, area or code"></div>
-      <div class="f" id="fAreaBox" hidden><label for="fArea">Area</label><select id="fArea"><option value="">All areas</option></select></div>
-      <div class="f" id="fCurBox" hidden><label for="fCur">Curriculum</label><select id="fCur"><option value="">All</option></select></div>
-      <div class="f" id="fFeeBox" hidden><label for="fFee">Minimum salary</label>
-        <select id="fFee"><option value="0">Any</option><option value="4000">Tk 4,000+</option><option value="6000">Tk 6,000+</option><option value="8000">Tk 8,000+</option><option value="10000">Tk 10,000+</option></select></div>
-      <label class="chk"><input type="checkbox" id="fMatched" checked> Show matched</label>
+      <div class="f-bar">
+        <div class="f search"><label for="q">Search</label><input id="q" type="search" placeholder="Subject, grade, area or code"></div>
+        <button class="btn btn-ghost f-toggle" type="button" id="fToggle" aria-expanded="false" aria-controls="fMore">Filters<span id="fCount"></span></button>
+        <div class="view-switch" role="group" aria-label="Card view">
+          <button type="button" data-view="compact" aria-pressed="true">Compact</button>
+          <button type="button" data-view="detailed" aria-pressed="false">Detailed</button>
+        </div>
+      </div>
+      <div class="f-more" id="fMore">
+        <div class="f" id="fAreaBox" hidden><label for="fArea">Area</label><select id="fArea"><option value="">All areas</option></select></div>
+        <div class="f" id="fCurBox" hidden><label for="fCur">Curriculum</label><select id="fCur"><option value="">All</option></select></div>
+        <div class="f" id="fFeeBox" hidden><label for="fFee">Minimum salary</label>
+          <select id="fFee"><option value="0">Any</option><option value="4000">Tk 4,000+</option><option value="6000">Tk 6,000+</option><option value="8000">Tk 8,000+</option><option value="10000">Tk 10,000+</option></select></div>
+        <div class="f"><label for="fSort">Sort</label>
+          <select id="fSort"><option value="newest">Newest first</option><option value="pay" id="fSortPay">Highest pay</option><option value="open">Open first</option></select></div>
+        <label class="chk"><input type="checkbox" id="fMatched" checked> Show matched</label>
+      </div>
     </form>
 
+    <div class="notice" id="notice" role="status" hidden></div>
     <div class="count" id="count" aria-live="polite"></div>
-    <div class="board" id="boardGrid"><p class="board-msg">Loading open posts...</p></div>
+    <div class="board" id="boardGrid" aria-busy="true">
+      <div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div>
+      <p class="sr-only">Loading open posts...</p>
+    </div>
+    <div class="more-wrap"><button class="btn btn-ghost" type="button" id="loadMore" hidden>Load more tuitions</button></div>
   </div>
 </main>
 

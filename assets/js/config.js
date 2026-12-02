@@ -19,7 +19,8 @@ export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-
 // Table / view names (unchanged)
 export const POSTS_VIEW = 'posts_public';
 export const INTERESTS_TABLE = 'post_interests';
-export const POSTS_LIMIT = 100;
+// The board fetches newest first, this many at a time ("Load more" fetches the next batch).
+export const POSTS_PAGE_SIZE = 30;
 
 // Contact (used for WhatsApp fallbacks and the FreeLink Match call to action)
 export const WHATSAPP_LOCAL = '01963774455';

@@ -1,6 +1,6 @@
 // Live-mode Supabase access. Same project, view, table and payloads as the old index.html.
 // supabase-js is imported lazily so mock mode never touches the network.
-import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_JS_URL, POSTS_VIEW, INTERESTS_TABLE, POSTS_LIMIT } from '../config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_JS_URL, POSTS_VIEW, INTERESTS_TABLE, POSTS_PAGE_SIZE } from '../config.js';
 import { isMock } from '../mode.js';
 
 let clientPromise;
@@ -12,12 +12,35 @@ function getClient() {
   return clientPromise;
 }
 
-/** select * from posts_public limit 100 */
-export async function fetchPosts() {
+/**
+ * One page of posts, newest first:
+ * select * from posts_public order by created_at desc range(offset, offset+limit-1)
+ * Ordering on the server matters: without it, a limit could leave the newest posts out.
+ */
+export async function fetchPosts({ offset = 0, limit = POSTS_PAGE_SIZE } = {}) {
   const sb = await getClient();
-  const { data, error } = await sb.from(POSTS_VIEW).select('*').limit(POSTS_LIMIT);
+  const { data, error } = await sb.from(POSTS_VIEW).select('*')
+    .order('created_at', { ascending: false })
+    .range(offset, offset + limit - 1);
   if (error) throw error;
   return data || [];
+}
+
+/**
+ * One post by its FL code (if the view has a code column) or by id. Returns null when not found.
+ * Used by single-post links (/posts/?id=FL-0150) when the post is not on the first page.
+ */
+export async function fetchPost(key) {
+  const sb = await getClient();
+  const isCode = /^FL-\d+$/i.test(key);
+  const { data, error } = await sb.from(POSTS_VIEW).select('*')
+    .eq(isCode ? 'code' : 'id', isCode ? key.toUpperCase() : key).limit(1);
+  if (error) {
+    // The live view may not have a code column yet (planned SQL 0003). Treat as "not found".
+    console.warn('single post fetch failed', error);
+    return null;
+  }
+  return (data && data[0]) || null;
 }
 
 /** insert into post_interests { post_id, tutor_name, tutor_phone } */

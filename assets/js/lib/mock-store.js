@@ -38,9 +38,25 @@ export async function initStore() {
 
 export const codeFor = (n) => 'FL-' + String(n).padStart(4, '0');
 
-export async function listPosts() {
+const withCount = (s, p) => ({ ...p, interest_count: s.interests.filter((i) => i.post_id === p.id).length });
+
+/** All posts (admin pages). With { offset, limit }: one page, newest first, like the live query. */
+export async function listPosts(page) {
   const s = await initStore();
-  return s.posts.map((p) => ({ ...p, interest_count: s.interests.filter((i) => i.post_id === p.id).length }));
+  if (!page) return s.posts.map((p) => withCount(s, p));
+  const { offset = 0, limit = 30 } = page;
+  return s.posts.slice()
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+    .slice(offset, offset + limit)
+    .map((p) => withCount(s, p));
+}
+
+/** One post by FL code or id, or null. */
+export async function getPost(key) {
+  const s = await initStore();
+  const k = String(key).toUpperCase();
+  const p = s.posts.find((x) => String(x.code).toUpperCase() === k || String(x.id) === String(key));
+  return p ? withCount(s, p) : null;
 }
 export async function listInterests() { return (await initStore()).interests.slice(); }
 export async function nextCode() { return codeFor((await initStore()).nextCode); }

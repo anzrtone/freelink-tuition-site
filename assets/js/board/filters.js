@@ -1,4 +1,5 @@
-// Board filters. State lives in the URL query, e.g. /posts/?area=gulshan&curriculum=edexcel
+// Board filters. State lives in the URL query, e.g. /posts/?area=gulshan&curriculum=edexcel&sort=pay
+// ?id=FL-0150 opens one post (single-post link); it is dropped as soon as the filters change.
 // Matching is case-insensitive and "contains" on a slug, so ?area=gulshan finds "Gulshan 2".
 import { slug } from '../lib/format.js';
 import { mockViaUrl } from '../mode.js';
@@ -11,6 +12,8 @@ export function readFilters(search = location.search) {
     curriculum: p.get('curriculum') || '',
     minfee: Number(p.get('minfee')) || 0,
     showMatched: p.get('matched') !== '0',
+    sort: ['newest', 'pay', 'open'].includes(p.get('sort')) ? p.get('sort') : 'newest',
+    id: (p.get('id') || '').trim(),
   };
 }
 
@@ -22,6 +25,8 @@ export function writeFilters(f) {
   if (f.curriculum) p.set('curriculum', f.curriculum);
   if (f.minfee) p.set('minfee', String(f.minfee));
   if (!f.showMatched) p.set('matched', '0');
+  if (f.sort && f.sort !== 'newest') p.set('sort', f.sort);
+  if (f.id) p.set('id', f.id);
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
 }
@@ -41,6 +46,11 @@ export function applyFilters(posts, f) {
     }
     return true;
   });
+}
+
+/** How many of the "more filters" (not search) are active, for the "Filters (2)" button. */
+export function activeCount(f) {
+  return (f.area ? 1 : 0) + (f.curriculum ? 1 : 0) + (f.minfee ? 1 : 0) + (f.showMatched ? 0 : 1) + (f.sort !== 'newest' ? 1 : 0);
 }
 
 /** Distinct values for a select; the control is hidden when the data has none. */
