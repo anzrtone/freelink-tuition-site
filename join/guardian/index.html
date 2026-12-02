@@ -28,10 +28,9 @@
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
           <div class="field"><label for="g-name">Your name</label><input id="g-name" type="text" name="Name" placeholder="e.g. Rahima Begum" required></div>
           <div class="field"><label for="g-phone">Phone number</label><input id="g-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
-          <!-- TODO(owner): NID/passport number and exact address are collected in a public form. Move them out
-               (collect only after a match is agreed, over a private channel) once the owner agrees. Left as-is for now. -->
-          <div class="field"><label for="g-nid">NID or passport number</label><input id="g-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
-          <div class="field"><label for="g-address">Exact address</label><input id="g-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Mirpur, Dhaka" required></div>
+          <!-- No NID or exact address here (ADR-0010). FreeLink checks ID only after a match is confirmed, and the
+               guardian shares the exact address directly with the chosen tutor for home tuition. -->
+          <div class="field"><label for="g-area">Area</label><input id="g-area" type="text" name="Area" placeholder="e.g. Mirpur 10, Dhaka" autocomplete="address-level3" required></div>
           <div class="field"><label for="g-subject">Subject(s) needed</label><input id="g-subject" type="text" name="Subjects needed" placeholder="e.g. Class 9 Math, Physics" required></div>
           <div class="field"><label for="g-curriculum">Curriculum</label><input id="g-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
           <div class="field"><label for="g-grade">Grade</label><input id="g-grade" type="text" name="Grade" placeholder="e.g. Class 9"></div>
@@ -39,6 +38,7 @@
           <div class="field"><label for="g-budget">Budget</label><input id="g-budget" type="text" name="Budget" placeholder="e.g. 3000 to 5000 taka per month"></div>
           <div class="field"><label for="g-start">Preferred start date</label><input id="g-start" type="text" name="Preferred start date" placeholder="e.g. Within this week, or a date"></div>
           <div class="field"><label for="g-notes">Notes</label><textarea id="g-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
+          <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. Read our <a href="/policies/privacy/">privacy notice</a>.</p>
           <button class="btn btn-primary" type="submit">Register as a guardian</button>
         </form>
       </div>

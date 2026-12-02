@@ -98,6 +98,8 @@ nav.pages .tag{display:none}
 }
 .form-error a{font-weight:700;text-decoration:underline}
 .form-success{font-weight:700;color:var(--brand);margin-top:6px}
+.consent{font-size:.82rem;color:var(--ink-soft);line-height:1.45;margin:2px 0 0}
+.consent a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- dialog ---------- */
 dialog{

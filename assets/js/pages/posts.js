@@ -110,7 +110,7 @@ function openApply(id) {
     <form class="form" id="applyForm" novalidate>
       <div class="field"><label for="aName">Your name</label><input id="aName" autocomplete="name" required></div>
       <div class="field"><label for="aPhone">Phone</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required></div>
-      <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed.</div>
+      <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed. By sending this you agree FreeLink may store your name and phone to contact you. <a href="/policies/privacy/">Privacy notice</a>.</div>
       <div class="form-error" id="aErr" role="alert" hidden></div>
       <button class="btn btn-primary" type="submit" id="aSend">Send my interest</button>
     </form>`;

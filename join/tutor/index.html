@@ -28,11 +28,9 @@
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
           <div class="field"><label for="t-name">Your name</label><input id="t-name" type="text" name="Name" placeholder="e.g. Arif Hasan" required></div>
           <div class="field"><label for="t-phone">Phone number</label><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" required></div>
-          <!-- TODO(owner): NID/passport number and exact address are collected in a public form. Move them out
-               (collect only after a match is agreed, over a private channel) once the owner agrees. Left as-is for now. -->
-          <div class="field"><label for="t-nid">NID or passport number</label><input id="t-nid" type="text" name="NID or passport number" placeholder="e.g. 1234567890" required></div>
+          <!-- No NID or exact address here (ADR-0010). FreeLink checks a tutor's ID only after a match is confirmed. -->
           <div class="field"><label for="t-subject">Subject(s) you teach</label><input id="t-subject" type="text" name="Subjects taught" placeholder="e.g. English, Chemistry" required></div>
-          <div class="field"><label for="t-address">Exact address</label><input id="t-address" type="text" name="Exact address" placeholder="e.g. House 12, Road 4, Chittagong" required></div>
+          <div class="field"><label for="t-area">Areas you can teach in</label><input id="t-area" type="text" name="Area" placeholder="e.g. Agrabad, GEC Circle, Chittagong" required></div>
           <div class="field"><label for="t-curriculum">Curriculum</label><input id="t-curriculum" type="text" name="Curriculum" placeholder="e.g. Bangla medium, English medium, English version, Madrasah"></div>
           <div class="field"><label for="t-school">School name</label><input id="t-school" type="text" name="School name" placeholder="e.g. Chittagong Collegiate School"></div>
           <div class="field"><label for="t-college">College name</label><input id="t-college" type="text" name="College name" placeholder="e.g. Chittagong College"></div>
@@ -41,6 +39,7 @@
           <div class="field"><label for="t-ssc">SSC/equivalent grades</label><input id="t-ssc" type="text" name="SSC or equivalent grades" placeholder="e.g. GPA 5.00"></div>
           <div class="field"><label for="t-hsc">HSC/equivalent grades</label><input id="t-hsc" type="text" name="HSC or equivalent grades" placeholder="e.g. GPA 4.83"></div>
           <div class="field"><label for="t-notes">Notes</label><textarea id="t-notes" name="Notes" rows="3" placeholder="Anything else that would help us match you"></textarea></div>
+          <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. Read our <a href="/policies/privacy/">privacy notice</a>.</p>
           <button class="btn btn-primary" type="submit">Register as a tutor</button>
         </form>
       </div>

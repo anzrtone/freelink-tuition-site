@@ -65,6 +65,7 @@
 /* interest dialog */
 .dlg .form{gap:12px}
 .dlg .fine{font-size:.78rem;color:var(--ink-soft);border:1px dashed var(--rule-blue);border-radius:8px;padding:8px 10px;background:var(--paper-dark)}
+.dlg .fine a{color:var(--brand);font-weight:600;text-decoration:underline}
 .dlg .success{text-align:center;padding:10px 0 4px}
 .dlg .success .big{font-family:var(--font-hand);font-size:2.6rem;color:var(--stamp-red);line-height:1}
 .dlg .field input{background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:8px;padding:0 10px}
