@@ -69,8 +69,8 @@ function cardHtml(p) {
   if (p.budget && p.fee === null) meta.push(['Budget', p.budget]);
   if (p.startDate) meta.push(['Start', p.startDate]);
   const n = p.interestCount;
-  const interestText = p.status === 'matched' && p.matchedWith ? 'Matched with ' + esc(p.matchedWith)
-    : p.status === 'matched' ? 'Matched'
+  // The matched tutor's name is never shown publicly (it would tie a named tutor to a child's class and area).
+  const interestText = p.status === 'matched' ? 'Matched ✓'
     : n ? n + ' tutor' + (n === 1 ? '' : 's') + ' interested' : 'Be the first to apply';
   return `<article class="ticket ${esc(p.status)}" data-id="${esc(p.id)}">
     <div class="row1">${p.code ? `<span class="code">${esc(p.code)}</span>` : ''}<span class="pill ${esc(p.status)}">${STATUS_LABEL[p.status] || esc(p.status)}</span>${p.createdAt ? `<span class="ago">${ago(p.createdAt)}</span>` : ''}</div>

@@ -11,8 +11,10 @@ export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQMyeqhErZ4hwABj4x_aTUUJq0LSzQXeHpv9CtuSLw1DTo609WglekyIo3VnLOdgHgyQ/exec';
 
 // supabase-js is loaded on demand, and only in live mode (never in mock mode).
-// Same package and major version as the old <script> tag, in its ES-module build.
-export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Pinned to an exact version (was the floating @2, which resolved to 2.120.0 on 2026-12-02) so a
+// new release can't change the live site without us knowing. Upgrade deliberately: change the
+// version here, test in live-like mode, upload. Planned next step: self-host this file (threat T12).
+export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
 // Table / view names (unchanged)
 export const POSTS_VIEW = 'posts_public';
