@@ -11,7 +11,7 @@ The owner's rule: "If it is not written down, it does not exist." Work will span
 - Every doc starts with `Status: <Draft | Proposed | Agreed with owner | Built | Superseded> · YYYY-MM-DD`.
 - Naming: ADRs `ADR-NNNN-kebab-title.md` (never renumbered; superseded ADRs stay, with a link to the replacement); research `R-NNN-…`; runbooks `kebab.md`; planned SQL `NNNN_snake_name.sql`.
 - `docs/00-start-here/STATE-OF-THE-PROJECT.md` is the one file that says what's live, what's in progress, what's blocked. Updated at the end of every working session.
-- `CHANGELOG.md` at repo root, newest first, one line per user-visible change, grouped by date (Keep-a-Changelog style headings: Added / Changed / Fixed / Removed / Security).
+- `docs/CHANGELOG.md`, newest first, one line per user-visible change, grouped by date (Keep-a-Changelog style headings: Added / Changed / Fixed / Removed / Security).
 - "Done" for docs: spec acceptance criteria checked; ADR status updated; runbook rehearsed once; STATE and CHANGELOG updated.
 
 ## Consequences
