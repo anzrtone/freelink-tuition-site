@@ -127,7 +127,7 @@ Tutors: punctual, honest about qualifications, no requests for advance payment f
 What FreeLink checks and **what it does not** (be exact; OQ P-2, L-5). Advice to guardians (adult at home for under-12s, meet the tutor first, check student ID). How to report a concern (WhatsApp, marked urgent; response target same day). What FreeLink does on a report (suspend tutor from board immediately pending review; inform guardian; police if a crime is alleged). Never ask for or store students' photos.
 
 ### Refund policy (FreeLink Match)
-Blocked by OQ M-1/M-3/L-6. Placeholder: full refund if fewer than 3 tutors are sent within 24 hours of payment; partial/no refund once 3 tutors were sent; refund method = same channel (bKash/Nagad) within 7 days. Clear "how to ask".
+Structure template now in [freelink-match SPEC](../freelink-match/SPEC.md) §4 (owner asked for best-guess templates, 2026-12-02). Lawyer review still needed (L-6). Short version: full refund if fewer than 3 tutors are sent within 24 hours of payment; partial/no refund once 3 tutors were sent; refund method = same channel (bKash/Nagad) within 7 days. Clear "how to ask".
 
 ### Complaints and disputes
 Steps: (1) message FreeLink with post code; (2) acknowledgement in 24h; (3) FreeLink hears both sides; (4) outcome in 7 days; (5) escalation to the owner. Covers rating disputes (rating-system spec).

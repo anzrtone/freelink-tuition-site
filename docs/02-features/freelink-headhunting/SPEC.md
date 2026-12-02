@@ -146,7 +146,9 @@ Phase 3 auth + storage; L-4 (blocker), M-2, M-5, L-1; Turnstile; admin UI patter
 
 ## Phase
 
-**Phase 6** (last; legal-heavy). A **static `/headhunting/` interest page with an employer form going to Apps Script** could ship earlier as a demand test (S effort), if the owner wants, with no candidate data collected.
+Owner (OQ P-1, 2026-12-02): Headhunting is **equal priority** with Studio. So:
+- **Phase 2 (demand test, S effort):** static `/headhunting/` page + **employer-only** brief form → Worker → Apps Script (`form=employer`). Wording: "We're opening soon; tell us what you're hiring for." No candidate data, no CVs, no fees taken. The licence question (L-4) doesn't block *asking* employers about demand, but the lawyer should confirm even that before it goes public.
+- **Phase 6 (full):** candidates, CVs, pipeline, placements. Still blocked on L-4 and business registration (M-2 "not yet").
 
 ## Acceptance criteria (testable)
 

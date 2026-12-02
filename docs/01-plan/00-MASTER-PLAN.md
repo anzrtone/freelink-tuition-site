@@ -1,4 +1,6 @@
-Status: Draft (awaiting owner review) · 2026-12-02 · Written last; reflects the specs, ADRs and schema plan.
+Status: Draft, updated with the owner's first answers (2026-12-02) · Written last; reflects the specs, ADRs and schema plan.
+
+> **Owner answers 2026-12-02:** keep the cream look (B-1 ✅); collect NID/address only where logically necessary (D-1 ✅); a lawyer will review (L-1 ✅); not a registered business yet (M-2); Studio and Headhunting are equal priority (P-1 ✅); Match structure: best-guess template drafted for tweaking (M-1 ✅, [freelink-match SPEC](../02-features/freelink-match/SPEC.md)). **Still open:** domain/DNS (H-1, "later"), Supabase access (S-1, "soon"), live schema (S-2), admin list (A-1, later). Phase 1 can start now.
 
 # FreeLink master plan
 
@@ -45,8 +47,8 @@ Effort is for one developer + Claude, in working days, as honest ranges.
 - **Mock/live:** docs + tests only.
 
 ### Phase 1: Truth, safety, brand, board, about (12–20 days) · *no backend access needed*
-- **Entry:** OQ D-1 (remove NID), M-1/B-5 (wording), B-1 (look) answered.
-- **Work (order):** 1) remove NID/address + add Area + consent lines (ADR-0010); 2) claims wording, 20 strings (ADR-0006); 3) hide matched tutor name; 4) self-host pinned supabase-js; 5) brand colours `#1B2A63` incl. card "TUTOR" fix; 6) listing cards Option A + pagination + `?id=` + error state; 7) `/about/`, `/about/how-we-earn/`; 8) policy drafts (unpublished/`noindex` until lawyer); 9) owner adds formula-escaping to Apps Script.
+- **Entry:** D-1 ✅, B-1 ✅, M-1 ✅ (template). Only B-5 (approve exact wording) remains; work can start and the wording gets approved on the screenshots.
+- **Work (order):** 1) remove NID/address + add Area + consent lines (ADR-0010); 2) claims wording, 20 strings (ADR-0006); 3) hide matched tutor name; 4) self-host pinned supabase-js; 5) brand colours `#1B2A63` incl. card "TUTOR" fix; 6) listing cards Option A + pagination + `?id=` + error state; 7) `/about/`, `/about/how-we-earn/`; 8) **`/match/` copy from the Match template** (tiers, 24h promise, refund summary) + `/policies/refunds/` draft; 9) policy drafts (unpublished/`noindex` until the lawyer reviews, L-1 ✅); 10) owner adds formula-escaping to Apps Script.
 - **Exit:** all Phase 1 tests pass (TEST-PLAN P1); owner approved screenshots and wording; uploaded live.
 - **Mock/live:** built and tested in mock; live behaviour unchanged except the removed fields (Apps Script receives two fewer fields; owner confirms the Sheet copes).
 
@@ -55,7 +57,7 @@ Effort is for one developer + Claude, in working days, as honest ranges.
 - **Work:** cloudflare-migration runbook Stages 1–7: Pages, nameservers, TLS, HSTS, headers (CSP report-only → enforced, plus the inline-script/style cleanups), Turnstile, Worker `/api/forms` (ADR-0012), rate limit, Access on `/admin/*`, email routing.
 - **Exit:** TEST-PLAN P2 passes; 2 weeks with no CSP violations; email verified.
 - **Mock/live:** Turnstile stubbed in mock; Worker unit-tested with stubbed fetch.
-- **Optional pull-forward:** `/studio/` page + quote form (to Apps Script) once Turnstile exists.
+- **Revenue demand tests (owner: Studio and Headhunting equal priority, P-1):** once Turnstile works, ship `/studio/` (quote form, `form=studio`) and `/headhunting/` (employer-only brief form, `form=employer`), both → Worker → Apps Script. +2–4 days. Leads only, no payments (M-2), no candidate data.
 
 ### Phase 3: Supabase foundations: auth, RLS, admin (13–20 days) · *blocked on OQ S-1*
 - **Entry:** Supabase access; supabase-first-setup steps 1–5 done (backup, schema snapshot, security check).
@@ -83,13 +85,13 @@ Effort is for one developer + Claude, in working days, as honest ranges.
 | Phase | Effort | Blocked on |
 |---|---|---|
 | 0 | 3–5 d | owner |
-| 1 | 12–20 d | owner decisions only |
-| 2 | 6–10 d | domain access |
+| 1 | 12–21 d | nothing (B-5 wording approved during review) |
+| 2 | 8–14 d (incl. Studio + Headhunting demand pages) | domain access (H-1, "later") |
 | 3 | 13–20 d | Supabase access |
 | 4 | 10–15 d | Phase 3 |
 | 5 | 5–8 d | owner priorities |
 | 6 | 15–25 d | lawyer |
-| **Total** | **64–103 working days ≈ 13–21 weeks** | |
+| **Total** | **67–108 working days ≈ 13–22 weeks** | |
 
 ## 4. Dependency graph (text)
 
@@ -154,17 +156,19 @@ What can be fully built and tested **now in mock mode**: all of Phase 1; the Wor
 | R13 | Navy brand makes the site feel flat/dark | Medium | Low | Owner | Screenshot review; accents; B-6 | 1 |
 | R14 | Two diverging site versions (live upload vs branch) | Medium | Medium | Owner | Confirm which version is live (STATE file); deploy from git only after Phase 2 | 0 |
 | R15 | Apps Script changes needed but code not in repo | High | Medium | Owner | Owner pastes code into docs (S-6); Worker keeps payload identical | 0–2 |
+| R16 | Taking money (Match, later Studio/Headhunting) before the business is registered (M-2 "not yet") | Medium | Medium | Owner | Match ledger for every taka; Studio/Headhunting take no payments until registered; accountant (M-7) before volume grows | 1+ |
+| R17 | Phase 2 slips because domain access comes "later" (H-1) | High | Medium | Owner | Phase 1 and all mock/local work continue; Studio and Headhunting demand pages can ship on the current host without Turnstile only if the owner accepts more spam (not recommended) | 2 |
 
 ## 8. First two weeks (one developer + Claude)
 
 Ordered. Items marked 👤 need the owner.
 
 **Week 1**
-1. 👤 Owner reviews this plan and answers the top-10 questions (1–2 h). Developer meanwhile:
+1. ✅ Owner answered the top 10 (2026-12-02). 👤 Still to do: tweak the Match template placeholders; say when domain access (H-1) and Supabase (S-1) are coming. Developer meanwhile:
 2. Create `tests/` harness: config, stubs, smoke/links/payload/claims/a11y; record baseline payloads, screenshots, page weights (TEST-PLAN P0). *(1.5–2 d)*
 3. 👤 Hosting discovery with the owner on a call (runbook Stage 0) → `R-005`. *(0.5 d)*
 4. 👤 Owner pastes Apps Script code into `docs/06-research/apps-script-current.md`; developer reviews (fields, Sheet columns, formula escaping). *(0.5 d)*
-5. Phase 1 item 1: remove NID/address, add Area, consent lines; payload diff test. *(0.5 d)* **Ship as soon as D-1 is answered.**
+5. Phase 1 item 1: remove NID/address, add Area, consent lines; payload diff test. *(0.5 d)* **D-1 answered: ship first.**
 6. Phase 1 item 3–4: hide matched tutor name; self-host pinned supabase-js. *(0.5 d)*
 
 **Week 2**
@@ -180,7 +184,7 @@ Ordered. Items marked 👤 need the owner.
 | Questions for the owner | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) |
 | Tests per phase | [TEST-PLAN.md](TEST-PLAN.md) |
 | Self-review of this plan | [REVIEW-NOTES.md](REVIEW-NOTES.md) |
-| Feature specs | `docs/02-features/*/SPEC.md` |
+| Feature specs | `docs/02-features/*/SPEC.md` (7 requested features + `freelink-match` template) |
 | Decisions | `docs/03-decisions/ADR-0001` … `ADR-0013` |
 | Database | `docs/04-database/SCHEMA-PLAN.md`, `planned-sql/0001…0008` |
 | Operations | `docs/05-runbooks/*.md` |

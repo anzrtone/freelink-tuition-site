@@ -122,7 +122,9 @@ Turnstile/Worker (Phase 2) for the form; OQ M-2, M-4, B-3; Apps Script owner add
 
 ## Phase
 
-**Phase 5** (or pulled into the end of Phase 2 if the owner prioritises Studio, OQ P-1).
+Owner (OQ P-1, 2026-12-02): Studio and Headhunting are **equal priority**, both revenue models. So:
+- **Phase 2 (demand test):** `/studio/` page + quote form → Worker → Apps Script (`form=studio`), as soon as Turnstile exists. Leads only; **no payments** until the business is registered (OQ M-2 "not yet").
+- **Phase 5 (full):** demo, case studies, `studio_leads` table, admin list.
 
 ## Acceptance criteria (testable)
 

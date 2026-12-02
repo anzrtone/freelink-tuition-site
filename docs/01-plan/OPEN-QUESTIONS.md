@@ -8,6 +8,23 @@ Who: **O** = owner (founder), **L** = lawyer, **A** = accountant/tax adviser, **
 
 ## Top 10 blocking questions (answer these first)
 
+**Owner answered on 2026-12-02.** Short status:
+
+| # | ID | Owner's answer | Status |
+|---|---|---|---|
+| 1 | H-1 | "Will tell you later" | ⏳ Open. Phase 2 stays blocked |
+| 2 | M-1 | "Make general templates and guesses for the best structure; we'll tweak it later" | ✅ Template drafted: [freelink-match SPEC](../02-features/freelink-match/SPEC.md). Its numbers are placeholders |
+| 3 | B-1 | "Keep the cream" | ✅ Agreed: cream notebook look, navy `#1B2A63` brand (ADR-0004) |
+| 4 | D-1 | "Put them where it should be necessary logically" | ✅ Agreed: NID/address leave the public forms; ID is checked only after a confirmed match, address only when a home tuition is confirmed (ADR-0010) |
+| 5 | S-1 | "Soon" | ⏳ Open. No date yet |
+| 6 | S-2 | "I don't know yet" | ⏳ Open. Answered from the dashboard on day 1 of access (supabase-first-setup step 3) |
+| 7 | L-1 | "Yes" | ✅ A lawyer will review. Drafts stay unpublished until then. Budget still unknown |
+| 8 | M-2 | "Not yet" | ✅ Not registered. Studio and Headhunting take no payments until registered. **New risk:** Match may already take money (see M-1 template) |
+| 9 | P-1 | "Do both, doesn't matter; they are both our revenue models" | ✅ Equal priority. Both get demand-test pages early; full builds follow (master plan updated) |
+| 10 | A-1 | "Not too important yet, will work later" | ⏸ Deferred. Assume the owner + one developer until Access is set up |
+
+Original questions and the assumptions used:
+
 | # | ID | Question | Blocks | Assumption meanwhile |
 |---|---|---|---|---|
 | 1 | H-1 | Who controls the domain `freelinktuition.com` (registrar login), where is DNS, and where are files uploaded today? | All of Cloudflare (Phase 2) | Unknown host; a discovery runbook is step 1 |
@@ -110,4 +127,14 @@ Who: **O** = owner (founder), **L** = lawyer, **A** = accountant/tax adviser, **
 
 ## Answered
 
-_(none yet)_
+| Date | ID | Answer | What changed |
+|---|---|---|---|
+| 2026-12-02 | M-1 | Draft templates and best-guess structure; tweak later | New `docs/02-features/freelink-match/SPEC.md` with pricing, flow, refund rules and message templates (all placeholders) |
+| 2026-12-02 | B-1 | Keep the cream | ADR-0004 → Agreed with owner |
+| 2026-12-02 | D-1 | Collect only where logically necessary | ADR-0010 → Agreed with owner. ID after match; address only for confirmed home tuition |
+| 2026-12-02 | L-1 | Yes, a lawyer will review | Policy drafts stay `noindex`/unpublished until reviewed. Lawyer budget still to confirm |
+| 2026-12-02 | M-2 | Not registered yet | No Studio/Headhunting payments; Match money flagged as a risk (R16) |
+| 2026-12-02 | P-1 | Both, equal priority | Master plan: Studio and Headhunting demand-test pages pulled into Phase 2; full builds stay in Phases 5–6 |
+| 2026-12-02 | A-1 | Later | Deferred |
+
+Still open from the top 10: **H-1** (later), **S-1** (soon), **S-2** (unknown until access).

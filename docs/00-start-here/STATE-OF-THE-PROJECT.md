@@ -16,17 +16,18 @@ Update this at the end of every working session. Keep it short; details live in 
 
 | What | Where | Status |
 |---|---|---|
-| Planning phase | branch `docs/plan` | Plan written, awaiting owner review |
+| Planning phase | branch `docs/plan` | Plan written; owner answered the top 10 (2026-12-02). Phase 1 is unblocked |
+| FreeLink Match structure | `docs/02-features/freelink-match/SPEC.md` | Best-guess template; owner to tweak placeholders |
 
 ## Blocked
 
 | What | Blocked on |
 |---|---|
-| Cloudflare move | OQ H-1 (domain/DNS/host access) |
-| Supabase work, RLS audit | OQ S-1 (access) |
-| Policy publication | OQ L-1 (lawyer) |
-| Headhunting launch | OQ L-4 (licensing) |
-| Claims wording fix | OQ M-1, B-5 (owner) |
+| Cloudflare move, Turnstile, Studio/Headhunting demand pages | OQ H-1 (domain access: owner "will tell later") |
+| Supabase work, RLS audit | OQ S-1 (access: "soon") |
+| Policy publication | Lawyer review (L-1: yes, engaged later) |
+| Headhunting full launch | OQ L-4 (licensing), M-2 (not registered yet) |
+| Any Studio/Headhunting payments | M-2 (not registered yet) |
 
 ## Known risks right now
 
