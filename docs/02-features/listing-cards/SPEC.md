@@ -1,4 +1,4 @@
-Status: Draft · 2026-12-02 · Decision records: [ADR-0011 single-post links](../../03-decisions/ADR-0011-single-post-links.md)
+Status: Built on `feat/phase-1` (mock-tested; live query untested) · 2026-12-02 · Decision records: [ADR-0011 single-post links](../../03-decisions/ADR-0011-single-post-links.md)
 
 # Listing cards: compact, scannable, strongly branded
 

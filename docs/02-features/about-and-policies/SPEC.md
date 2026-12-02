@@ -1,4 +1,4 @@
-Status: Draft · 2026-12-02 · **All policy text produced from this spec is DRAFT and not legal advice. Nothing is published until owner sign-off and lawyer review (OQ L-1).**
+Status: Built on `feat/phase-1` (policies are drafts: noindex + Draft banner) · 2026-12-02 · **All policy text produced from this spec is DRAFT and not legal advice. Nothing is published until owner sign-off and lawyer review (OQ L-1).**
 
 Decision records: [ADR-0006 fee-model wording](../../03-decisions/ADR-0006-fee-model-wording.md), [ADR-0010 sensitive data](../../03-decisions/ADR-0010-sensitive-data-collection.md)
 

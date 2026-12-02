@@ -25,6 +25,16 @@ class SiteFooter extends HTMLElement {
           <li><a href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/about/how-we-earn/">How we make money</a></li>
+          <li><a href="/policies/">Policies</a></li>
+          <li><a href="/policies/privacy/">Privacy notice</a></li>
+          <li><a href="/policies/refunds/">Refunds</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 FreeLink Tuition. All rights reserved.</span>

@@ -23,3 +23,19 @@
 .steps p{color:var(--chalk-muted);font-size:.92rem}
 .fine-print{margin-top:var(--s-5);font-size:.85rem;color:var(--ink-soft)}
 .cta-end{margin-top:var(--s-5)}
+
+.hero-terms{margin-top:16px;font-size:.9rem;color:var(--ink-soft);max-width:60ch}
+.hero-terms a,.promise-link a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+.match-prices{padding-bottom:0}
+.tiers{display:grid;gap:var(--s-4);grid-template-columns:1fr}
+@media (min-width:721px){.tiers{grid-template-columns:repeat(3,1fr);gap:20px}}
+.tier{border-top:6px solid var(--brand)}
+.tier h3{font-size:1rem;color:var(--ink-soft);font-weight:600}
+.tier-price{font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--brand);line-height:1.1;margin:4px 0}
+.tier p{color:var(--ink-soft);font-size:.92rem}
+.promise{margin-top:var(--s-5)}
+.promise h3{font-size:1.1rem;margin-bottom:8px}
+.promise ul{list-style:disc;padding-left:1.2em;display:grid;gap:6px;color:var(--ink)}
+.promise li::marker{color:var(--accent)}
+.promise-link{margin-top:12px;font-size:.92rem}

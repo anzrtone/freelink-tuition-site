@@ -130,7 +130,8 @@ dialog::backdrop{background:rgba(14,30,59,.5)}
 /* ---------- footer ---------- */
 footer.site-footer{background:var(--brand);color:var(--paper);padding:56px 0 30px}
 .foot-grid{display:grid;grid-template-columns:1fr;gap:30px}
-@media (min-width:721px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr;gap:40px}}
+@media (min-width:600px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}}
 footer h4{font-family:var(--font-head);font-size:1.05rem;margin-bottom:14px}
 footer p,footer li{color:var(--foot-text);font-size:.92rem}
 footer .brand-line{font-family:var(--font-head);font-weight:700;font-size:1.3rem;color:var(--paper);margin-bottom:10px}

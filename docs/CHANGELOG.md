@@ -4,7 +4,28 @@ Status: Built (kept current)
 
 Newest first. One line per change that users or the team would notice. Headings: Added / Changed / Fixed / Removed / Security.
 
-## 2026-12-02
+## 2026-12-02 (Phase 1, branch `feat/phase-1`)
+
+### Added
+- `/about/` and `/about/how-we-earn/` (honest list of who pays FreeLink; tutors never do).
+- `/policies/` with seven draft policies (privacy, terms, conduct, safeguarding, refunds, complaints, cookies). Marked "Draft, under review" and `noindex` until a lawyer reviews them.
+- FreeLink Match page: price tiers (Tk 300/400/500, placeholders), the 24-hour promise, what "checked" means, and the refund summary, all shown before the WhatsApp button.
+- Board: compact ticket rows (5 per phone screen) that expand in place, Compact/Detailed switch, sort (newest, highest pay, open first), "Load more" (30 at a time), single-post links `/posts/?id=FL-0150`, Share link button, loading skeletons, error state with Retry.
+- Consent line with a privacy-notice link on the guardian, tutor and "I'm interested" forms.
+- Footer "About" column with About, How we make money, Policies, Privacy and Refunds.
+
+### Changed
+- Look: white base instead of cream, to match the Instagram posts. Navy `#1B2A63` stays the brand colour; royal blue `#1F4AE0` is the new accent; headings use Poppins (ADR-0004 revision).
+- Main nav: "How it works" and "Why us" replaced by "About".
+- Wording: "0%" and "never pay" now only refer to tutors; guardians are told posting is free and Match is optional (ADR-0006).
+- The board fetches the newest posts first from the server. Before, an unordered `limit 100` could leave the newest posts out.
+- supabase-js pinned to 2.120.0 instead of the floating `@2`.
+
+### Removed
+- NID/passport number and exact address fields from the public guardian and tutor forms (ADR-0010). The forms now ask for an area instead.
+- The matched tutor's name from public board cards.
+
+## 2026-12-02 (planning)
 
 ### Added
 - FreeLink Match structure template (pricing tiers, flow, refund rules, message templates, ledger), all placeholders for the owner to tweak.

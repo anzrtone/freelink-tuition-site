@@ -1,4 +1,4 @@
-Status: Built (kept current) · last updated 2026-12-02
+Status: Built (kept current) · last updated 2026-12-02 (after Phase 1 build)
 
 # State of the project
 
@@ -16,7 +16,8 @@ Update this at the end of every working session. Keep it short; details live in 
 
 | What | Where | Status |
 |---|---|---|
-| Planning phase | branch `docs/plan` | Plan written; owner answered the top 10 (2026-12-02). Phase 1 is unblocked |
+| Planning phase | branch `docs/plan` | Done. Owner answered the top 10 (2026-12-02) |
+| **Phase 1 build** | branch `feat/phase-1` (from `docs/plan`) | Built and checked in mock mode: white look, board rework, About/How we earn/Policies pages, Match prices, form privacy fixes. **Not uploaded.** Needs owner review of copy and look before upload |
 | FreeLink Match structure | `docs/02-features/freelink-match/SPEC.md` | Best-guess template; owner to tweak placeholders |
 
 ## Blocked
@@ -31,10 +32,15 @@ Update this at the end of every working session. Keep it short; details live in 
 
 ## Known risks right now
 
-1. NID/passport numbers and exact addresses are collected on public forms (ADR-0010).
+1. NID/passport numbers and exact addresses are still collected on the **live** forms until `feat/phase-1` is uploaded (fixed on the branch, ADR-0010). The Apps Script/Sheet must accept the new "Area" field: owner to check before upload.
 2. `post_interests` may be readable with the public key (unverified).
-3. Site says "No fee, ever" while Match charges parents (ADR-0006).
+3. Live site says "No fee, ever" while Match charges parents (fixed on `feat/phase-1`, ADR-0006).
+4. Policy pages are drafts with no legal review; they carry a Draft banner and `noindex`.
+5. Board paging and `?id=` links are tested in mock mode only; the live Supabase query (`order` + `range`, `eq('code')`) has not been run against the real view.
 
 ## Next up
 
-See `docs/01-plan/00-MASTER-PLAN.md` → "First two weeks".
+1. Owner reviews the `feat/phase-1` branch locally (look, copy, Match prices) and checks the Apps Script handles "Area".
+2. Owner fills the TODO(owner) comments: founding story/team on `/about/`, the safeguarding checks list, Supabase region.
+3. With permission: self-host supabase-js, add Playwright tests (both need downloads).
+4. Then see `docs/01-plan/00-MASTER-PLAN.md` → Phase 2.

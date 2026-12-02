@@ -4,12 +4,11 @@ import { MOCK_STORAGE_KEY } from '../lib/mock-store.js';
 
 const LINKS = [
   ['01', 'Home', '/', 'home'],
-  ['02', 'How it works', '/#how', 'how'],
-  ['03', 'Why us', '/#why', 'why'],
-  ['04', 'Posts', '/posts/', 'posts'],
-  ['05', 'Join', '/#join', 'join'],
-  ['06', 'FreeLink Match', '/match/', 'match'],
-  ['07', 'Contact', '#contact', 'contact'],
+  ['02', 'About', '/about/', 'about'],
+  ['03', 'Posts', '/posts/', 'posts'],
+  ['04', 'Join', '/#join', 'join'],
+  ['05', 'FreeLink Match', '/match/', 'match'],
+  ['06', 'Contact', '#contact', 'contact'],
 ];
 
 class SiteHeader extends HTMLElement {
