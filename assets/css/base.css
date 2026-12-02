@@ -7,6 +7,7 @@ body{
   overflow-x:hidden;
 }
 h1,h2,h3,.display{font-family:var(--font-head);font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+h1{font-weight:800;letter-spacing:-0.02em}
 .hand{font-family:var(--font-hand);font-weight:700}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -20,18 +21,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s-3) var(--s-4);z-index:100}
 .skip-link:focus{left:var(--s-2);top:var(--s-2)}
 
-/* ruled-paper texture + red margin line (hero, board) */
-.ruled{
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(76,111,165,0.28) 36px);
-  position:relative;
-}
-.ruled.margined{padding-left:34px}
-.ruled.margined::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:2px;background:rgba(178,58,46,0.55)}
-@media (min-width:721px){
-  .ruled.margined{padding-left:56px}
-  .ruled.margined::before{left:40px}
-}
-.ruled.margined > .wrap{padding-left:0}
+/* .ruled / .margined were the cream notebook texture. The white look (ADR-0004 rev.) drops the
+   ruling and red margin; the classes stay as hooks so pages need no markup change. */
+.ruled{position:relative}
 
 section{padding:var(--s-8) 0}
 @media (max-width:720px){section{padding:var(--s-7) 0}}
@@ -41,7 +33,7 @@ section{padding:var(--s-8) 0}
   font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
   color:var(--rule-blue-strong);margin-bottom:var(--s-4);
 }
-.eyebrow::before{content:"—";color:var(--stamp-red)}
+.eyebrow::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--accent)}
 .section-head{max-width:60ch;margin-bottom:var(--s-7)}
 .section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-top:8px}
 .section-head p{margin-top:14px;color:var(--ink-soft);font-size:1.02rem}
@@ -51,7 +43,7 @@ section{padding:var(--s-8) 0}
 .reveal.visible{opacity:1;transform:none}
 .no-js .reveal{opacity:1;transform:none}
 
-:focus-visible{outline:3px solid var(--rule-blue-strong);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}

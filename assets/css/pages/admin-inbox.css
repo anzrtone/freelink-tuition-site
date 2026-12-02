@@ -1,7 +1,7 @@
 .notice{background:var(--white);border:1.5px dashed var(--ink-faint);border-radius:var(--radius-lg);padding:16px 18px;color:var(--ink-soft)}
 .notice code{background:var(--paper-dark);padding:1px 6px;border-radius:4px;font-size:.85em}
 .inbox{display:flex;flex-direction:column;gap:14px}
-.ibox{background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:var(--radius-xl);overflow:hidden}
+.ibox{background:var(--card-bg);border:1.5px solid var(--card-line);box-shadow:var(--card-shadow);border-radius:var(--radius-xl);overflow:hidden}
 .ibox-h{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1.5px solid var(--rule-blue);flex-wrap:wrap}
 .ibox-h h2{font-size:1rem}
 .ibox-h .sub{color:var(--ink-soft);font-size:.82rem}

@@ -2,7 +2,7 @@
 .match-hero{padding:var(--s-7) 0 var(--s-7)}
 @media (min-width:721px){.match-hero{padding:72px 0 80px}}
 .match-hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;max-width:20ch}
-.match-hero h1 .hand{color:var(--stamp-red);font-size:1.1em}
+.match-hero h1 .hand{color:var(--accent);font-size:1.1em}
 .match-hero .lede{margin-top:20px;max-width:56ch;font-size:1.08rem;color:var(--ink-soft)}
 .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
 .hero-ctas .btn{padding-top:8px;padding-bottom:8px}
@@ -11,7 +11,7 @@
 .facts{display:grid;grid-template-columns:1fr;gap:var(--s-4)}
 @media (min-width:821px){.facts{grid-template-columns:repeat(3,1fr);gap:26px}}
 .fact{border-width:1.5px}
-.fact-num{font-family:var(--font-head);font-weight:700;font-size:1.8rem;color:var(--stamp-red);margin-bottom:6px}
+.fact-num{font-family:var(--font-head);font-weight:700;font-size:1.8rem;color:var(--accent);margin-bottom:6px}
 .fact h2{font-size:1.1rem;margin-bottom:8px}
 .fact p{color:var(--ink-soft);font-size:.95rem}
 

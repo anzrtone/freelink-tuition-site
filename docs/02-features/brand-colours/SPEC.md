@@ -1,4 +1,4 @@
-Status: Draft · 2026-12-02 (revised after owner corrected the swatch to `#1B2A63`) · Owner sign-off needed on OQ B-1, B-2, B-4, B-6
+Status: Built on `feat/phase-1` · 2026-12-02 · **Base changed from cream to white** (see ADR-0004 revision; token values below the revision note are the cream-era originals except where `tokens.css` says otherwise) · Owner sign-off needed on OQ B-1, B-2, B-4, B-6
 
 # Brand colours: FreeLink blue `#1B2A63`
 

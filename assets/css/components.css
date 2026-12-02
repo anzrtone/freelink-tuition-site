@@ -3,17 +3,17 @@
 /* ---------- mock-mode bar ---------- */
 .mock-bar{background:var(--ink);color:var(--paper);font-size:.8rem}
 .mock-bar .wrap{display:flex;gap:var(--s-3);align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.mock-bar button{background:transparent;border:1px solid rgba(241,236,221,.5);color:var(--paper);border-radius:999px;padding:0 14px;min-height:var(--tap);cursor:pointer;font-size:.78rem}
+.mock-bar button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--paper);border-radius:999px;padding:0 14px;min-height:var(--tap);cursor:pointer;font-size:.78rem}
 .mock-bar button:hover{background:rgba(255,255,255,.1)}
 
 /* ---------- header: notebook tabs ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--card-line);box-shadow:0 2px 10px -6px rgba(27,42,99,.25)}
 .navrow{display:flex;align-items:center;gap:var(--s-3);padding:10px var(--gutter);max-width:var(--max);margin:0 auto}
 .brand{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);flex-shrink:0}
 .brand-logo{height:44px;width:auto}
 .tag{
   font-family:var(--font-body);font-weight:600;font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;
-  color:var(--stamp-red);border:1.5px solid var(--stamp-red);border-radius:20px;padding:3px 9px;white-space:nowrap;
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:20px;padding:3px 9px;white-space:nowrap;
 }
 .brand .tag{display:none}
 nav.pages{display:none}
@@ -21,7 +21,7 @@ nav.pages{display:none}
   margin-left:auto;font-size:.82rem;font-weight:700;background:var(--brand);color:var(--paper);
   padding:0 16px;min-height:var(--tap);display:inline-flex;align-items:center;border-radius:var(--radius);white-space:nowrap;
 }
-.navcta:hover{background:var(--stamp-red)}
+.navcta:hover{background:var(--accent)}
 .menu-btn{
   width:var(--tap);height:var(--tap);border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--paper-dark);
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -40,8 +40,8 @@ nav.pages a{
   font-size:.95rem;font-weight:600;padding:0 14px;min-height:var(--tap);white-space:nowrap;
   border:1.5px solid var(--ink);border-radius:8px;background:var(--paper-dark);display:flex;gap:6px;align-items:center;
 }
-nav.pages a .num{color:var(--stamp-red);font-size:.72rem}
-nav.pages a[aria-current="page"]{background:var(--paper);box-shadow:inset 0 -3px 0 var(--stamp-red)}
+nav.pages a .num{color:var(--accent);font-size:.72rem}
+nav.pages a[aria-current="page"]{background:var(--paper);box-shadow:inset 0 -3px 0 var(--accent)}
 nav.pages a:hover{background:var(--highlight)}
 nav.pages .tag{display:none}
 
@@ -71,14 +71,15 @@ main p a:not(.btn):hover,main li a:not(.btn):hover{color:var(--brand-hover)}
   transition:transform .15s ease,box-shadow .15s ease;text-align:center;
 }
 .btn-primary{background:var(--brand);color:var(--paper);border-color:var(--brand-dark)}
-.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--stamp-red);background:var(--brand-hover)}
-.btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:0 8px 18px -8px rgba(31,74,224,.55);background:var(--brand-hover)}
+.btn-ghost{border-color:var(--brand);color:var(--brand)}
+.btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:0 8px 18px -10px rgba(27,42,99,.5);background:var(--accent-tint)}
 .btn-red{background:var(--stamp-red);color:var(--white);border-color:var(--stamp-red)}
 .btn-sm{padding:0 14px;font-size:.85rem}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 
 /* ---------- cards & chips ---------- */
-.card{background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:22px 24px}
+.card{background:var(--card-bg);border:1.5px solid var(--card-line);box-shadow:var(--card-shadow);border-radius:var(--radius-lg);padding:22px 24px}
 .chip{font-size:.78rem;border:1px solid var(--rule-blue);background:var(--paper);border-radius:999px;padding:2px 10px}
 .pill{
   font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:20px;padding:4px 12px;white-space:nowrap;
