@@ -6,7 +6,7 @@ Decision records: [ADR-0006 fee-model wording](../../03-decisions/ADR-0006-fee-m
 
 ## Goal
 
-1. Tell people who FreeLink is and why it exists ("by a student, for students").
+1. Tell people who FreeLink is and why it exists ("by students, for students").
 2. Publish the policies a site that collects phone numbers (and, today, NID numbers and home addresses) must have.
 3. Explain **honestly** how FreeLink makes money, and fix every claim on the site that the money model contradicts.
 
