@@ -112,7 +112,7 @@
 .req-list,.fit-list,.app-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .req{border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:14px 16px;background:var(--paper-dark);display:flex;flex-direction:column;gap:6px}
 .req-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.req-code{font:700 .82rem var(--font-head);color:var(--stamp-red);letter-spacing:.04em}
+.req-code{font:700 .82rem var(--font-head);color:var(--stamp-red);letter-spacing:.04em;white-space:nowrap}
 .req h3{font-size:1.08rem}
 .req-meta{font-size:.84rem;color:var(--ink-faint)}
 .req-foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:4px}

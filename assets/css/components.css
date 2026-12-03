@@ -178,3 +178,5 @@ footer a:hover{color:var(--highlight)}
 @media (max-width:399px){.navcta{padding:0 12px;font-size:.78rem}}
 @media (min-width:1440px){.acct-login span{display:inline}}
 @media (min-width:1200px) and (max-width:1439px){.navrow{gap:12px}nav.pages a{padding:0 10px}.navcta{padding:0 14px}}
+.acct-note{background:var(--brand-tint);border-radius:8px;padding:8px 12px}
+.acct-note a,.form-success a{color:var(--brand);font-weight:700;text-decoration:underline}

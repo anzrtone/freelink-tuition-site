@@ -27,7 +27,8 @@ Minors: **no data about students** beyond class, subject, curriculum, optional i
 
 | File | Adds | Depends on | Phase |
 |---|---|---|---|
-| `0001_profiles_roles.sql` | `profiles`, `profile_roles`, `tutor_details`, helper functions `is_admin()`, `has_role()`, new-user trigger | Supabase Auth | 3 |
+| **Superseded 2026-12-03:** 0001–0003 are now `supabase/migrations/20261203000000…000500` (baseline of the live tables from the owner's export, profiles/roles with onboarding fields, audit log, posts/interests/registrations hardening + approval queue, account RPCs, admin RPCs). See `supabase/README.md`. | | | |
+| `0001_profiles_roles.sql` (old) | `profiles`, `profile_roles`, `tutor_details`, helper functions `is_admin()`, `has_role()`, new-user trigger | Supabase Auth | 3 |
 | `0002_audit_log.sql` | `audit_log`, `log_admin_action()` | 0001 | 3 |
 | `0003_posts_hardening.sql` | RLS audit/tightening for `post_interests`; explicit-column `posts_public`; `code` column; `tutor_profile_id` on interests; admin RPCs for posts | 0001, 0002, **live schema known (S-2)** | 3 |
 | `0004_matches.sql` | `matches` + admin RPCs | 0001–0003 | 4 |

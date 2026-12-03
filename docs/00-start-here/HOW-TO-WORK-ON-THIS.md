@@ -38,7 +38,7 @@ You are now in **mock mode** automatically (localhost). A dark "Mock mode" bar s
 | Know what's undecided | `docs/01-plan/OPEN-QUESTIONS.md` |
 | Build a feature | its `docs/02-features/<feature>/SPEC.md` (acceptance criteria at the bottom) |
 | Understand a past decision | `docs/03-decisions/ADR-*.md` |
-| Touch the database | `docs/04-database/SCHEMA-PLAN.md` + `planned-sql/` (nothing applied yet) |
+| Touch the database | `supabase/migrations/` (accounts, written against the live schema) + `docs/04-database/SCHEMA-PLAN.md` + `planned-sql/0004…` (nothing applied yet) |
 | Do an operation (deploy, DNS, keys) | `docs/05-runbooks/` |
 | Change backend settings | `assets/js/config.js`: **the only place** |
 | Words you don't know | `docs/00-start-here/GLOSSARY.md` |

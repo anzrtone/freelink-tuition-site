@@ -1,4 +1,4 @@
-Status: Draft (plan, not built) · 2026-12-03 · Decision records: [ADR-0002](../../03-decisions/ADR-0002-auth-method.md), [ADR-0008](../../03-decisions/ADR-0008-where-admin-lives.md), [ADR-0009](../../03-decisions/ADR-0009-identity-model.md) · Planned SQL: `0001_profiles_roles.sql` (needs changes below), `0002_audit_log.sql`, `0003_posts_hardening.sql`
+Status: Built in mock mode · 2026-12-03 (live waits for S-1) · Decision records: [ADR-0002](../../03-decisions/ADR-0002-auth-method.md), [ADR-0008](../../03-decisions/ADR-0008-where-admin-lives.md), [ADR-0009](../../03-decisions/ADR-0009-identity-model.md) · Migrations: `supabase/migrations/20261203000100` … `000500` (not applied)
 
 # Accounts, onboarding and the admin dashboard
 
@@ -12,6 +12,14 @@ Owner request 2026-12-03: "a log in accounts system … onboarding for all new r
 - **Login is optional.** Request forms, "I'm interested" and WhatsApp keep working without an account; logging in adds prefill, history and tracking.
 - **v1 extras, all four:** guardian request tracking · tutor profile + application history · admin approval queue (new posts wait for approval before the board) · admin users + simple stats tiles.
 - **Mock first.** Build and test everything in mock mode now; live wiring waits for Supabase access (S-1).
+
+## Build notes 2026-12-03
+- Live schema from the owner's export: `registrations` (role guardian/tutor, user_email, name, phone, details jsonb), `posts` (status available/matched/unavailable, guardian_name/phone/address, board columns, interest_count), `post_interests` (post_id, tutor_name, tutor_phone). The view `posts_public`, RLS policies and triggers were not in the export (S-2 still partly open).
+- Migrations replace planned-sql 0001–0003. Choices made: `student` added to `app_role`; Business is `profiles.primary_audience`, not a role (studio_client/employer stay admin-granted); short onboarding answers in `profiles.onboarding` (jsonb) instead of one table per type, except `tutor_details`; approval queue = `posts.status = 'pending'`, hidden by `posts_public`; soft delete (`deleted_at`, `deleted_reason`); `posts_public` counts interests itself; registrations get linked to an account by email when onboarding finishes.
+- Code: `assets/js/lib/accounts.js` (facade) → `accounts-mock.js` (now) or `accounts-live.js` (Supabase Auth + RPCs, written, untested). Switch: `ACCOUNTS_LIVE` in `config.js`.
+- Logged-in guardians submitting the join form create a pending post as well as the usual Apps Script email, so the team may see both. Decide on day 1 of live whether the queue replaces the email.
+- Live "delete my account" needs the service key, so it currently asks the person to message FreeLink (Edge Function `delete-account` planned).
+- Not done yet: the SQL has not been run (no Postgres on the dev machine); RLS tests (TEST-PLAN P3); custom SMTP; Google OAuth client; Cloudflare Access on `/admin/`.
 
 ## What already exists (do not redesign)
 - Login method decided: email 6-digit code first, Google second, phone SMS later only if needed (ADR-0002).
