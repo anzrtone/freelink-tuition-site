@@ -7,6 +7,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 ## 2026-12-03
 
 ### Added
+- `/studio/` (FreeLink Studio) and `/headhunting/` (FreeLink Headhunting) pages, live now at the owner's request (both are existing revenue streams). Studio sells full video production (ideas, scripts, filming with spokespeople, editing, motion graphics) plus posts and campaigns; Headhunting sells vetted shortlists of teachers and developers with a pay-on-hire fee. Brief forms open WhatsApp with the answers filled in; nothing is sent to our servers. Linked from the footer and How we earn.
 - `npm run dev` starts a local dev server (plain Node, no dependencies, no `npm install`). Clean URLs, real 404 page, no caching.
 
 ### Changed

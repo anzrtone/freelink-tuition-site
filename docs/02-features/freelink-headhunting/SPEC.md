@@ -1,5 +1,7 @@
 Status: Draft · 2026-12-02 · **Blocked for launch on OQ L-4 (recruitment licensing), M-2 (business registration), L-1 (contracts).** Decision record: [ADR-0007 headhunting fee model](../../03-decisions/ADR-0007-headhunting-fee-model.md). Planned SQL: `0007_headhunting.sql`.
 
+> **Owner decision 2026-12-03:** this is an existing revenue stream, so the public page is live now instead of waiting for the phase above. `/headhunting/` is built (static page, WhatsApp-composed brief form, no backend, no payments taken on the site). Placeholders marked `TODO(owner)` in the page.
+
 # FreeLink Headhunting (recruitment)
 
 ## Goal

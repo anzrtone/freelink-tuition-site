@@ -1,5 +1,7 @@
 Status: Draft · 2026-12-02 · Blocked for payments on OQ M-2 (business registration); pricing on OQ M-4; naming on OQ B-3. Planned SQL: `0006_studio_leads.sql`.
 
+> **Owner decision 2026-12-03:** this is an existing revenue stream, so the public page is live now instead of waiting for the phase above. `/studio/` is built (static page, WhatsApp-composed brief form, no backend, no payments taken on the site). Placeholders marked `TODO(owner)` in the page.
+
 # FreeLink Studio (marketing services)
 
 ## Goal

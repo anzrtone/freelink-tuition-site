@@ -24,7 +24,7 @@ Update this at the end of every working session. Keep it short; details live in 
 
 | What | Blocked on |
 |---|---|
-| Cloudflare move, Turnstile, Studio/Headhunting demand pages | OQ H-1 (domain access: owner "will tell later") |
+| Cloudflare move, Turnstile (Studio/Headhunting pages are live since 2026-12-03 with WhatsApp brief forms; server-side forms wait for this) | OQ H-1 (domain access: owner "will tell later") |
 | Supabase work, RLS audit | OQ S-1 (access: "soon") |
 | Policy publication | Lawyer review (L-1: yes, engaged later) |
 | Headhunting full launch | OQ L-4 (licensing), M-2 (not registered yet) |
