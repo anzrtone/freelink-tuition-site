@@ -9,54 +9,142 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/pages/prose.css">
+<link rel="stylesheet" href="/assets/css/pages/about.css">
 </head>
 <body>
 
 <site-header current="about"></site-header>
 
-<main id="main" class="prose-page">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/about/">About</a></nav>
-    <div class="eyebrow">About FreeLink</div>
-    <h1>How FreeLink makes money</h1>
-    
-    
-    <div class="prose">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-<p class="lead">Tutors never pay FreeLink anything. We earn from guardians who choose an optional paid service, and from businesses that hire us for marketing. Here is the full list.</p>
+<main id="main">
 
-<div class="table-wrap">
-<table>
-  <caption class="sr-only">FreeLink revenue lines</caption>
-  <thead><tr><th scope="col">What</th><th scope="col">Who pays</th><th scope="col">What for</th><th scope="col">When</th><th scope="col">Do tutors pay?</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="/match/">FreeLink Match</a></th><td>Guardians who choose it</td><td>A person shortlists 3 checked tutors within 24 hours</td><td>Once, before the shortlist. Full refund if we don’t deliver</td><td>No</td></tr>
-    <tr><th scope="row">FreeLink Studio</th><td>Businesses, schools, coaching centres</td><td>Social media content, campaigns and design</td><td>Per package</td><td>No</td></tr>
-    <tr><th scope="row">FreeLink Headhunting <span class="soon">later</span></th><td>Employers</td><td>Finding long-term employees</td><td>When someone is hired</td><td>No. Candidates apply for free</td></tr>
-  </tbody>
-</table>
-</div>
-
-<h2>What we never do</h2>
-<ul>
-  <li>Charge tutors any fee, commission or share of their salary.</li>
-  <li>Take a share of the tuition fee a guardian pays a tutor.</li>
-  <li>Sell your personal data.</li>
-</ul>
-
-<h2>The board is free. Why does Match cost money?</h2>
-<p>Posting a request and browsing the board are free for everyone. FreeLink Match is for guardians who don’t want to sort through replies: a person at FreeLink spends time calling tutors, checking them and picking the best three. The fee pays for that time.</p>
-<!-- TODO(owner): if FreeLink also sells sponsored posts on its own Instagram/Facebook, add a row above and say they are labelled "Sponsored" (OQ P-8). -->
-
-<p>Questions about money? WhatsApp <a href="https://wa.me/8801963774455" target="_blank" rel="noopener">01963774455</a>.</p>
-
+  <!-- 1. Hero -->
+  <section class="ab-hero ruled margined">
+    <div class="wrap ab-hero-grid">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/about/">About</a> <span aria-hidden="true">/</span> How we earn</nav>
+        <div class="eyebrow">Honest about money</div>
+        <h1>How FreeLink <span class="hand">makes money.</span></h1>
+        <p class="lede">Tutors never pay FreeLink anything. We earn from guardians who choose an optional paid service, and from businesses that hire us for marketing. Here is the full list.</p>
+      </div>
+      <div class="zero-stamp" role="img" aria-label="Tutors pay FreeLink Tk 0, ever">
+        <span class="zs-top">Tutors pay</span>
+        <span class="zs-num">Tk 0</span>
+        <span class="zs-bot">ever</span>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- 2. Revenue lines -->
+  <section class="ab-values">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Who pays us</div>
+        <h2>Three ways we earn. None of them is a tutor.</h2>
+      </div>
+      <ul class="rev-grid">
+        <li class="rev reveal">
+          <div class="rev-head">
+            <span class="ico-badge"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3><a href="/match/">FreeLink Match</a></h3>
+          </div>
+          <dl>
+            <div><dt>Who pays</dt><dd>Guardians who choose it</dd></div>
+            <div><dt>What for</dt><dd>A person shortlists 3 checked tutors within 24 hours</dd></div>
+            <div><dt>When</dt><dd>Once, before the shortlist. Full refund if we don’t deliver</dd></div>
+          </dl>
+          <p class="rev-tutor"><svg aria-hidden="true"><use href="#i-check"/></svg>Tutors pay nothing</p>
+        </li>
+        <li class="rev reveal">
+          <div class="rev-head">
+            <span class="ico-badge"><svg aria-hidden="true"><use href="#i-pen"/></svg></span>
+            <h3>FreeLink Studio</h3>
+          </div>
+          <dl>
+            <div><dt>Who pays</dt><dd>Businesses, schools, coaching centres</dd></div>
+            <div><dt>What for</dt><dd>Social media content, campaigns and design</dd></div>
+            <div><dt>When</dt><dd>Per package</dd></div>
+          </dl>
+          <p class="rev-tutor"><svg aria-hidden="true"><use href="#i-check"/></svg>Tutors pay nothing</p>
+        </li>
+        <li class="rev rev-later reveal">
+          <div class="rev-head">
+            <span class="ico-badge"><svg aria-hidden="true"><use href="#i-brief"/></svg></span>
+            <h3>FreeLink Headhunting <span class="soon">Later</span></h3>
+          </div>
+          <dl>
+            <div><dt>Who pays</dt><dd>Employers</dd></div>
+            <div><dt>What for</dt><dd>Finding long-term employees</dd></div>
+            <div><dt>When</dt><dd>When someone is hired</dd></div>
+          </dl>
+          <p class="rev-tutor"><svg aria-hidden="true"><use href="#i-check"/></svg>Candidates apply for free</p>
+        </li>
+      </ul>
+      <!-- TODO(owner): if FreeLink also sells sponsored posts on its own Instagram/Facebook, add a card above and say they are labelled "Sponsored" (OQ P-8). -->
+    </div>
+  </section>
+
+  <!-- 3. Never -->
+  <section class="ab-never chalkboard">
+    <div class="wrap">
+      <p class="mission-label hand">What we never do</p>
+      <ul class="never-list">
+        <li><span class="never-x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Charge tutors any fee, commission or share of their salary.</li>
+        <li><span class="never-x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Take a share of the tuition fee a guardian pays a tutor.</li>
+        <li><span class="never-x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Sell your personal data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Why Match costs money -->
+  <section class="ab-how ruled">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Fair question</div>
+        <h2>The board is free. Why does Match cost money?</h2>
+      </div>
+      <div class="how-grid">
+        <article class="how-panel reveal">
+          <header><div><span class="how-tag">Free for everyone</span><h3>The board</h3></div></header>
+          <ul class="tick-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Posting a request</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Browsing open tuitions</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tutors saying “I’m interested”</li>
+          </ul>
+          <a class="how-link" href="/posts/">See the board <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="how-panel how-guardian reveal">
+          <header><div><span class="how-tag">Optional, paid once</span><h3>FreeLink Match</h3></div></header>
+          <p class="how-text">For guardians who don’t want to sort through replies: a person at FreeLink spends time calling tutors, checking them and picking the best three. <b>The fee pays for that time.</b></p>
+          <a class="how-link" href="/match/">How Match works <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Questions -->
+  <section class="ab-contact">
+    <div class="wrap">
+      <div class="ask-strip">
+        <p><b>Questions about money?</b> Ask a real person.</p>
+        <a class="btn btn-primary" href="https://wa.me/8801963774455" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp 01963774455</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <site-footer></site-footer>
 
-<script type="module" src="/assets/js/pages/prose.js"></script>
+<script type="module" src="/assets/js/pages/about.js"></script>
 </body>
 </html>

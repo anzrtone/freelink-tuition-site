@@ -93,3 +93,50 @@ a.contact-tile:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c
 .section-head h2,.mission-quote,.ab-hero h1{text-wrap:balance}
 .mission-label,.mission-quote{z-index:1}
 @media (max-width:600px){.ab-mission::before,.ab-mission::after{font-size:9rem}.ab-mission::after{bottom:-70px}}
+
+/* ---------- How we earn (/about/how-we-earn/) ---------- */
+.crumbs{font-size:.85rem;color:var(--ink-soft);margin-bottom:var(--s-4)}
+.crumbs a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.zero-stamp{justify-self:center;display:grid;place-items:center;align-content:center;width:230px;height:230px;border-radius:50%;
+  border:4px solid var(--stamp-red);outline:2px solid var(--stamp-red);outline-offset:-14px;color:var(--stamp-red);
+  transform:rotate(-8deg);text-align:center;background:var(--paper)}
+@media (min-width:900px){.zero-stamp{justify-self:end;margin-right:40px;width:260px;height:260px}}
+.zs-top,.zs-bot{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.9rem}
+.zs-num{font-family:var(--font-head);font-weight:700;font-size:4.2rem;line-height:1;margin:4px 0}
+
+.rev-grid{display:grid;gap:18px}
+@media (min-width:860px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+.rev{display:flex;flex-direction:column;background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:var(--radius-lg);overflow:hidden;
+  transition:transform .15s ease,box-shadow .15s ease}
+.rev:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--chalk)}
+.rev-later{border-style:dashed}
+.rev-head{display:flex;align-items:center;gap:12px;padding:20px 20px 14px}
+.rev-head h3{font-size:1.12rem}
+.rev-head h3 a{color:var(--brand);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.soon{display:inline-block;font-family:var(--font-body);font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--stamp-red);
+  border:1.5px solid var(--stamp-red);border-radius:999px;padding:0 7px;margin-left:4px;vertical-align:3px}
+.rev dl{flex:1;padding:0 20px 16px;display:grid;gap:10px}
+.rev dl div{border-top:1px dashed var(--card-line);padding-top:10px}
+.rev dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint)}
+.rev dd{font-size:.94rem;color:var(--ink);margin-top:2px}
+.rev-tutor{display:flex;align-items:center;gap:8px;padding:12px 20px;background:var(--ok-bg);color:var(--ok-ink);font-weight:700;font-size:.9rem;border-top:1.5px solid var(--ink)}
+.rev-tutor svg,.tick-list svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.ab-never{background:var(--chalk);color:var(--chalk-text);padding:64px 0}
+.ab-never .mission-label{text-align:center}
+.never-list{display:grid;gap:14px;max-width:880px;margin:18px auto 0}
+@media (min-width:820px){.never-list{grid-template-columns:repeat(3,1fr)}}
+.never-list li{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--chalk-line);border-radius:var(--radius-lg);padding:16px;font-weight:600;line-height:1.4}
+.never-x{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--stamp-red);color:var(--white);flex-shrink:0}
+.never-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+
+.tick-list{display:grid;gap:10px;flex:1}
+.tick-list li{display:flex;align-items:center;gap:10px;font-size:.97rem}
+.tick-list svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--brand);color:var(--white)}
+.how-text{flex:1;color:var(--ink-soft);font-size:.97rem}
+.how-text b{color:var(--ink)}
+
+.ask-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1.5px solid var(--ink);
+  border-radius:var(--radius-lg);background:var(--paper-dark);box-shadow:6px 6px 0 var(--chalk)}
+.ask-strip p{font-size:1.08rem}
+.ico{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
