@@ -139,3 +139,6 @@ footer ul li{margin-bottom:0}
 footer ul li.plain{min-height:var(--tap);display:flex;align-items:center}
 footer a:hover{color:var(--highlight)}
 .foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--foot-line);font-size:.82rem;color:var(--foot-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* visually hidden, still read by screen readers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

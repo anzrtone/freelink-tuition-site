@@ -104,6 +104,15 @@ Data class: I (internal); the transaction ID and phone are personal data, so kee
 - Keep "Payment details are being finalised" until the owner turns Match on; then replace it with "Pay by bKash/Nagad after a short chat. Full refund if we can't deliver."
 - Pages that say "free" to guardians and mention Match show "optional, from Tk 300" (ADR-0006).
 
+## 8b. Page structure (built 2026-12-03, owner asked for stronger value marketing)
+
+1. Hero: "Skip the search. Get 3 checked tutors in 24 hours." with an **example shortlist card** (fictional first names, labelled "Example") and the price/refund line before the WhatsApp button.
+2. "What you get": 4 icon cards (24 hours, checked by a person, 3 options, free replacement).
+3. **Comparison table, "The usual search vs. FreeLink Match"**: 7 rows (finding, sorting, checking, days and fee, time, if it doesn't work out, cost). A real `<table>`; on phones each row becomes a card.
+4. Prices and promise (placeholders above), 5. How it works, 6. FAQ (subscription? do tutors pay? free board? what "checked" means, how to pay), 7. closing call to action.
+
+Claims kept honest: no numbers we can't back up (no "saves 10 hours"); "checked" is defined and says "not a police check"; "Payment details are being finalised" stays until Match charges. Icons are inline SVG drawn for the site (no icon library, nothing downloaded).
+
 ## 9. Mock vs live behaviour
 
 | | Mock | Live |

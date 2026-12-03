@@ -10,6 +10,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 - `npm run dev` starts a local dev server (plain Node, no dependencies, no `npm install`). Clean URLs, real 404 page, no caching.
 
 ### Changed
+- FreeLink Match page rebuilt to sell the value: example shortlist in the hero, icon cards for what you get, a side-by-side "usual search vs. Match" table, FAQ and a closing call to action.
 - Back to the cream notebook look (the white look from 2026-12-02 is reverted at the owner's request). Headings are Space Grotesk again; the red stamp is the accent.
 - Board cards carry the FreeLink wordmark top right (so a screenshot of any card shows it is FreeLink) and an expanded-card footer with freelinktuition.com. The post age moved next to the interest count ("2 interested · 5h"); the full "Posted 5h ago" is in the details.
 - Tagline: "By students, for students" (was "By a student, for students").

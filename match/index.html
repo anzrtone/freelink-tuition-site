@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeLink Match — Three Checked Tutors in 24 Hours</title>
-<meta name="description" content="Let a FreeLink matcher do the sorting. Pay a one-time Tk 300–500 and a real person sends you 3 checked tutors within 24 hours. Tutors pay nothing and keep 100%.">
+<meta name="description" content="Skip the search. Pay a one-time Tk 300–500 and a real person at FreeLink sends you 3 checked tutors within 24 hours. Free replacement, refund if we miss it. Tutors pay nothing.">
 <link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
@@ -15,38 +15,128 @@
 </head>
 <body>
 
+<!-- Line icons used on this page (drawn for FreeLink, 24px grid, stroke = currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8"/><path d="M17.6 14.6c1.8.6 3 2.3 3.4 4.9"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20v-4h-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5l2.6-7.2A2 2 0 0 1 8 5h8a2 2 0 0 1 1.9 1.3l2.6 7.2"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5h-5l-1.5 2.5h-4L8.5 13.5z"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4"/><path d="M14.5 10h4M14.5 13.5h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2 2 4-4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><path d="M16 13.8h1.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
 <site-header current="match"></site-header>
 
 <main id="main">
 
-<!-- FreeLink Match: landing page placeholder.
-     TODO(owner): there is NO payment code here yet. The call to action is a WhatsApp message only. -->
+<!-- FreeLink Match landing page.
+     TODO(owner): there is NO payment code here yet. The call to action is a WhatsApp message only.
+     TODO(owner): tiers, prices and refund rules are placeholders from docs/02-features/freelink-match/SPEC.md. -->
 
 <section class="match-hero ruled margined">
-  <div class="wrap">
-    <div class="eyebrow">FreeLink Match</div>
-    <h1>Don't want to sort through replies? <span class="hand">Let a matcher do it.</span></h1>
-    <p class="lede">Tell us what you need. A real person at FreeLink picks 3 checked tutors and sends them to you within 24 hours. You choose, and you agree terms directly with your tutor.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://wa.me/8801963774455?text=MATCH" target="_blank" rel="noopener">WhatsApp “MATCH” to 01963774455</a>
-      <a class="btn btn-ghost" href="/posts/">Browse open posts instead</a>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">FreeLink Match</div>
+      <h1>Skip the search. <span class="hand">Get 3 checked tutors in 24 hours.</span></h1>
+      <p class="lede">Finding a tutor usually means posting in groups, sorting through replies and calling strangers. Tell us what you need once, and a real person at FreeLink does the rest.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/8801963774455?text=MATCH" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp “MATCH” to 01963774455</a>
+        <a class="btn btn-ghost" href="/posts/">Browse open posts instead</a>
+      </div>
+      <p class="hero-terms">One-time Tk 300–500, paid by parents. Full refund if we can’t send 3 tutors within 24 hours. <a href="/policies/refunds/">Refund policy</a></p>
     </div>
-    <p class="hero-terms">One-time Tk 300–500, paid by parents. Full refund if we can’t send 3 tutors within 24 hours. <a href="/policies/refunds/">Refund policy</a></p>
+
+    <figure class="shortlist reveal" aria-label="Example of the shortlist you receive">
+      <figcaption><span>Your shortlist · M-0007</span><span class="ex">Example</span></figcaption>
+      <ol>
+        <li><span class="av" aria-hidden="true">R</span><div><b>Rafi</b><small>University student · Physics, Maths</small><span class="tags"><span>ID seen</span><span>Sun · Tue · Thu</span></span></div></li>
+        <li><span class="av" aria-hidden="true">N</span><div><b>Nusrat</b><small>University student · Physics, Chemistry</small><span class="tags"><span>ID seen</span><span>Sat · Mon · Wed</span></span></div></li>
+        <li><span class="av" aria-hidden="true">T</span><div><b>Tanvir</b><small>University student · Maths, Higher Maths</small><span class="tags"><span>ID seen</span><span>Weekends</span></span></div></li>
+      </ol>
+      <div class="stamp-24" aria-hidden="true">3 in<b>24h</b></div>
+    </figure>
   </div>
 </section>
 
-<section class="match-facts">
+<section class="match-gets">
   <div class="wrap">
-    <div class="facts">
-      <div class="card fact reveal"><div class="fact-num">Tk 300–500</div><h2>One-time, for parents</h2><p>A single payment, once. No monthly charge and no cut of your tutor's fee.</p></div>
-      <div class="card fact reveal"><div class="fact-num">3 tutors</div><h2>Checked, within 24 hours</h2><p>A real person, not an algorithm, sends you 3 tutors we have checked.</p></div>
-      <div class="card fact reveal"><div class="fact-num">Tk 0</div><h2>Tutors pay nothing</h2><p>Tutors keep 100% of what they earn. FreeLink never takes a cut.</p></div>
+    <ul class="gets">
+      <li class="reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h2>Within 24 hours</h2><p>Your 3 tutors arrive within a day of payment, not after a week of messages.</p></li>
+      <li class="reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h2>Checked by a person</h2><p>We phone each tutor, see their student or university ID, and confirm their subjects.</p></li>
+      <li class="reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h2>3 good options</h2><p>Enough to compare, few enough to decide. You choose and agree terms directly.</p></li>
+      <li class="reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span><h2>Free replacement</h2><p>None of them right? We send a new shortlist within 7 days, at no cost.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="match-compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why parents use Match</div>
+      <h2>The usual search vs. FreeLink Match</h2>
+      <p>The board is free and always will be. Match is for when you would rather spend your time on something else.</p>
+    </div>
+
+    <div class="compare reveal">
+      <table>
+        <caption class="sr-only">Finding a tutor on your own compared with FreeLink Match</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="c-own"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>On your own</th>
+            <th scope="col" class="c-match"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>With FreeLink Match</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Finding tutors</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Post in Facebook groups or ask around, then wait for replies.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>We pick tutors who fit your class, subjects and area.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Sorting replies</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Read through a pile of messages, many for the wrong subject or area.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>You get 3 names, already filtered.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg>Checking who they are</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Hard to know who you are talking to before they come to your home.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>We have phoned them and seen their student or university ID.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Days and fee</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Often you find out late that their days or fee don’t work.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>Days, timing and expected fee confirmed before we send them.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Time</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Can take days of calls and messages.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>One chat with us, then 3 tutors within 24 hours.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>If it doesn’t work out</th>
+            <td class="c-own" data-label="On your own"><svg class="mark" aria-hidden="true"><use href="#i-x"/></svg>Start the whole search again.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>Free replacement shortlist. Full refund if we miss the 24 hours.</td>
+          </tr>
+          <tr>
+            <th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Cost</th>
+            <td class="c-own" data-label="On your own"><svg class="mark mark-plain" aria-hidden="true"><use href="#i-clock"/></svg>Free, but it costs your time.</td>
+            <td class="c-match" data-label="With Match"><svg class="mark" aria-hidden="true"><use href="#i-check"/></svg>One-time Tk 300–500. No monthly charge, no cut of the tutor’s fee.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- TODO(owner): tiers, prices and refund rules are the placeholder template from
-     docs/02-features/freelink-match/SPEC.md. Tweak them there and here before Match charges. -->
 <section class="match-prices">
   <div class="wrap">
     <div class="section-head reveal">
@@ -60,11 +150,12 @@
       <div class="card tier reveal"><h3>Senior</h3><div class="tier-price">Tk 500</div><p>HSC, A Level, admission tests, IELTS and SAT prep</p></div>
     </div>
     <div class="promise card reveal">
-      <h3>Our promise</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Our promise</h3>
       <ul>
         <li><b>3 checked tutors within 24 hours</b> of payment. “Checked” means we called them, saw their student or university ID, and confirmed subjects and availability. It is not a police check.</li>
         <li><b>None suit you?</b> One free replacement shortlist within 7 days.</li>
         <li><b>We miss the 24 hours, or you cancel before the shortlist?</b> Full refund, to the same bKash or Nagad number, within 7 days.</li>
+        <li><b>Tutors pay nothing.</b> They keep 100% of what you pay them.</li>
       </ul>
       <p class="promise-link">Every case is in our <a href="/policies/refunds/">refund policy</a>.</p>
     </div>
@@ -79,11 +170,34 @@
     </div>
     <ol class="steps">
       <li class="reveal"><span class="qnum">1.</span><div><h3>Send MATCH on WhatsApp</h3><p>Message <b>MATCH</b> to 01963774455.</p></div></li>
-      <li class="reveal"><span class="qnum">2.</span><div><h3>Tell us what you need</h3><p>Class, subjects, area, days and budget. That's all.</p></div></li>
-      <li class="reveal"><span class="qnum">3.</span><div><h3>Get 3 checked tutors</h3><p>Within 24 hours. Pick one and start.</p></div></li>
+      <li class="reveal"><span class="qnum">2.</span><div><h3>Tell us what you need</h3><p>Class, subjects, area, days and budget. We tell you the price.</p></div></li>
+      <li class="reveal"><span class="qnum">3.</span><div><h3>Get 3 checked tutors</h3><p>Within 24 hours of payment. Pick one and start.</p></div></li>
     </ol>
-    <p class="fine-print reveal">Payment details are being finalised. Nothing is charged through this website yet.</p>
-    <p class="cta-end reveal"><a class="btn btn-primary" href="https://wa.me/8801963774455?text=MATCH" target="_blank" rel="noopener">WhatsApp “MATCH” to 01963774455</a></p>
+  </div>
+</section>
+
+<section class="match-faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Is this a monthly subscription?</summary><p>No. You pay once per request. You pay your tutor directly, as agreed with them.</p></details>
+      <details><summary>Do tutors pay anything?</summary><p>No. Tutors never pay FreeLink: no media fee, no commission, no share of their salary.</p></details>
+      <details><summary>Can I still use the free board?</summary><p>Yes. <a href="/join/guardian/">Posting a request</a> on the board is free. Match is an optional extra for when you want us to do the searching.</p></details>
+      <details><summary>What does “checked” mean?</summary><p>We speak to each tutor by phone, see their student or university ID, and confirm subjects, days and expected fee. We do not do police checks, so please meet the tutor first. See our <a href="/policies/safeguarding/">safeguarding advice</a>.</p></details>
+      <details><summary>How do I pay?</summary><p>By bKash or Nagad after a short chat with us. Payment details are being finalised; nothing is charged through this website.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="match-cta chalkboard">
+  <div class="wrap">
+    <h2>Ready to skip the search?</h2>
+    <p>Send one message. We’ll take it from there.</p>
+    <a class="btn btn-light" href="https://wa.me/8801963774455?text=MATCH" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp “MATCH” to 01963774455</a>
+    <p class="fine-print">Payment details are being finalised. Nothing is charged through this website yet.</p>
   </div>
 </section>
 
