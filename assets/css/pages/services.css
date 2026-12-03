@@ -234,3 +234,22 @@
 @media (max-width:420px){.post-stack{height:420px}}
 .chalkboard{background:var(--chalk);color:var(--chalk-text)}
 .chalkboard .eyebrow,.chalkboard .eyebrow::before{color:var(--highlight)}
+
+/* Studio "who we work with": two speciality cards + a wide "every other industry" panel */
+.niche-layout{grid-template-columns:1fr;row-gap:22px}
+@media (min-width:760px){.niche-layout{grid-template-columns:repeat(3,1fr)}.niche-panel{grid-column:1 / -1}}
+.aud-star{position:relative;border-width:2px;border-color:var(--brand)}
+.spec-tag{position:absolute;top:-12px;right:16px;background:var(--brand);color:var(--paper);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.niche-panel{background:var(--paper)}
+.niches{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.niches li{font-size:.84rem;font-weight:600;color:var(--brand);background:var(--brand-tint);border:1px solid var(--rule-blue);border-radius:999px;padding:4px 11px}
+
+/* Studio "what we do": 7 cards, the creators card is wide and highlighted (2 + 4 x... fills 4 columns evenly) */
+.svc-grid{grid-auto-flow:dense}
+@media (min-width:600px){.svc-grid .aud-wide{grid-column:span 2}}
+@media (min-width:1000px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+.aud-wide{background:var(--chalk);color:var(--chalk-text);border-color:var(--chalk);box-shadow:5px 5px 0 var(--stamp-red)}
+.aud-wide h3{color:var(--chalk-text)}
+.aud-wide p{color:var(--chalk-muted)}
+.aud-wide .aud-eg{color:var(--highlight);border-top-color:var(--chalk-line)}
+.aud-wide .ico-badge{background:var(--highlight);color:var(--chalk)}
