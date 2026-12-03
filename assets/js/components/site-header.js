@@ -8,14 +8,18 @@ const LINKS = [
   ['03', 'Posts', '/posts/', 'posts'],
   ['04', 'Join', '/#join', 'join'],
   ['05', 'FreeLink Match', '/match/', 'match'],
-  ['06', 'Contact', '#contact', 'contact'],
+  ['06', 'Studio', '/studio/', 'studio', 'Need reels?'],
+  ['07', 'Headhunting', '/headhunting/', 'headhunting', 'Hiring staff?'],
+  ['08', 'Contact', '#contact', 'contact'],
 ];
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const current = this.getAttribute('current') || '';
-    const links = LINKS.map(([n, label, href, key]) =>
-      `<a href="${withMode(href)}"${key === current ? ' aria-current="page"' : ''}><span class="num">${n}</span>${label}</a>`).join('');
+    // A tab with a hook (5th item) shows it as a small line above the label, e.g. "Need reels?" / Studio.
+    const links = LINKS.map(([n, label, href, key, hook]) =>
+      `<a href="${withMode(href)}"${key === current ? ' aria-current="page"' : ''}${hook ? ' class="hooked"' : ''}><span class="num">${n}</span>${
+        hook ? `<span class="tab-stack"><span class="hook">${hook}</span>${label}</span>` : label}</a>`).join('');
     this.innerHTML = `
       <a class="skip-link" href="#main">Skip to content</a>
       ${isMock ? `<div class="mock-bar"><div class="wrap"><span><b>Mock mode</b> · nothing is sent to Supabase or Google · data lives in this browser</span><button type="button" data-reset>Reset mock data</button></div></div>` : ''}

@@ -44,6 +44,9 @@ nav.pages a .num{color:var(--stamp-red);font-size:.72rem}
 nav.pages a[aria-current="page"]{background:var(--paper);box-shadow:inset 0 -3px 0 var(--stamp-red)}
 nav.pages a:hover{background:var(--highlight)}
 nav.pages .tag{display:none}
+nav.pages .tab-stack{display:flex;flex-direction:column;line-height:1.1}
+nav.pages .hook{font-family:var(--font-hand);font-weight:700;font-size:1rem;color:var(--stamp-red);line-height:1;transform:rotate(-2deg);transform-origin:left}
+nav.pages a:hover .hook{color:var(--ink)}
 
 @media (min-width:560px){.brand .tag{display:inline-block}}
 @media (min-width:1200px){
@@ -142,3 +145,6 @@ footer a:hover{color:var(--highlight)}
 
 /* visually hidden, still read by screen readers */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 8 nav tabs: below 1440px drop the "Tutors pay 0%" badge beside the logo so the tabs fit */
+@media (min-width:1200px) and (max-width:1439px){.brand .tag{display:none}}
