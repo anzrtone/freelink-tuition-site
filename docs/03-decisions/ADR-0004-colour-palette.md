@@ -1,4 +1,4 @@
-Status: Agreed with owner, **revised 2026-12-02: white base replaces cream** (owner, with Instagram screenshots); B-2 logo still open; B-6 answered by the royal-blue accent · 2026-12-02 · Related: brand-colours SPEC, R-004
+Status: Agreed with owner (cream look kept, OQ B-1 answered 2026-12-02); B-2 logo and B-6 accent still open · 2026-12-02 · Related: brand-colours SPEC, R-004
 
 # ADR-0004 FreeLink blue is navy `#1B2A63`; keep the notebook look
 
@@ -23,22 +23,6 @@ The owner asked for the site to use "FreeLink blue" and supplied a swatch: **`#1
 ## What we give up
 The brighter `#2258D3`, which stood out from body text. The site gets darker and calmer; "pop" now comes from the red stamp, the light blue on navy, or an optional warm accent (B-6).
 
-## Revision (2026-12-02): white base instead of cream
+## Note (2026-12-03): white look tried and reverted
 
-The owner sent screenshots of the FreeLink Instagram grid ("TUTOR WANTED" navy cards with white panels; "WE'RE HIRING." posts on white with navy and royal-blue type) and asked: *integrate more of this white look instead of creme*.
-
-**Changed**
-- Page background `--paper` `#F1ECDD` → **`#FFFFFF`**; soft surface `--paper-dark` → **`#F4F6FB`** (filters, inputs).
-- Cards are white with a light border `--card-line #D6DCE9`, a soft navy shadow, and rounder corners (14–16px), like the Instagram panels. Inputs keep their dark borders (they need 3:1 against white).
-- New accent **`--accent #1F4AE0`** (royal blue from the hiring posts; 6.74 on white, 6.24 on the surface). It replaces the red stamp as the decorative accent: eyebrow dash, nav numbers, handwritten words, stat numbers, focus ring.
-- Red `--stamp-red` is now only for errors, the "agencies take a cut" strike-through, and the MATCHED stamp.
-- Headings switch to **Poppins** (already self-hosted for the Instagram card), with `h1` at weight 800, to match the posts' heavy type.
-- The notebook ruling and red margin line are gone. The `.ruled` and `.margined` classes stay as harmless hooks.
-
-**Unchanged**
-- Navy `#1B2A63` is still the brand colour, used for buttons, dark sections and the footer. Light text on navy, and `#6FA8FF` as the accent on navy.
-- The handwritten Caveat words (now blue). Easy to drop later if the owner wants it fully clean.
-
-**Checked**
-- Automated contrast check: 0 failures on all 8 pages at 390px and at 1280px.
-- No horizontal scroll at either width.
+On 2026-12-02 the owner asked for a white base like the Instagram posts (commit 92e4ff7). On 2026-12-03 they asked to go back to the cream notebook look, so that commit was reverted. Pages built during the trial (Match prices, About, Policies) use a few extra token names (`--accent`, `--card-line`, `--card-bg`, `--card-shadow`, `--accent-tint`); `tokens.css` maps them to cream equivalents (accent = the red stamp). The decision above (option A) stands.

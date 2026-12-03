@@ -9,45 +9,37 @@
 @font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/inter-600.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/inter-700.woff2') format('woff2')}
 @font-face{font-family:'Caveat';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/caveat-700.woff2') format('woff2')}
-/* Poppins: headings (--font-head) and the Instagram card canvas. Space Grotesk stays declared but unused (browsers only download fonts a page uses). */
+/* Poppins is only used by the Instagram card canvas (assets/js/board/card-canvas.js) */
 @font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/poppins-400.woff2') format('woff2')}
 @font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/poppins-600.woff2') format('woff2')}
 @font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/poppins-700.woff2') format('woff2')}
 @font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url('../fonts/poppins-800.woff2') format('woff2')}
 
 :root{
-  /* colours: FreeLink blue navy #1B2A63 on a clean WHITE base, matching the Instagram posts
-     (ADR-0004, revised 2026-12-02: owner asked for the white look instead of cream).
-     Contrast (WCAG): white on brand 13.48, ink on white 15.51, accent on white 6.74,
-     accent on surface 6.24, highlight on brand 5.60.
-     RULES: never put --stamp-red, --accent or --ink on --brand/--chalk. On navy use
+  /* colours: FreeLink blue is navy #1B2A63 on the cream notebook look (ADR-0004).
+     Contrast (WCAG): white on brand 13.48, brand on paper 11.41, highlight on brand 5.60.
+     RULES: never put --stamp-red or --ink on --brand/--chalk (2.48 / 1.15). On navy use
      --chalk-text, --chalk-muted or --highlight. Body links are underlined because the
-     brand navy is too close to --ink to tell apart by colour.
-     --stamp-red is now only for errors and the MATCHED stamp; decoration uses --accent. */
-  --paper:#FFFFFF;              /* page background (name kept from the cream era) */
-  --paper-dark:#F4F6FB;         /* soft blue-grey surface: filters, inputs on cards, chips */
-  --accent:#1F4AE0;             /* bright royal blue from the "We're hiring" posts */
-  --accent-tint:#EAEFFD;
-  --card-bg:#FFFFFF;
-  --card-line:#D6DCE9;          /* card borders and thin dividers (decorative, not for inputs) */
-  --card-shadow:0 1px 2px rgba(27,42,99,.06),0 10px 24px -18px rgba(27,42,99,.45);
+     brand navy is too close to --ink to tell apart by colour. */
+  --paper:#F1ECDD;
+  --paper-dark:#E8E1CC;
   --ink:#14243F;
   --ink-soft:#4B5768;
-  --ink-faint:#535F76;          /* small secondary text: 6.43 on white, 5.95 on surface */
+  --ink-faint:#535F76;          /* small secondary text: 4.92 on paper-dark, 5.44 on paper */
   --brand:#1B2A63;              /* FreeLink blue */
   --brand-dark:#121D47;         /* borders on brand-coloured things */
   --brand-hover:#2A3C85;        /* hover goes LIGHTER: darker would be invisible on navy */
   --brand-tint:#EAEDF7;         /* pale navy for chips/pills; brand text on it 11.52 */
-  --rule-blue:#C9D2E5;          /* dashed dividers, decorative */
+  --rule-blue:#7C93B8;          /* paper ruling, decorative */
   --rule-blue-strong:#1B2A63;
   --margin-red:#B23A2E;
-  --stamp-red:#B33427;          /* errors + MATCHED stamp only: 6.11 on white */
+  --stamp-red:#B33427;          /* accent on cream/white only: 4.68 on paper-dark, 5.17 on paper (was #C0392B, 4.16 on paper-dark) */
   --chalk:#1B2A63;              /* dark sections = brand navy (merged, ADR-0004) */
   --chalk-line:#2E3F80;
   --chalk-text:#ECEFF6;         /* 11.71 on navy */
   --chalk-muted:#B9C3DE;        /* 7.65 on navy */
   --highlight:#6FA8FF;          /* accent on navy */
-  --focus-ring:rgba(31,74,224,.35);
+  --focus-ring:rgba(27,42,99,.35);
   --placeholder:#7A8499;
   --err-bg:#F7E4E1;
   --err-ink:#7A1F16;
@@ -58,15 +50,21 @@
   --ok-bg:#E3EEE4;
   --ok-ink:#1D5434;
   --white:#fff;
+  /* names used by pages built during the short white-look trial (2026-12-02), mapped to cream */
+  --accent:var(--stamp-red);
+  --accent-tint:#F6E7DA;        /* warm "draft stamp" tint; ink on it 14.9 */
+  --card-bg:var(--paper-dark);
+  --card-line:#B8AE95;          /* light divider on cream, decorative */
+  --card-shadow:none;
 
   /* type */
-  --font-head:'Poppins',system-ui,sans-serif;   /* same family as the Instagram cards */
+  --font-head:'Space Grotesk',system-ui,sans-serif;
   --font-body:'Inter',system-ui,sans-serif;
   --font-hand:'Caveat','Comic Sans MS',cursive;
 
   /* spacing (4px scale) and shape */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
-  --radius:8px; --radius-lg:14px; --radius-xl:16px;
+  --radius:6px; --radius-lg:10px; --radius-xl:12px;
   --max:1120px;
   --gutter:16px;                /* grows on wider screens in base.css */
   --tap:44px;                   /* minimum touch target */

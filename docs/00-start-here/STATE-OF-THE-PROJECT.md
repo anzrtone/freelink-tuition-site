@@ -17,7 +17,7 @@ Update this at the end of every working session. Keep it short; details live in 
 | What | Where | Status |
 |---|---|---|
 | Planning phase | branch `docs/plan` | Done. Owner answered the top 10 (2026-12-02) |
-| **Phase 1 build** | branch `feat/phase-1` (from `docs/plan`) | Built and checked in mock mode: white look, board rework, About/How we earn/Policies pages, Match prices, form privacy fixes. **Not uploaded.** Needs owner review of copy and look before upload |
+| **Phase 1 build** | branch `feat/phase-1` (from `docs/plan`) | Built and checked in mock mode: cream notebook look with navy brand (a white look was tried and reverted), board rework, About/How we earn/Policies pages, Match prices, form privacy fixes. **Not uploaded.** Needs owner review of copy and look before upload |
 | FreeLink Match structure | `docs/02-features/freelink-match/SPEC.md` | Best-guess template; owner to tweak placeholders |
 
 ## Blocked
