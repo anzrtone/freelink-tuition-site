@@ -2,24 +2,32 @@
 import { isMock, withMode } from '../mode.js';
 import { MOCK_STORAGE_KEY } from '../lib/mock-store.js';
 
+// Optional 5th item: an audience group. Consecutive links in the same group are wrapped together
+// under one "For …" sticker (desktop) or a small heading (phone menu).
 const LINKS = [
   ['01', 'Home', '/', 'home'],
   ['02', 'About', '/about/', 'about'],
   ['03', 'Posts', '/posts/', 'posts'],
   ['04', 'Join', '/#join', 'join'],
-  ['05', 'FreeLink Match', '/match/', 'match'],
-  ['06', 'Studio', '/studio/', 'studio', 'Need reels?'],
-  ['07', 'Headhunting', '/headhunting/', 'headhunting', 'Hiring staff?'],
+  ['05', 'FreeLink Match', '/match/', 'match', 'guardians'],
+  ['06', 'Studio', '/studio/', 'studio', 'businesses'],
+  ['07', 'Headhunting', '/headhunting/', 'headhunting', 'businesses'],
   ['08', 'Contact', '#contact', 'contact'],
 ];
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const current = this.getAttribute('current') || '';
-    // A tab with a hook (5th item) shows it as a small line above the label, e.g. "Need reels?" / Studio.
-    const links = LINKS.map(([n, label, href, key, hook]) =>
-      `<a href="${withMode(href)}"${key === current ? ' aria-current="page"' : ''}${hook ? ' class="hooked"' : ''}><span class="num">${n}</span>${
-        hook ? `<span class="tab-stack"><span class="hook">${hook}</span>${label}</span>` : label}</a>`).join('');
+    const tab = ([n, label, href, key]) =>
+      `<a href="${withMode(href)}"${key === current ? ' aria-current="page"' : ''}><span class="num">${n}</span>${label}</a>`;
+    let links = '';
+    for (let i = 0; i < LINKS.length; ) {
+      const group = LINKS[i][4];
+      if (!group) { links += tab(LINKS[i++]); continue; }
+      let inner = '';
+      while (i < LINKS.length && LINKS[i][4] === group) inner += tab(LINKS[i++]);
+      links += `<span class="nav-group nav-${group}"><span class="nav-aud">For ${group}</span>${inner}</span>`;
+    }
     this.innerHTML = `
       <a class="skip-link" href="#main">Skip to content</a>
       ${isMock ? `<div class="mock-bar"><div class="wrap"><span><b>Mock mode</b> · nothing is sent to Supabase or Google · data lives in this browser</span><button type="button" data-reset>Reset mock data</button></div></div>` : ''}
