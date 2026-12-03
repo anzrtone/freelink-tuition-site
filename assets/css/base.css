@@ -46,10 +46,21 @@ section{padding:var(--s-8) 0}
 .section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-top:8px}
 .section-head p{margin-top:14px;color:var(--ink-soft);font-size:1.02rem}
 
-/* reveal on scroll (assets/js/lib/reveal.js adds .visible) */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
-.reveal.visible{opacity:1;transform:none}
-.no-js .reveal{opacity:1;transform:none}
+/* reveal on scroll (assets/js/lib/reveal.js). Uses the separate `translate` property in a keyframe
+   animation, so it never fights an element's own transform (tilted cards, hover lifts). Hidden only
+   once the script has added html.reveal-on, so content is never lost without JavaScript. */
+.reveal-on .reveal:not(.visible){opacity:0}
+.reveal-on .reveal.visible{animation:reveal-rise .75s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms) backwards}
+@keyframes reveal-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+
+/* scrollbar: slim navy thumb on paper, red on hover */
+html{scrollbar-width:thin;scrollbar-color:var(--brand) var(--paper-dark)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper-dark);border-left:1px solid var(--card-line)}
+::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:3px solid var(--paper-dark)}
+::-webkit-scrollbar-thumb:hover{background:var(--stamp-red)}
+::-webkit-scrollbar-thumb:active{background:var(--brand-dark)}
+::-webkit-scrollbar-corner{background:var(--paper-dark)}
 
 :focus-visible{outline:3px solid var(--rule-blue-strong);outline-offset:2px}
 
