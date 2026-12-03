@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 0006_studio_leads.sql
 -- Purpose:     FreeLink Studio quote requests (freelink-studio SPEC).
--- Depends on:  0001, 0002
+-- Depends on:  supabase/migrations/20261203000100 + 000200 (were 0001, 0002)
 -- Status:      *** NOT APPLIED *** (written 2026-12-02)
 -- Phase:       5 (until then leads go Worker → Apps Script form=studio)
 -- RLS summary: anon/authenticated: no direct access. Inserts only via Edge Function

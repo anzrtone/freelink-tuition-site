@@ -2,7 +2,7 @@
 -- 0007_headhunting.sql
 -- Purpose:     FreeLink Headhunting: employers, jobs, candidates, applications,
 --              placements, and private CV storage (freelink-headhunting SPEC).
--- Depends on:  0001, 0002
+-- Depends on:  supabase/migrations/20261203000100 + 000200 (were 0001, 0002)
 -- Status:      *** NOT APPLIED *** (written 2026-12-02). BLOCKED on OQ L-4 (licensing).
 -- Phase:       6
 -- RLS summary:

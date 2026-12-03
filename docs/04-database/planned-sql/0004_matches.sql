@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 0004_matches.sql
 -- Purpose:     Record confirmed tuition matches: source of truth for ratings (ADR-0003).
--- Depends on:  0001, 0002, 0003 (public.posts assumed)
+-- Depends on:  supabase/migrations/20261203000100..000500 (were 0001-0003) (public.posts assumed)
 -- Status:      *** NOT APPLIED *** (written 2026-12-02)
 -- Phase:       4
 -- RLS summary: guardian and tutor of a match select it; admin all (writes via RPC + audit).

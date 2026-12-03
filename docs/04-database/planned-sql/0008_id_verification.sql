@@ -3,7 +3,7 @@
 -- Purpose:     Record that a person's ID was checked after a confirmed match,
 --              without keeping the ID number (ADR-0010). Optional private bucket
 --              for scans, auto-deleted after 30 days.
--- Depends on:  0001, 0002 (and 0004 for linking to a match)
+-- Depends on:  supabase/migrations/20261203000100 + 000200 (were 0001, 0002) (and 0004 for linking to a match)
 -- Status:      *** NOT APPLIED *** (written 2026-12-02)
 -- Phase:       4
 -- Data class:  S2 for any object in bucket 'id-docs'. The table itself holds no ID numbers.
