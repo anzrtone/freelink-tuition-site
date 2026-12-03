@@ -97,7 +97,7 @@
 .pkg-note b{color:var(--ink)}
 
 /* ---------- process (numbered timeline across) ---------- */
-.flow{display:grid;gap:14px;counter-reset:flow}
+.flow{display:grid;gap:14px;counter-reset:flow;list-style:none}
 @media (min-width:720px){.flow{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.flow.four{grid-template-columns:repeat(4,1fr)}.flow.five{grid-template-columns:repeat(5,1fr)}}
 .flow li{counter-increment:flow;position:relative;background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:20px 18px 18px}

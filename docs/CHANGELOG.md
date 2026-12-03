@@ -13,6 +13,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 - `npm run dev` starts a local dev server (plain Node, no dependencies, no `npm install`). Clean URLs, real 404 page, no caching.
 
 ### Changed
+- Free board copy no longer promises a phone call (owner: FreeLink only calls for FreeLink Match). Everywhere it said "we call you", it now says FreeLink passes interested tutors' details to the guardian, who contacts them directly: home, About, posts board, the "I'm interested" confirmation and the guardian join page.
 - About page redesigned: ruled hero with a taped "first month's pay" note (media cut vs. FreeLink), navy mission band, four icon value cards, colour-coded how-it-works steppers (tutors navy, guardians red) and contact tiles. Own stylesheet `assets/css/pages/about.css`; the policy pages keep `prose.css`.
 - How we earn page redesigned in the same style: a red "Tutors pay Tk 0" stamp, one card per revenue line (who pays, what for, when, and a green "Tutors pay nothing" strip), a navy "What we never do" band, a free-board vs. paid-Match comparison and a WhatsApp strip.
 - FreeLink Match page rebuilt to sell the value: example shortlist in the hero, icon cards for what you get, a side-by-side "usual search vs. Match" table, FAQ and a closing call to action.

@@ -89,7 +89,7 @@ Folder-per-page (`/about/how-we-earn/index.html`), same as the rest of the site.
 - One-paragraph story: who founded it, why (media fees taking 40–70% of a tutor's first month, R-003).
 - Mission (one sentence): "Connect families with good student tutors without taking a cut of the tutor's pay."
 - Values (4): Tutors keep their pay. Honest about money. Safety for students. Real people, fast replies.
-- How it works: tutors (browse → say interested → FreeLink calls), guardians (tell us → we post → we call you with interested tutors; or Match).
+- How it works: tutors (browse → say interested → FreeLink passes their details to the guardian), guardians (tell us → we post → we send you the interested tutors' details, you contact them; or Match). **Owner 2026-12-03:** FreeLink only phones people for FreeLink Match; the free board never involves a call.
 - Contact: WhatsApp 01963774455, email (OQ H-2).
 
 ### How we earn (`/about/how-we-earn/`)

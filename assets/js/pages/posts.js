@@ -295,7 +295,7 @@ function openApply(id) {
     }
     p.interestCount += 1;
     $('#applyBody').innerHTML = `<div class="success"><div class="big">you’re in!</div><h2 style="margin-top:8px">Interest sent${p.code ? ' for ' + esc(p.code) : ''}</h2>
-      <p class="sumline" style="margin:8px 0 16px">FreeLink will call you to confirm the match. No fee now, no fee later. You keep every taka.</p>
+      <p class="sumline" style="margin:8px 0 16px">FreeLink will pass your details to the guardian. If they choose you, they’ll contact you directly. No fee now, no fee later. You keep every taka.</p>
       <button class="btn btn-primary" type="button" id="dlgOk">Back to the board</button></div>`;
     $('#dlgOk').onclick = () => dlg.close();
     render();
