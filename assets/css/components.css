@@ -148,3 +148,13 @@ footer a:hover{color:var(--highlight)}
 
 /* 8 nav tabs: below 1440px drop the "Tutors pay 0%" badge beside the logo so the tabs fit */
 @media (min-width:1200px) and (max-width:1439px){.brand .tag{display:none}}
+/* desktop tabs: the hook floats as a sticker over the tab's top edge */
+@media (min-width:1200px){
+  .navrow{padding-top:22px}
+  nav.pages a.hooked{position:relative}
+  nav.pages a.hooked .hook{position:absolute;left:50%;top:-13px;transform:translateX(-50%) rotate(-4deg);transform-origin:center;white-space:nowrap;
+    font-size:.95rem;line-height:1;padding:2px 7px 1px;background:var(--paper);border:1.5px solid var(--stamp-red);border-radius:6px;
+    box-shadow:2px 2px 0 var(--stamp-red);pointer-events:none}
+  nav.pages a.hooked:nth-of-type(7) .hook{transform:translateX(-50%) rotate(3deg)}
+  nav.pages a.hooked:hover .hook{color:var(--stamp-red)}
+}
