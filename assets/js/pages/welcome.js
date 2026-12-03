@@ -1,0 +1,126 @@
+import '../mode.js';
+import '../components/site-header.js';
+import '../components/site-footer.js';
+import { withMode } from '../mode.js';
+import { $, $$ } from '../lib/format.js';
+import { TERMS_VERSION } from '../config.js';
+import { accountsEnabled, requireSession, isOnboarded, completeOnboarding, safeNext } from '../lib/accounts.js';
+
+const form = $('#onb');
+const err = $('#onbErr');
+let step = 1;
+let session;
+
+const TITLES = {
+  guardian: ['For guardians', 'About your child’s tuition'],
+  tutor: ['For tutors', 'Your teaching profile'],
+  student: ['For students', 'Where do you study?'],
+  business: ['For businesses', 'About your organisation'],
+};
+const aud = () => form.querySelector('input[name="aud"]:checked')?.value || '';
+const level = () => form.querySelector('input[name="level"]:checked')?.value || '';
+const list = (v) => v.split(',').map((x) => x.trim()).filter(Boolean);
+const checked = (name) => $$(`input[name="${name}"]:checked`, form).map((i) => i.value);
+const showErr = (m) => { err.textContent = m; err.hidden = false; };
+
+function go(n) {
+  step = n;
+  err.hidden = true;
+  $$('.onb-step', form).forEach((f) => { f.hidden = Number(f.dataset.step) !== n; });
+  $$('.onb-steps li', form).forEach((li) => {
+    const d = Number(li.dataset.dot);
+    li.classList.toggle('done', d < n);
+    if (d === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+  $('#backBtn').hidden = n === 1;
+  $('#nextBtn').textContent = n === 3 ? 'Finish' : 'Next';
+  if (n === 2) {
+    const a = aud();
+    $$('.onb-part', form).forEach((p) => { p.hidden = p.dataset.for !== a; });
+    [$('#s2eyebrow').textContent, $('#s2title').textContent] = TITLES[a];
+  }
+  if (n === 3) {
+    // Guardians and tutors need a phone (FreeLink passes it on); everyone else may skip it.
+    const need = ['guardian', 'tutor'].includes(aud());
+    $('#phone').required = need;
+    $('#phoneOpt').hidden = need;
+  }
+  const first = form.querySelector(`.onb-step[data-step="${n}"] input:not([type=hidden]), .onb-step[data-step="${n}"] select`);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (first && n > 1) setTimeout(() => first.focus({ preventScroll: true }), 50);
+}
+
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'level') $$('[data-level]', form).forEach((el) => { el.hidden = el.dataset.level !== level(); });
+  if (e.target.name === 'aud') err.hidden = true;
+});
+
+function validate() {
+  if (step === 1 && !aud()) return 'Pick the one that fits you best.';
+  if (step === 2) {
+    const a = aud();
+    if (a === 'student' && !level()) return 'Pick school or university.';
+    if (a === 'tutor' && list($('#tSubj').value).length === 0) return 'Add at least one subject you teach.';
+    if (a === 'business' && !$('#bOrg').value.trim()) return 'Add your organisation’s name.';
+  }
+  if (step === 3) {
+    if (!$('#name').value.trim()) return 'Please add your name.';
+    const ph = $('#phone').value.replace(/[\s-]/g, '');
+    if ((ph || $('#phone').required) && !/^(\+?88)?01[3-9]\d{8}$/.test(ph)) return 'Please enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.';
+    if (!$('#agree').checked) return 'Please tick the box to agree to the terms.';
+  }
+  return '';
+}
+
+function payload() {
+  const a = aud();
+  const d = {
+    primary_audience: a,
+    display_name: $('#name').value.trim(),
+    phone: $('#phone').value.trim(),
+    area: $('#area').value.trim(),
+    terms_version: TERMS_VERSION,
+    onboarding: {},
+  };
+  if (a === 'guardian') d.onboarding = { class: $('#gClass').value.trim(), curriculum: $('#gCurr').value };
+  if (a === 'tutor') d.tutor = { university: $('#tUni').value.trim(), subjects: list($('#tSubj').value), areas: list($('#tAreas').value), curricula: checked('curr') };
+  if (a === 'student') {
+    d.student_level = level();
+    d.onboarding = level() === 'school' ? { class: $('#sClass').value.trim() } : { university: $('#sUni').value.trim() };
+  }
+  if (a === 'business') d.onboarding = { org_name: $('#bOrg').value.trim(), needs: checked('need') };
+  return d;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = validate();
+  if (m) return showErr(m);
+  if (step < 3) return go(step + 1);
+  const btn = $('#nextBtn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    await completeOnboarding(payload());
+  } catch (ex) {
+    btn.disabled = false; btn.textContent = 'Finish';
+    return showErr(ex.message || 'Something went wrong. Please try again.');
+  }
+  const next = safeNext('/account/');
+  location.replace(withMode(next === '/account/' ? '/account/?welcome=1' : next));
+});
+$('#backBtn').addEventListener('click', () => go(step - 1));
+
+async function start() {
+  if (!accountsEnabled) { $('#soon').hidden = false; return; }
+  session = await requireSession({ onboarded: false });
+  if (!session) return;
+  if (isOnboarded(session)) { location.replace(withMode(safeNext('/account/'))); return; }
+  const p = session.profile;
+  // Prefill what we already know (Google gives a name; an email code gives only the email).
+  if (p.display_name && !p.display_name.includes('@') && p.display_name !== p.email.split('@')[0]) $('#name').value = p.display_name;
+  if (p.phone) $('#phone').value = p.phone;
+  if (p.area) $('#area').value = p.area;
+  form.hidden = false;
+  go(1);
+}
+start();

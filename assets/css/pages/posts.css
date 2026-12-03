@@ -120,3 +120,5 @@
 .dlg .success{text-align:center;padding:10px 0 4px}
 .dlg .success .big{font-family:var(--font-hand);font-size:2.6rem;color:var(--stamp-red);line-height:1}
 .dlg .field input{background:var(--paper-dark);border:1.5px solid var(--ink);border-radius:8px;padding:0 10px}
+.dlg .acct-line{font-size:.86rem;color:var(--ink-soft);background:var(--brand-tint);border-radius:8px;padding:8px 12px}
+.dlg .acct-line a{color:var(--brand);font-weight:700;text-decoration:underline}

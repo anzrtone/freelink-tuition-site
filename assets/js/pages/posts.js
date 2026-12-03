@@ -4,6 +4,7 @@ import '../components/site-footer.js';
 import { $, $$, esc, tk, ago, agoShort, slug } from '../lib/format.js';
 import { loadPage, loadOne, sortPosts } from '../lib/posts.js';
 import { submitInterest } from '../lib/interests.js';
+import { getSession, hasRole, loginUrl, accountsEnabled } from '../lib/accounts.js';
 import { whatsappLink } from '../lib/registration-form.js';
 import { toast } from '../lib/toast.js';
 import { WHATSAPP_LOCAL } from '../config.js';
@@ -259,9 +260,12 @@ $('#loadMore').addEventListener('click', async () => {
 });
 
 /* ---------- "I'm interested" dialog ---------- */
-function openApply(id) {
+async function openApply(id) {
   const p = posts.find((x) => String(x.id) === String(id));
   if (!p) return;
+  // Logged in: prefill from the account, and link the interest to it (shows in "My applications").
+  const s = await getSession();
+  const me = s && s.profile.status === 'active' ? s : null;
   const subjectText = p.subject || 'Tuition needed';
   $('#applyBody').innerHTML = `
     <button class="dlg-x" type="button" aria-label="Close" id="dlgX">×</button>
@@ -269,8 +273,10 @@ function openApply(id) {
     <h2 id="applyTitle">${esc(p.grade ? p.grade + ' · ' + subjectText : subjectText)}</h2>
     <div class="sumline">${esc([p.area, p.days ? p.days + ' days/week' : '', p.fee !== null ? tk(p.fee) + '/month' : p.budget].filter(Boolean).join(' · '))}</div>
     <form class="form" id="applyForm" novalidate>
-      <div class="field"><label for="aName">Your name</label><input id="aName" autocomplete="name" required></div>
-      <div class="field"><label for="aPhone">Phone</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required></div>
+      ${me ? `<p class="acct-line">Applying as <b>${esc(me.profile.display_name)}</b>. It will show in <a href="/account/">your account</a>.</p>`
+        : accountsEnabled ? `<p class="acct-line"><a href="${loginUrl(location.pathname + '?id=' + encodeURIComponent(p.code || p.id) + '&apply=1')}">Log in</a> to apply in one tap next time. Or just fill this in.</p>` : ''}
+      <div class="field"><label for="aName">Your name</label><input id="aName" autocomplete="name" required value="${me ? esc(me.profile.display_name) : ''}"></div>
+      <div class="field"><label for="aPhone">Phone</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required value="${me ? esc(me.profile.phone || '') : ''}"></div>
       <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed. By sending this you agree FreeLink may store your name and phone to contact you. <a href="/policies/privacy/">Privacy notice</a>.</div>
       <div class="form-error" id="aErr" role="alert" hidden></div>
       <button class="btn btn-primary" type="submit" id="aSend">Send my interest</button>
@@ -286,7 +292,7 @@ function openApply(id) {
     if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ''))) return showErr('Please enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.');
     const btn = $('#aSend'); btn.disabled = true; btn.textContent = 'Sending...';
     try {
-      await submitInterest({ postId: p.id, subjectText, name, phone });
+      await submitInterest({ postId: p.id, subjectText, name, phone, tutorProfileId: me && hasRole(me, 'tutor') ? me.user.id : null });
     } catch (e) {
       console.warn('Interest submit failed', e);
       showErr('Something went wrong. Please try again, or message us on <a href="' + whatsappLink('Hi FreeLink, I am interested in a tuition post' + (p.code ? ' (' + p.code + ')' : '') + '.') + '" target="_blank" rel="noopener">WhatsApp ' + WHATSAPP_LOCAL + '</a>.');
@@ -301,7 +307,7 @@ function openApply(id) {
     render();
   });
   dlg.showModal();
-  setTimeout(() => { const f = $('#aName'); if (f) f.focus(); }, 50);
+  setTimeout(() => { const f = me && $('#aName').value && $('#aPhone').value ? $('#aSend') : $('#aName'); if (f) f.focus(); }, 50);
 }
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 document.addEventListener('click', (e) => {
@@ -336,6 +342,7 @@ async function start() {
         requestAnimationFrame(() => setTimeout(() => { el.scrollIntoView({ block: 'start' }); el.querySelector('.t-sum').focus({ preventScroll: true }); }, 50));
       }
       document.title = `${target.code ? target.code + ' · ' : ''}${target.grade ? target.grade + ' ' : ''}${target.subject || 'Tuition'} — FreeLink Tuition`;
+      if (new URLSearchParams(location.search).get('apply') === '1' && target.status === 'available') openApply(target.id);
     } else {
       const note = $('#notice');
       note.innerHTML = '<b>This tuition is no longer listed.</b> Here are the ones on the board now.';

@@ -158,4 +158,22 @@ footer a:hover{color:var(--highlight)}
     font-size:.95rem;padding:2px 8px 1px;background:var(--paper);border:1.5px solid var(--stamp-red);border-radius:6px;box-shadow:2px 2px 0 var(--stamp-red);pointer-events:none}
   nav.pages .nav-businesses .nav-aud,nav.pages .nav-tutors .nav-aud{transform:translateX(-50%) rotate(2deg)}
 }
-
+/* ---------- account control in the header (accounts SPEC) ---------- */
+.mock-tools{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mock-bar label{display:inline-flex;gap:6px;align-items:center}
+.mock-bar select{background:var(--ink);color:var(--paper);border:1px solid rgba(241,236,221,.5);border-radius:999px;min-height:32px;padding:0 10px;font:inherit;font-size:.78rem;max-width:220px}
+.acct{position:relative;flex-shrink:0}
+.acct-login{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);min-width:var(--tap);justify-content:center;padding:0 10px;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--paper-dark);font-weight:700;font-size:.82rem;color:var(--ink);text-decoration:none}
+.acct-login svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.acct-login:hover{background:var(--highlight)}
+.acct-login span{display:none}
+.acct-btn{width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--ink);background:var(--stamp-red);color:var(--white);font:700 1.05rem var(--font-head);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.acct-btn:hover{background:var(--brand)}
+.acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius-lg);box-shadow:4px 4px 0 var(--ink);padding:8px;display:flex;flex-direction:column;gap:2px}
+.acct-menu[hidden]{display:none}
+.acct-who{padding:6px 10px 10px;border-bottom:1.5px dashed var(--card-line);margin-bottom:4px;display:flex;flex-direction:column;font-size:.9rem;line-height:1.3}
+.acct-who span{color:var(--ink-faint);font-size:.78rem;word-break:break-all}
+.acct-menu a,.acct-menu button{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;font:600 .9rem var(--font-body);color:var(--ink);text-decoration:none;background:none;border:0;text-align:left;cursor:pointer}
+.acct-menu a:hover,.acct-menu button:hover{background:var(--brand-tint)}
+@media (max-width:399px){.navcta{padding:0 12px;font-size:.78rem}}
+@media (min-width:1440px){.acct-login span{display:inline}}

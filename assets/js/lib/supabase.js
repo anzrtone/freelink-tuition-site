@@ -4,10 +4,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_JS_URL, POSTS_VIEW, INTERESTS
 import { isMock } from '../mode.js';
 
 let clientPromise;
-function getClient() {
+export function getClient() {
   if (isMock) throw new Error('Supabase must not be used in mock mode');
   if (!clientPromise) {
-    clientPromise = import(SUPABASE_JS_URL).then((m) => m.createClient(SUPABASE_URL, SUPABASE_ANON_KEY));
+    clientPromise = import(SUPABASE_JS_URL).then((m) => m.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }));
   }
   return clientPromise;
 }
@@ -44,8 +44,10 @@ export async function fetchPost(key) {
 }
 
 /** insert into post_interests { post_id, tutor_name, tutor_phone } */
-export async function insertInterest({ post_id, tutor_name, tutor_phone }) {
+export async function insertInterest({ post_id, tutor_name, tutor_phone, tutor_profile_id }) {
   const sb = await getClient();
-  const { error } = await sb.from(INTERESTS_TABLE).insert({ post_id, tutor_name, tutor_phone });
+  const row = { post_id, tutor_name, tutor_phone };
+  if (tutor_profile_id) row.tutor_profile_id = tutor_profile_id; // only once accounts are live (migration 000300)
+  const { error } = await sb.from(INTERESTS_TABLE).insert(row);
   if (error) throw error;
 }

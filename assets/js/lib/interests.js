@@ -8,8 +8,9 @@ import { insertInterest } from './supabase.js';
 import { sendToAppsScript } from './apps-script.js';
 import * as mock from './mock-store.js';
 
-export async function submitInterest({ postId, subjectText, name, phone }) {
+export async function submitInterest({ postId, subjectText, name, phone, tutorProfileId = null }) {
   const row = { post_id: postId, tutor_name: name, tutor_phone: phone };
+  if (tutorProfileId) row.tutor_profile_id = tutorProfileId; // logged-in tutor (accounts); never sent while ACCOUNTS_LIVE is off
   if (isMock) {
     console.info('[mock] Supabase insert NOT sent', { table: INTERESTS_TABLE, row });
     await mock.addInterest(row);

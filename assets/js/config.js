@@ -25,3 +25,10 @@ export const POSTS_PAGE_SIZE = 30;
 // Contact (used for WhatsApp fallbacks and the FreeLink Match call to action)
 export const WHATSAPP_LOCAL = '01963774455';
 export const WHATSAPP_INTL = '8801963774455';
+
+// Accounts (login, onboarding, /account/, /admin/). Mock mode always has them, using fake logins and
+// mock data. Live stays OFF until supabase/migrations are applied and tested (supabase/README.md);
+// while it is off, live visitors see no Log in link and the account pages say "coming soon".
+export const ACCOUNTS_LIVE = false;
+// Version of the terms people accept during onboarding (stored on profiles.terms_version).
+export const TERMS_VERSION = '2026-12-03';
