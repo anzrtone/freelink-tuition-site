@@ -10,6 +10,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 - `npm run dev` starts a local dev server (plain Node, no dependencies, no `npm install`). Clean URLs, real 404 page, no caching.
 
 ### Changed
+- Board cards carry the FreeLink wordmark top right (so a screenshot of any card shows it is FreeLink) and an expanded-card footer with freelinktuition.com. The post age moved next to the interest count ("2 interested · 5h"); the full "Posted 5h ago" is in the details.
 - Tagline: "By students, for students" (was "By a student, for students").
 
 ## 2026-12-02 (Phase 1, branch `feat/phase-1`)

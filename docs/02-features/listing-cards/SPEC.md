@@ -89,7 +89,8 @@ Why: it doubles as a list a tutor can scan top-to-bottom (how people read WhatsA
 | Brand-blue left band | ✅ | ✅ | ✅ |
 | FL code chip (navy `#1B2A63` bg, white text, 13.48) | ✅ | ✅ | ✅ (in page title too) |
 | "Tutors pay FreeLink nothing" line | — | ✅ | ✅ |
-| FreeLink logo mark | — | — (header already shows it) | ✅ on the single-post view (header) |
+| FreeLink wordmark (top right of every card, owner request 2026-12-03) | ✅ | ✅ | ✅ any screenshot of a single card shows it |
+| "freelinktuition.com · Tutors pay nothing" footer | — | ✅ | ✅ |
 | MATCHED stamp | small red pill instead of the big rotated stamp | rotated stamp (kept, it's on-brand) | ✅ |
 | FreeLink Match banner | **one** banner above the grid + one after every 6th card | — | one banner below the post |
 

@@ -1,7 +1,7 @@
 import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
-import { $, $$, esc, tk, ago, slug } from '../lib/format.js';
+import { $, $$, esc, tk, ago, agoShort, slug } from '../lib/format.js';
 import { loadPage, loadOne, sortPosts } from '../lib/posts.js';
 import { submitInterest } from '../lib/interests.js';
 import { whatsappLink } from '../lib/registration-form.js';
@@ -140,6 +140,7 @@ function cardHtml(p) {
   if (p.gender) meta.push(['Tutor', p.gender]);
   if (p.budget && p.fee === null) meta.push(['Budget', p.budget]);
   if (p.startDate) meta.push(['Start', p.startDate]);
+  if (p.createdAt) meta.push(['Posted', ago(p.createdAt)]);
   const img = safeImage(p.imageUrl);
   const id = String(p.id);
   const isOpen = open.has(id);
@@ -147,10 +148,10 @@ function cardHtml(p) {
   const hl = target && String(target.id) === id ? ' highlight' : '';
   return `<article class="ticket ${esc(p.status)}${isOpen ? ' open' : ''}${hl}" id="${esc(domId(p))}" data-id="${esc(id)}">
     <button class="t-sum" type="button" aria-expanded="${isOpen}" aria-controls="${esc(did)}">
-      <span class="t-l1">${p.code ? `<span class="code">${esc(p.code)}</span>` : ''}<span class="t-title">${esc(title)}</span>${p.createdAt ? `<span class="ago">${ago(p.createdAt)}</span>` : ''}</span>
+      <span class="t-l1">${p.code ? `<span class="code">${esc(p.code)}</span>` : ''}<span class="t-title">${esc(title)}</span>${LOGO}</span>
       <span class="t-l2"><span class="t-where">${esc(where.filter(Boolean).join(' · '))}</span>${pay ? `<span class="t-fee">${pay}</span>` : ''}</span>
     </button>
-    <div class="t-l3"><span class="pill ${esc(p.status)}">${STATUS_LABEL[p.status] || esc(p.status)}</span><span class="interest">${interestText}</span>
+    <div class="t-l3"><span class="pill ${esc(p.status)}">${STATUS_LABEL[p.status] || esc(p.status)}</span><span class="interest">${interestText ? `<span class="int-n">${interestText}</span>` : ''}${p.createdAt ? `<time class="int-age" datetime="${new Date(p.createdAt).toISOString()}" title="Posted ${ago(p.createdAt)}"><span class="sr-only">, posted </span>${agoShort(p.createdAt)}</time>` : ''}</span>
       ${p.status === 'available' ? `<button class="btn btn-primary btn-sm" type="button" data-apply="${esc(id)}">I’m interested</button>` : ''}</div>
     <div class="t-detail" id="${esc(did)}">
       ${p.curriculum || p.mode ? `<div class="cur">${esc([p.curriculum, p.mode].filter(Boolean).join(' · '))}</div>` : ''}
@@ -159,10 +160,15 @@ function cardHtml(p) {
       ${img ? `<img class="post-image" src="${esc(img)}" alt="${esc(subjectText)}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
       ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ''}
       ${p.status === 'matched' ? '<div class="stamp-m" aria-hidden="true">MATCHED<small>0% FROM TUTOR</small></div>' : ''}
-      <div class="t-brand"><span>Tutors pay FreeLink nothing.</span><button class="t-share" type="button" data-share="${esc(postKey(p))}">Share link</button></div>
+      <div class="t-brand"><span class="t-site"><b>freelinktuition.com</b><span>Tutors pay nothing</span></span><button class="t-share" type="button" data-share="${esc(postKey(p))}">Share link</button></div>
     </div>
   </article>`;
 }
+
+// FreeLink wordmark on every card (top right), so a screenshot of any single card shows it's ours.
+// Decorative for screen readers (alt=""): the page and header already say FreeLink.
+// Made by scripts/make-card-logo.mjs from the main logo; 181x48 at 2x.
+const LOGO = '<img class="t-logo" src="/assets/img/freelink-wordmark.png" alt="" width="68" height="18" decoding="async">';
 
 const bannerHtml = () => '<a class="match-banner" href="/match/">Don’t want to sort through replies? <b>Let a FreeLink matcher do it.</b></a>';
 
