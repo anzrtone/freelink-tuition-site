@@ -29,7 +29,7 @@ class SiteFooter extends HTMLElement {
         <h4>About</h4>
         <ul>
           <li><a href="/about/">About us</a></li>
-          <li><a href="/about/how-we-earn/">How we make money</a></li>
+          <li><a href="/about/how-we-earn/">How we earn</a></li>
           <li><a href="/studio/">FreeLink Studio</a></li>
           <li><a href="/headhunting/">FreeLink Headhunting</a></li>
           <li><a href="/policies/">Policies</a></li>

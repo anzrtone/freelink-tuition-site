@@ -47,8 +47,8 @@ nav.pages .tag{display:none}
 /* audience groups: phone menu shows a small handwritten heading above each group */
 nav.pages .nav-group{display:flex;flex-direction:column;gap:6px}
 nav.pages .nav-aud{font-family:var(--font-hand);font-weight:700;font-size:1.15rem;color:var(--stamp-red);line-height:1;margin:8px 0 0 2px}
-nav.pages .nav-businesses a{background:var(--brand-tint);border-color:var(--brand)}
-nav.pages .nav-businesses a[aria-current="page"]{background:var(--paper)}
+nav.pages .nav-group a{background:var(--brand-tint);border-color:var(--brand)}
+nav.pages .nav-group a[aria-current="page"]{background:var(--paper)}
 
 @media (min-width:560px){.brand .tag{display:inline-block}}
 @media (min-width:1200px){
@@ -156,6 +156,6 @@ footer a:hover{color:var(--highlight)}
   nav.pages .nav-group{position:relative;flex-direction:row;align-items:flex-end;align-self:flex-end}
   nav.pages .nav-aud{position:absolute;left:50%;top:-13px;margin:0;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;z-index:1;
     font-size:.95rem;padding:2px 8px 1px;background:var(--paper);border:1.5px solid var(--stamp-red);border-radius:6px;box-shadow:2px 2px 0 var(--stamp-red);pointer-events:none}
-  nav.pages .nav-businesses .nav-aud{transform:translateX(-50%) rotate(2deg)}
+  nav.pages .nav-businesses .nav-aud,nav.pages .nav-tutors .nav-aud{transform:translateX(-50%) rotate(2deg)}
 }
 

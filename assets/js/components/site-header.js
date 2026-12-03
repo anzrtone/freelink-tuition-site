@@ -8,7 +8,7 @@ const LINKS = [
   ['01', 'Home', '/', 'home'],
   ['02', 'About', '/about/', 'about'],
   ['03', 'Posts', '/posts/', 'posts'],
-  ['04', 'Join', '/#join', 'join'],
+  ['04', 'Join', '/#join', 'join', 'tutors'],
   ['05', 'FreeLink Match', '/match/', 'match', 'guardians'],
   ['06', 'Studio', '/studio/', 'studio', 'businesses'],
   ['07', 'Headhunting', '/headhunting/', 'headhunting', 'businesses'],
