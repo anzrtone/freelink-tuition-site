@@ -9,63 +9,164 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/pages/prose.css">
+<link rel="stylesheet" href="/assets/css/pages/about.css">
 </head>
 <body>
 
 <site-header current="about"></site-header>
 
-<main id="main" class="prose-page">
-  <div class="wrap">
-    <div class="eyebrow">About FreeLink</div>
-    <h1>By students, for students.</h1>
-    
-    
-    <div class="prose">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><path d="M16 13.8h1.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c1.4 1.5 3.4 2.3 5.5 2.3s4.1-.8 5.5-2.3v-4"/><path d="M21.5 9.5v5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-<!-- TODO(owner): add the founding story in your own words (who started FreeLink, when, and why) and team first names + roles. -->
-<p class="lead">FreeLink Tuition connects guardians across Bangladesh with student tutors. We started it because tuition media in Bangladesh often take a large share of a new tutor’s first month, commonly 40–70%, and we thought tutors should keep what they earn.</p>
+<main id="main">
 
-<h2>Our mission</h2>
-<p>Connect families with good student tutors, without taking a cut of the tutor’s pay.</p>
+  <!-- 1. Hero -->
+  <section class="ab-hero ruled margined">
+    <div class="wrap ab-hero-grid">
+      <div>
+        <div class="eyebrow">About FreeLink</div>
+        <h1>By students, <span class="hand">for students.</span></h1>
+        <!-- TODO(owner): add the founding story in your own words (who started FreeLink, when, and why) and team first names + roles. -->
+        <p class="lede">FreeLink Tuition connects guardians across Bangladesh with student tutors. We started it because tuition media in Bangladesh often take a large share of a new tutor’s first month, commonly 40–70%, and we thought tutors should keep what they earn.</p>
+        <div class="ab-ctas">
+          <a class="btn btn-primary" href="/posts/">Browse open tuitions</a>
+          <a class="btn btn-ghost" href="/join/guardian/">Find a tutor</a>
+        </div>
+      </div>
 
-<h2>What we stand for</h2>
-<ul class="values">
-  <li><b>Tutors keep their pay.</b> Tutors never pay FreeLink: no media fee, no commission, no share of their salary.</li>
-  <li><b>Honest about money.</b> We say exactly how we earn. See <a href="/about/how-we-earn/">how FreeLink makes money</a>.</li>
-  <li><b>Safety for students.</b> We check tutors before we introduce them, and we act fast on any concern. See our <a href="/policies/safeguarding/">safeguarding policy</a>.</li>
-  <li><b>Real people, fast replies.</b> A person at FreeLink answers your messages, not a bot.</li>
-</ul>
-
-<h2>How it works</h2>
-<div class="two-col">
-  <div class="card">
-    <h3>For tutors</h3>
-    <ol>
-      <li>Browse <a href="/posts/">open tuitions</a> on the board.</li>
-      <li>Tap “I’m interested” on the ones that fit.</li>
-      <li>FreeLink calls you to confirm the match. You pay nothing.</li>
-    </ol>
-  </div>
-  <div class="card">
-    <h3>For guardians</h3>
-    <ol>
-      <li><a href="/join/guardian/">Tell us what you need</a>. Posting is free.</li>
-      <li>We post it on the board and tutors apply.</li>
-      <li>We call you with tutors who fit. Or let a matcher shortlist for you with <a href="/match/">FreeLink Match</a> (optional, from Tk 300).</li>
-    </ol>
-  </div>
-</div>
-
-<h2>Contact us</h2>
-<p>WhatsApp or call <a href="https://wa.me/8801963774455" target="_blank" rel="noopener">01963774455</a>, or email <a href="mailto:freelinktuitions@gmail.com">freelinktuitions@gmail.com</a>. We are based in Dhaka.</p>
-
+      <figure class="pay-note">
+        <span class="tape" aria-hidden="true"></span>
+        <figcaption>
+          <span class="pn-label">Example</span>
+          A new tutor’s first month, <b class="nowrap">Tk 10,000</b>
+        </figcaption>
+        <div class="pn-row">
+          <div class="pn-head"><span>Typical tuition media</span><b>Tutor keeps Tk 3,000–6,000</b></div>
+          <div class="pn-bar" aria-hidden="true"><span class="pn-keep" style="width:45%"></span><span class="pn-cut">40–70% cut</span></div>
+        </div>
+        <div class="pn-row">
+          <div class="pn-head"><span>FreeLink</span><b>Tutor keeps Tk 10,000</b></div>
+          <div class="pn-bar" aria-hidden="true"><span class="pn-keep pn-full" style="width:100%">100% yours</span></div>
+        </div>
+        <p class="pn-foot"><span class="hand">0%</span> of a tutor’s pay goes to us. <a href="/about/how-we-earn/">How we earn</a></p>
+      </figure>
     </div>
-  </div>
+  </section>
+
+  <!-- 2. Mission -->
+  <section class="ab-mission chalkboard">
+    <div class="wrap">
+      <p class="mission-label hand">Our mission</p>
+      <blockquote class="mission-quote">Connect families with good student tutors, <em>without taking a cut of the tutor’s pay.</em></blockquote>
+    </div>
+  </section>
+
+  <!-- 3. Values -->
+  <section class="ab-values">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we stand for</div>
+        <h2>Four promises we keep</h2>
+      </div>
+      <ul class="values-grid">
+        <li class="value reveal">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span>
+          <h3>Tutors keep their pay</h3>
+          <p>Tutors never pay FreeLink: no media fee, no commission, no share of their salary.</p>
+        </li>
+        <li class="value reveal">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+          <h3>Honest about money</h3>
+          <p>We say exactly how we earn. See <a href="/about/how-we-earn/">how FreeLink makes money</a>.</p>
+        </li>
+        <li class="value reveal">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3>Safety for students</h3>
+          <p>We check tutors before we introduce them, and we act fast on any concern. See our <a href="/policies/safeguarding/">safeguarding policy</a>.</p>
+        </li>
+        <li class="value reveal">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3>Real people, fast replies</h3>
+          <p>A person at FreeLink answers your messages, not a bot.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="ab-how ruled">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>Three steps, whichever side you’re on</h2>
+      </div>
+      <div class="how-grid">
+        <article class="how-panel how-tutor reveal">
+          <header>
+            <span class="how-ico"><svg aria-hidden="true"><use href="#i-cap"/></svg></span>
+            <div><span class="how-tag">For tutors</span><h3>Find students. Keep every taka.</h3></div>
+          </header>
+          <ol class="stepper">
+            <li><b>Browse</b> <a href="/posts/">open tuitions</a> on the board.</li>
+            <li><b>Tap “I’m interested”</b> on the ones that fit.</li>
+            <li><b>We call you</b> to confirm the match. You pay nothing.</li>
+          </ol>
+          <a class="how-link" href="/posts/">See open tuitions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="how-panel how-guardian reveal">
+          <header>
+            <span class="how-ico"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <div><span class="how-tag">For guardians</span><h3>Find a tutor. Posting is free.</h3></div>
+          </header>
+          <ol class="stepper">
+            <li><b>Tell us what you need.</b> It takes two minutes.</li>
+            <li><b>We post it</b> on the board and tutors apply.</li>
+            <li><b>We call you</b> with tutors who fit. Or let a matcher shortlist for you with <a href="/match/">FreeLink Match</a> (optional, from Tk 300).</li>
+          </ol>
+          <a class="how-link" href="/join/guardian/">Tell us what you need <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact -->
+  <section class="ab-contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Contact us</div>
+        <h2>Talk to a real person</h2>
+      </div>
+      <ul class="contact-grid">
+        <li><a class="contact-tile" href="https://wa.me/8801963774455" target="_blank" rel="noopener">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <span class="ct-k">WhatsApp or call</span><span class="ct-v">01963774455</span>
+        </a></li>
+        <li><a class="contact-tile" href="mailto:freelinktuitions@gmail.com">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span class="ct-k">Email</span><span class="ct-v">freelinktuitions@gmail.com</span>
+        </a></li>
+        <li><div class="contact-tile">
+          <span class="ico-badge"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span class="ct-k">Based in</span><span class="ct-v">Dhaka, Bangladesh</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
 <site-footer></site-footer>
 
-<script type="module" src="/assets/js/pages/prose.js"></script>
+<script type="module" src="/assets/js/pages/about.js"></script>
 </body>
 </html>
