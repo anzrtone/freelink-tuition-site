@@ -177,3 +177,4 @@ footer a:hover{color:var(--highlight)}
 .acct-menu a:hover,.acct-menu button:hover{background:var(--brand-tint)}
 @media (max-width:399px){.navcta{padding:0 12px;font-size:.78rem}}
 @media (min-width:1440px){.acct-login span{display:inline}}
+@media (min-width:1200px) and (max-width:1439px){.navrow{gap:12px}nav.pages a{padding:0 10px}.navcta{padding:0 14px}}

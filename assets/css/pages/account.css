@@ -21,6 +21,7 @@
 /* ---------- login ---------- */
 .login-grid{display:grid;gap:var(--s-7);align-items:start}
 .login-card{order:-1}
+.login-pitch{padding:0}
 .pitch-list{list-style:none;margin:22px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}
 .pitch-list li{display:flex;gap:12px;align-items:baseline;font-size:.96rem;color:var(--ink)}
 .pl-tag{flex:none;min-width:94px;font-family:var(--font-hand);font-weight:700;font-size:1.2rem;line-height:1;color:var(--stamp-red)}
