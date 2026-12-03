@@ -132,3 +132,5 @@ svg use{fill:none}
 .match-cta .fine-print{margin-top:18px;font-size:.85rem;color:var(--chalk-muted)}
 .btn .ico{margin-right:2px}
 .nowrap{white-space:nowrap}
+.tags .award{border-color:var(--stamp-red);color:var(--stamp-red);background:var(--paper)}
+.tags .award::before{content:"★ "}
