@@ -46,6 +46,7 @@
   --foot-text:#C7CCD8;          /* 8.38 on navy */
   --foot-muted:#A3ABBD;         /* 5.85 on navy */
   --foot-line:#3A4D8F;
+  --check-green:#3CCB7F;        /* green tick badges on navy: 6.44 vs --chalk (both ways) */
   --ok:#2F7D4F;
   --ok-bg:#E3EEE4;
   --ok-ink:#1D5434;

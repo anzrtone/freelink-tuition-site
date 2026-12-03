@@ -51,7 +51,8 @@ h1.headline .corrected{color:var(--stamp-red);font-family:var(--font-hand);font-
 .checklist{display:grid;grid-template-columns:1fr;gap:1px;background:var(--chalk-line);border:1px solid var(--chalk-line);border-radius:var(--radius-lg);overflow:hidden}
 @media (min-width:721px){.checklist{grid-template-columns:repeat(2,1fr)}}
 .check-item{background:var(--chalk);padding:24px 26px;display:flex;gap:16px;align-items:flex-start}
-.check-item .mark{font-family:var(--font-hand);font-weight:700;font-size:1.8rem;color:var(--highlight);line-height:1}
+.check-item .mark{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--check-green);box-shadow:0 0 0 4px rgba(60,203,127,.18);margin-top:1px}
+.check-item .mark svg{width:18px;height:18px;fill:none;stroke:var(--chalk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .check-item h3{color:var(--chalk-text);font-size:1.05rem;margin-bottom:5px}
 .check-item p{color:var(--chalk-muted);font-size:.9rem}
 
