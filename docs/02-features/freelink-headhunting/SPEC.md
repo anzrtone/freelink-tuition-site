@@ -110,7 +110,7 @@ Guarantee/replacement: **60 days** placeholder (one free replacement search; no 
 | `/headhunting/jobs/` | Public job list (only `is_public` jobs) | 6b |
 | `/admin/headhunting/` | Pipeline | 6 |
 
-Linked from footer + how-we-earn page; header nav item "Hire" only once there are public jobs (6b).
+Linked from footer + how-we-earn page + a main nav tab "Hiring staff? Headhunting" (owner decision 2026-12-03).
 
 ## Data model (SQL in `0007_headhunting.sql`)
 

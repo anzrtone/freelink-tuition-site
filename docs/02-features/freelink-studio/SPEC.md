@@ -133,7 +133,7 @@ Owner (OQ P-1, 2026-12-02): Studio and Headhunting are **equal priority**, both 
 - [ ] `/studio/` renders at 360px with no horizontal scroll; form fields have labels; submit ≥44px.
 - [ ] Mock: submitting the form logs a payload with `form=studio` and all fields; nothing is sent (no network request to Apps Script/Worker in the Playwright log).
 - [ ] Live (stubbed): POST goes to `FORMS_ENDPOINT` with a Turnstile token field.
-- [ ] Studio is linked from the footer and `/about/how-we-earn/`, not from the main nav.
+- [x] Studio is linked from the footer, `/about/how-we-earn/` and (owner decision 2026-12-03, replacing "not from the main nav") a main nav tab "Need reels? Studio".
 - [ ] `/studio/demo/` downloads a 1080×1350 PNG; no network requests other than same-origin assets during generation.
 - [ ] Page weight `/studio/` ≤ 300 KB excluding portfolio images; portfolio images ≤ 120 KB each.
 - [ ] `/admin/studio/` lists leads (mock) with status changes persisted in the mock store.
