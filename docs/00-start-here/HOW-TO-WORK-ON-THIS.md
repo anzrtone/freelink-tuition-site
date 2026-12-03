@@ -23,9 +23,9 @@ git config core.autocrlf false
 ## 3. Run it (2 minutes)
 
 ```powershell
-python -m http.server 8000
+npm run dev
 ```
-(On macOS/Linux use `python3`. On Windows, `python3` may open the Microsoft Store instead: use `python`.) Open http://localhost:8000/. Any static server that serves ES modules works; `file://` does not.
+Open http://localhost:8000/ (it moves to 8001, 8002… if the port is busy). No `npm install` needed: the dev server is plain Node with no dependencies (`scripts/dev-server.mjs`). Without Node, `python -m http.server 8000` also works (on macOS/Linux `python3`; on Windows `python3` may open the Microsoft Store). `file://` does not work.
 
 You are now in **mock mode** automatically (localhost). A dark "Mock mode" bar shows at the top. Nothing is sent to Supabase or Google. Add `?mock=1` to force mock mode on any host.
 

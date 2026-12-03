@@ -42,10 +42,14 @@ Pages use root-absolute paths (`/posts/`, `/assets/...`), so the site must be se
 ## Run it locally
 
 ```bash
-python3 -m http.server 8000
+npm run dev
 ```
 
-Open <http://localhost:8000/>. Any ES-module-capable static server works; opening the files with `file://` does not.
+Open <http://localhost:8000/> (if 8000 is busy it picks 8001, 8002, …; or `npm run dev -- --port 3000`). Needs Node 18+ and **nothing to install**: there are no dependencies, `npm` just runs `scripts/dev-server.mjs`. It serves `folder/index.html` for clean URLs, shows `404.html` for unknown paths, and turns caching off so edits show on reload.
+
+No Node? `python -m http.server 8000` works too (`python3` on macOS/Linux). Opening the files with `file://` does not work.
+
+`package.json` and `scripts/` are only for local development. You don't need to upload them (they are harmless if you do).
 
 ## Mock mode vs live mode
 

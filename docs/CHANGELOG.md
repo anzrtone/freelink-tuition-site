@@ -4,6 +4,14 @@ Status: Built (kept current)
 
 Newest first. One line per change that users or the team would notice. Headings: Added / Changed / Fixed / Removed / Security.
 
+## 2026-12-03
+
+### Added
+- `npm run dev` starts a local dev server (plain Node, no dependencies, no `npm install`). Clean URLs, real 404 page, no caching.
+
+### Changed
+- Tagline: "By students, for students" (was "By a student, for students").
+
 ## 2026-12-02 (Phase 1, branch `feat/phase-1`)
 
 ### Added

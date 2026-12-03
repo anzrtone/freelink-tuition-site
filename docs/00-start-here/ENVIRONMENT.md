@@ -13,7 +13,7 @@ Status: Built (describes the machines as checked) · updated 2026-12-02
 | Playwright | **Not installed** | `npx playwright` wanted to download 1.65.2. Install inside `tests/` when the test suite is created |
 | GitHub CLI (`gh`) | 2.105.0 | Token validity not checked yet |
 
-Run locally: `python -m http.server 8000`.
+Run locally: `npm run dev` (dependency-free Node server, `scripts/dev-server.mjs`), or `python -m http.server 8000`.
 
 The working folder `D:\Programming Projects\freelink` was a plain copy of the files (no `.git`). On 2026-12-02 the fork was cloned, its `.git` moved into this folder (file contents were identical apart from line endings), and branch `docs/plan` was created off `restructure-and-board`. Commits from this machine are authored as `Claude <noreply@anthropic.com>` (repo-local config, matching earlier commits).
 
