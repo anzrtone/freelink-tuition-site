@@ -21,10 +21,10 @@
 --   drop function if exists public.protect_profile_fields();
 --   drop table if exists public.tutor_details;
 --   drop table if exists public.profile_roles;
+--   drop table if exists public.profiles;          -- before is_admin(): its policies use it
 --   drop function if exists public.is_active_user();
 --   drop function if exists public.is_admin();
 --   drop function if exists public.has_role(text);
---   drop table if exists public.profiles;
 --   drop type if exists public.app_role;
 -- =============================================================================
 
@@ -81,9 +81,9 @@ returns boolean language sql stable security definer set search_path = public as
   select exists (select 1 from public.profiles where id = auth.uid() and status = 'active');
 $$;
 
-revoke all on function public.has_role(text) from public;
-revoke all on function public.is_admin() from public;
-revoke all on function public.is_active_user() from public;
+revoke all on function public.has_role(text) from public, anon, authenticated;
+revoke all on function public.is_admin() from public, anon, authenticated;
+revoke all on function public.is_active_user() from public, anon, authenticated;
 grant execute on function public.has_role(text) to authenticated;
 grant execute on function public.is_admin() to authenticated;
 grant execute on function public.is_active_user() to authenticated;
@@ -114,10 +114,12 @@ create policy profiles_admin_all on public.profiles
 
 -- A WITH CHECK cannot compare old and new values, so a trigger stops users changing
 -- their own status, email or created_at. Admin changes go through admin RPCs.
+-- auth.uid() is null only outside the website (SQL editor, service key, migrations):
+-- those are trusted, and blocking them would stop the owner fixing a row by hand.
 create or replace function public.protect_profile_fields()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin() then
+  if auth.uid() is not null and not public.is_admin() then
     new.status     := old.status;
     new.email      := old.email;
     new.created_at := old.created_at;
@@ -153,7 +155,7 @@ create policy tutor_details_own on public.tutor_details
 create or replace function public.protect_tutor_checked()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin() then
+  if auth.uid() is not null and not public.is_admin() then   -- see protect_profile_fields
     if tg_op = 'INSERT' then
       new.checked_at := null; new.checked_by := null;
     else

@@ -150,7 +150,7 @@ returns boolean language sql stable security definer set search_path = public as
   select exists (select 1 from public.posts p
                  where p.id = p_post and p.status = 'available' and p.deleted_at is null);
 $$;
-revoke all on function public.post_is_open(uuid) from public;
+revoke all on function public.post_is_open(uuid) from public, anon, authenticated;
 grant execute on function public.post_is_open(uuid) to anon, authenticated;
 
 -- Today's path (browser, anon key). The site sends the phone as typed, so the check

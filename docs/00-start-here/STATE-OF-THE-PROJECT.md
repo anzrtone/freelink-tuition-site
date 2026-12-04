@@ -18,7 +18,7 @@ Update this at the end of every working session. Keep it short; details live in 
 |---|---|---|
 | Planning phase | branch `docs/plan` | Done. Owner answered the top 10 (2026-12-02) |
 | **Phase 1 build** | branch `feat/phase-1` (from `docs/plan`) | Built and checked in mock mode: cream notebook look with navy brand (a white look was tried and reverted), board rework, About/How we earn/Policies pages, Match prices, form privacy fixes. **Not uploaded.** Needs owner review of copy and look before upload |
-| Accounts + admin dashboard | `/login/`, `/welcome/`, `/account/`, `/admin/`; `supabase/migrations/` | Built and checked in **mock mode** (2026-12-03). Live is off (`ACCOUNTS_LIVE = false`) until the migrations are applied and tested on day 1 of Supabase access (S-1). SQL not yet run anywhere |
+| Accounts + admin dashboard | `/login/`, `/welcome/`, `/account/`, `/admin/`; `supabase/migrations/` | Built and checked in **mock mode** (2026-12-03). Live is off (`ACCOUNTS_LIVE = false`) until the migrations are applied and tested on day 1 of Supabase access (S-1). SQL tested on PGlite with a Supabase stand-in (`npm run test:db`, 2026-12-04); not yet run on Supabase |
 | FreeLink Match structure | `docs/02-features/freelink-match/SPEC.md` | Best-guess template; owner to tweak placeholders |
 
 ## Blocked

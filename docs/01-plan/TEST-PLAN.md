@@ -89,9 +89,9 @@ tests/
 
 | ID | What | How | Pass |
 |---|---|---|---|
-| P3-1 | RLS anon | `rls/` local | anon select on `post_interests`, `profiles`, `profile_roles`, `audit_log` → 0 rows/error; anon insert interest with valid data → ok, invalid phone → error |
-| P3-2 | RLS user | `rls/` | user reads only own profile; can't self-grant admin; can't set `tutor_details.checked_at` |
-| P3-3 | RLS admin | `rls/` | admin RPCs work and write `audit_log` |
+| P3-1 | RLS anon | `supabase/tests/rls.test.mjs` (PGlite; passing 2026-12-04) | anon select on `post_interests`, `profiles`, `profile_roles`, `audit_log` → 0 rows/error; anon insert interest with valid data → ok, invalid phone → error |
+| P3-2 | RLS user | `supabase/tests/rls.test.mjs` (passing) | user reads only own profile; can't self-grant admin; can't set `tutor_details.checked_at` |
+| P3-3 | RLS admin | `supabase/tests/rls.test.mjs` (passing) | admin RPCs work and write `audit_log` |
 | P3-4 | Auth mock | Playwright with role switcher | `requireRole('admin')` redirects guests to `/login/?next=` |
 | P3-5 | Login flow (live-shaped) | stubbed Supabase Auth endpoints | email → code → session stored → `/account/` shows email |
 | P3-6 | Inbox live-shaped | stubbed | reads `post_interests` with auth header; no anon read |

@@ -144,11 +144,11 @@ language sql stable security definer set search_path = public as $$
   order by i.created_at desc;
 $$;
 
-revoke all on function public.complete_onboarding(jsonb) from public;
-revoke all on function public.submit_post_request(jsonb) from public;
-revoke all on function public.my_posts() from public;
-revoke all on function public.close_my_post(uuid) from public;
-revoke all on function public.my_interests() from public;
+revoke all on function public.complete_onboarding(jsonb) from public, anon, authenticated;
+revoke all on function public.submit_post_request(jsonb) from public, anon, authenticated;
+revoke all on function public.my_posts() from public, anon, authenticated;
+revoke all on function public.close_my_post(uuid) from public, anon, authenticated;
+revoke all on function public.my_interests() from public, anon, authenticated;
 grant execute on function public.complete_onboarding(jsonb) to authenticated;
 grant execute on function public.submit_post_request(jsonb) to authenticated;
 grant execute on function public.my_posts() to authenticated;

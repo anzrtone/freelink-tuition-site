@@ -4,6 +4,17 @@ Status: Built (kept current)
 
 Newest first. One line per change that users or the team would notice. Headings: Added / Changed / Fixed / Removed / Security.
 
+## 2026-12-04
+
+### Added
+- `npm run test:db`: applies every Supabase migration to an in-memory Postgres (PGlite) with a stand-in for Supabase's auth and roles. It runs 96 checks as anon, each kind of user and admin, then checks that the rollback steps return to the baseline exactly (`supabase/tests/`). PGlite is installed with `--no-save`, so the site still has no dependencies.
+
+### Security
+- Migrations: database functions are now revoked from `anon` and `authenticated` as well as `public`. Supabase grants every new function to both by default, so the public could call `next_post_code()` and use up FL numbers.
+
+### Fixed
+- Migrations: the profile protection trigger no longer blocks the owner's SQL editor or the service key, which have no `auth.uid()`. Before, suspending a user or fixing an email by hand was silently undone. The `…000100` rollback now drops tables before the `is_admin()` function their policies use.
+
 ## 2026-12-03
 
 ### Added

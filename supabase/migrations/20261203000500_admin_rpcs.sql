@@ -36,8 +36,8 @@ create or replace function public.next_post_code()
 returns text language sql volatile security definer set search_path = public as $$
   select 'FL-' || lpad(nextval('public.post_code_seq')::text, 4, '0');
 $$;
-revoke all on function public.require_admin() from public;
-revoke all on function public.next_post_code() from public;
+revoke all on function public.require_admin() from public, anon, authenticated;
+revoke all on function public.next_post_code() from public, anon, authenticated;
 
 -- Fields an admin may set on a post. Anything else in the JSON is ignored.
 -- guardian_address is not editable here on purpose (ADR-0010: not collected).
@@ -223,7 +223,7 @@ begin
     'admin_restore_post(uuid)', 'admin_close_stale_posts(int)',
     'admin_set_role(uuid, text, boolean)', 'admin_set_user_status(uuid, text)', 'admin_stats()']
   loop
-    execute format('revoke all on function public.%s from public', f);
+    execute format('revoke all on function public.%s from public, anon, authenticated', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
 end $$;

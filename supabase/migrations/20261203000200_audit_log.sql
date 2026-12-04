@@ -38,7 +38,8 @@ begin
   values (auth.uid(), p_action, p_table, p_target, coalesce(p_details, '{}'::jsonb));
 end $$;
 
-revoke all on function public.log_admin_action(text, text, text, jsonb) from public;
--- Not granted to authenticated: only other security definer functions call it.
+revoke all on function public.log_admin_action(text, text, text, jsonb) from public, anon, authenticated;
+-- Not granted to anon or authenticated (Supabase grants new functions to both by default,
+-- so they are revoked by name above): only other security definer functions call it.
 
 create index audit_log_created_at_idx on public.audit_log (created_at desc);

@@ -19,7 +19,8 @@ Owner request 2026-12-03: "a log in accounts system … onboarding for all new r
 - Code: `assets/js/lib/accounts.js` (facade) → `accounts-mock.js` (now) or `accounts-live.js` (Supabase Auth + RPCs, written, untested). Switch: `ACCOUNTS_LIVE` in `config.js`.
 - Logged-in guardians submitting the join form create a pending post as well as the usual Apps Script email, so the team may see both. Decide on day 1 of live whether the queue replaces the email.
 - Live "delete my account" needs the service key, so it currently asks the person to message FreeLink (Edge Function `delete-account` planned).
-- Not done yet: the SQL has not been run (no Postgres on the dev machine); RLS tests (TEST-PLAN P3); custom SMTP; Google OAuth client; Cloudflare Access on `/admin/`.
+- SQL tested 2026-12-04 on PGlite with a Supabase stand-in (`npm run test:db`: 96 RLS/RPC checks plus a rollback check; see `supabase/README.md`). Two bugs were found and fixed: functions were still callable by anon through Supabase's default grants, and the profile trigger blocked the SQL editor. Not yet run on real Supabase.
+- Not done yet: custom SMTP; Google OAuth client; Cloudflare Access on `/admin/`.
 
 ## What already exists (do not redesign)
 - Login method decided: email 6-digit code first, Google second, phone SMS later only if needed (ADR-0002).
