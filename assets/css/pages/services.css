@@ -256,23 +256,25 @@
 
 /* Headhunting: example shortlist with role tabs (radio inputs, no JS) */
 .hh-r{position:absolute;opacity:0;pointer-events:none}
-.hh-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.hh-tabs label{cursor:pointer;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);transition:background .15s ease}
-.hh-tabs label:hover{background:var(--brand-tint)}
-#hh-jp:checked ~ .hh-tabs label[for="hh-jp"],#hh-dev:checked ~ .hh-tabs label[for="hh-dev"],
-#hh-dental:checked ~ .hh-tabs label[for="hh-dental"],#hh-mgr:checked ~ .hh-tabs label[for="hh-mgr"]{background:var(--brand);border-color:var(--brand);color:var(--paper)}
-.hh-r:focus-visible ~ .hh-tabs{outline:3px solid var(--highlight);outline-offset:3px;border-radius:12px}
+.hh-card .hh-cap{border-bottom:0;padding-bottom:12px}
+.hh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:3px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper-dark)}
+.hh-tabs label{cursor:pointer;text-align:center;white-space:nowrap;font-size:.8rem;font-weight:700;padding:7px 4px;border-radius:999px;color:var(--ink-soft);transition:background .15s ease,color .15s ease}
+.hh-tabs label:hover{color:var(--ink);background:var(--paper)}
+#hh-teach:checked ~ .hh-tabs label[for="hh-teach"],#hh-dev:checked ~ .hh-tabs label[for="hh-dev"],
+#hh-mgr:checked ~ .hh-tabs label[for="hh-mgr"],#hh-sales:checked ~ .hh-tabs label[for="hh-sales"]{background:var(--brand);color:var(--paper)}
+.hh-r:focus-visible ~ .hh-tabs{outline:3px solid var(--highlight);outline-offset:3px}
+.hh-role{font-family:var(--font-head);font-weight:700;font-size:.95rem;margin:14px 0 2px;padding-bottom:8px;border-bottom:1px dashed var(--card-line)}
+.hh-role span{font-family:var(--font-body);font-weight:400;color:var(--ink-soft);font-size:.85rem}
 .hh-panel{display:none}
-#hh-jp:checked ~ .hh-panel[data-role="jp"],#hh-dev:checked ~ .hh-panel[data-role="dev"],
-#hh-dental:checked ~ .hh-panel[data-role="dental"],#hh-mgr:checked ~ .hh-panel[data-role="mgr"]{display:block;animation:hhIn .25s ease}
+#hh-teach:checked ~ .hh-panel[data-role="teach"],#hh-dev:checked ~ .hh-panel[data-role="dev"],
+#hh-mgr:checked ~ .hh-panel[data-role="mgr"],#hh-sales:checked ~ .hh-panel[data-role="sales"]{display:block;animation:hhIn .25s ease}
 @keyframes hhIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hh-panel{animation:none!important}}
-/* Headhunting: roles already filled */
+/* Headhunting: role families */
 .filled{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:600px){.filled{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.filled{grid-template-columns:repeat(4,1fr)}}
 .filled li{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:20px 18px 18px;box-shadow:4px 4px 0 var(--chalk)}
-.filled li::after{content:"Filled";position:absolute;top:14px;right:14px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ok-ink);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
 .filled .ico-badge{margin-bottom:6px}
 .filled .ico-badge svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .filled b{font-family:var(--font-head);font-size:1.08rem}

@@ -164,4 +164,4 @@ Owner (OQ P-1, 2026-12-02): Headhunting is **equal priority** with Studio. So:
 - [ ] Mock mode makes no network request outside same-origin.
 
 ## Owner change 2026-12-05
-FreeLink headhunts all kinds of roles, not just teachers and developers. Roles already filled and paid for: Japanese language teacher, software developer, dental coder, manager. The hero shortlist has a tab for each, and "Roles we fill" shows them as filled, plus a wider list.
+FreeLink headhunts all kinds of roles, not just teachers and developers. Roles already filled and paid for: Japanese language teacher, software developer, dental coder, manager. The page shows **general** roles, not those niche ones (owner, same day): the hero shortlist has tabs for teacher, developer, manager and sales, and "Roles we fill" shows those four families plus a wider list. Every example is Bangladesh-based, with no foreign firms.

@@ -7,7 +7,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 ## 2026-12-05
 
 ### Changed
-- **Headhunting** now sells any role, not just teachers and developers. The example shortlist in the hero has tabs for four roles FreeLink has really filled (Japanese language teacher, software developer, dental coder, manager), each with its own test (demo class, coding task, coding accuracy test, case interview). "Roles we fill" shows those four as "Filled", plus a wider list (accountants, sales, support, designers and more). The brief form's role types and the rest of the copy are role-neutral.
+- **Headhunting** now sells any role, not just teachers and developers. The example shortlist in the hero has one-row tabs for four general roles (teacher, developer, manager, sales), each with its own test (demo class, coding task, case interview, sales role-play). All examples are Bangladesh-based. "Roles we fill" shows those four families plus a wider list (accountants, support, designers, healthcare admin and more). The brief form's role types and the rest of the copy are role-neutral.
 - **Studio**: the three packages are gone. One "No packages to decode. Just call us." section has a big phone number, Call and WhatsApp buttons and what a quote can include. The page now leads with what most businesses can't do themselves: our creators do the talking on camera (new hero "We get on camera. You get the customers."). Coaching the client's own team is now a small optional extra, not the pitch.
 - **Student accounts** are for school students (13+) who want a tutor. Their account shows the steps and a one-tap WhatsApp message to a parent with their class and subjects already filled in. University students pick Tutor.
 
