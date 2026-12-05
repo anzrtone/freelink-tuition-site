@@ -137,3 +137,6 @@ Owner (OQ P-1, 2026-12-02): Studio and Headhunting are **equal priority**, both 
 - [ ] `/studio/demo/` downloads a 1080×1350 PNG; no network requests other than same-origin assets during generation.
 - [ ] Page weight `/studio/` ≤ 300 KB excluding portfolio images; portfolio images ≤ 120 KB each.
 - [ ] `/admin/studio/` lists leads (mock) with status changes persisted in the mock store.
+
+## Owner change 2026-12-05
+No packages on the page. One "call us for a quote" section with the phone number, plus a short list of everything we do. The main pitch is that our own creators speak and appear on camera for the client. Coaching the client's team is an optional extra, mentioned once. Price ranges (M-4) are no longer needed on the page.

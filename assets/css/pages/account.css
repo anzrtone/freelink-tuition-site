@@ -153,3 +153,9 @@
 .admin-link h2,.admin-link p{color:var(--paper)}
 .admin-link .eyebrow{color:var(--chalk-muted)}
 .admin-link .btn-primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#ageSet{grid-template-columns:repeat(3,1fr)}
+.onb-step > .note{margin-top:14px}
+.kid-steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:k;display:grid;gap:8px}
+.kid-steps li{counter-increment:k;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:.94rem}
+.kid-steps li::before{content:counter(k);width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--paper);display:grid;place-items:center;font:700 .85rem var(--font-head)}
+.acc-card .small{font-size:.82rem}

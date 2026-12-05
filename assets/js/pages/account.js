@@ -33,7 +33,7 @@ function renderHead() {
   const p = s.profile;
   $('#hiName').textContent = acc.firstName(s) + '.';
   $('#email').textContent = s.user.email;
-  $('#audLabel').textContent = audience() ? 'My account · ' + AUD_LABEL[audience()] + (p.student_level ? ' (' + p.student_level + ')' : '') : 'My account';
+  $('#audLabel').textContent = audience() ? 'My account · ' + AUD_LABEL[audience()] : 'My account';
   $('#badges').innerHTML = s.roles.map((r) => `<span class="role-chip role-${r}">${esc(ROLE_LABEL[r] || r)}</span>`).join('')
     + (s.tutor?.checked_at ? `<span class="role-chip role-checked">${I.check}Checked tutor</span>` : '');
 
@@ -43,9 +43,7 @@ function renderHead() {
     const msg = {
       guardian: 'Post your first tuition request below. It’s free, and we’ll tell you how many tutors apply.',
       tutor: 'Your profile is saved. Below are open tuitions that fit your subjects. One tap to apply.',
-      student: p.student_level === 'university'
-        ? 'Want to earn while you study? Become a tutor below. Tutors keep 100% of their pay.'
-        : 'Need help with a subject? Below is the easiest way to get your parent on board.',
+      student: 'Below: tutors for your class right now, and a one-tap message to get a parent on board.',
       business: 'Below is what FreeLink can do for your organisation. A free first idea is one message away.',
     }[audience()] || '';
     parts.push(`<div class="banner banner-ok"><span class="hand">You’re in!</span> ${esc(msg)}</div>`);
@@ -182,31 +180,31 @@ function tutorForm(t = {}) {
 }
 
 /* ---------------- student ---------------- */
+// Students are school pupils (13+) looking for a tutor. They can't post a request themselves
+// (a parent pays and decides), so the pitch is: see what's out there, then hand it to a parent.
 function studentSection() {
-  if (s.profile.student_level === 'university' && !has('tutor')) {
-    return `
-    <section class="acc-card upsell upsell-navy">
-      <div class="eyebrow">For university students</div>
-      <h2>Earn while you study. <span class="hand">Keep every taka.</span></h2>
-      <p>Tuition media often take 40–70% of a new tutor’s first month. FreeLink takes 0%. Set up your tutor profile and apply to open tuitions in one tap.</p>
-      <button class="btn btn-light" type="button" data-become-tutor>Become a tutor ${I.arrow}</button>
-      <div id="tutorFormBox"></div>
-    </section>`;
-  }
-  if (s.profile.student_level === 'school') {
-    const share = 'Hi! I found FreeLink Tuition. Parents can post a tuition request for free and good student tutors apply: ' + location.origin + '/join/guardian/';
-    return `
+  const o = s.profile.onboarding || {};
+  const subj = (o.subjects || []).join(', ');
+  const what = [o.class, subj].filter(Boolean).join(' · ');
+  const share = 'Hi! I need a tutor' + (subj ? ' for ' + subj : '') + (o.class ? ' (' + o.class + ')' : '') +
+    '. On FreeLink Tuition you can post a request for free and good student tutors apply. Takes 1 minute: ' +
+    location.origin + '/join/guardian/';
+  return `
     <section class="acc-card upsell">
       <div class="eyebrow">For students</div>
-      <h2>Need help with a subject? <span class="hand">Bring a parent in.</span></h2>
-      <p>FreeLink finds tutors for your class${s.profile.onboarding?.class ? ' (' + esc(s.profile.onboarding.class) + ')' : ''}. A parent posts a request for free, tutors apply, and your parent picks. Or they can use FreeLink Match and we shortlist 3 checked tutors for them.</p>
+      <h2>Need help with ${subj ? esc(subj) : 'a subject'}? <span class="hand">Let’s get you a tutor.</span></h2>
+      <p>Tutors on FreeLink are university students who did well in the same exams you’re sitting. A parent posts a free request, tutors apply, and your parent picks. Or they can use FreeLink Match and we shortlist 3 checked tutors for them.</p>
+      <ol class="kid-steps">
+        <li><b>Look around.</b> See what tutors near you charge on the board.</li>
+        <li><b>Send it to a parent.</b> One tap. The message already says what you need${what ? ' (' + esc(what) + ')' : ''}.</li>
+        <li><b>Start learning.</b> Your parent picks a tutor and you’re set.</li>
+      </ol>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Send this to a parent</a>
-        <a class="btn btn-ghost" href="${withMode('/match/')}">How FreeLink Match works</a>
+        <a class="btn btn-primary" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener"><img class="brand-ico" src="/assets/img/brand/whatsapp.svg" alt="" width="20" height="20">Send this to a parent</a>
+        <a class="btn btn-ghost" href="${withMode('/posts/')}">See open tuitions</a>
       </div>
+      <p class="muted small">Under 18? We only keep your class and subjects. Never your school, address or phone unless you add it.</p>
     </section>`;
-  }
-  return '';
 }
 
 /* ---------------- business ---------------- */

@@ -162,3 +162,6 @@ Owner (OQ P-1, 2026-12-02): Headhunting is **equal priority** with Studio. So:
 - [ ] A candidate registration without the consent checkboxes cannot be submitted.
 - [ ] `/headhunting/jobs/` shows only `is_public = true` jobs (mock and RLS test).
 - [ ] Mock mode makes no network request outside same-origin.
+
+## Owner change 2026-12-05
+FreeLink headhunts all kinds of roles, not just teachers and developers. Roles already filled and paid for: Japanese language teacher, software developer, dental coder, manager. The hero shortlist has a tab for each, and "Roles we fill" shows them as filled, plus a wider list.

@@ -61,6 +61,7 @@ Original questions and the assumptions used:
 | L-6 | Consumer-protection rules for the Match fee and refunds | Refund policy | Full refund if no 3 tutors in 24 h | L |
 | L-7 | Can we publish reviews that name a tutor, and how do we handle defamation complaints? | Ratings | Only first name + initial public; takedown on complaint pending review | L |
 | L-8 | Minimum age to register as a tutor or create an account? Some tutors may be HSC students under 18. What changes for under-18 tutors (guardian consent, no home visits)? | Terms, auth sign-up, safeguarding | Accept 16+ for tutors with a stated age; 18+ for guardians, employers, candidates | O/L |
+|  | *Owner 2026-12-05: 13+ for everyone (site, forms, accounts); 13–17 confirm a parent or guardian agrees; guardian and business accounts 18+. Built. Still open for the lawyer: is a tick-box enough parental consent under the PDPO 2025, and are under-18 tutors OK for home visits?* | | | |
 
 ## Money
 

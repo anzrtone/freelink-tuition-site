@@ -140,3 +140,5 @@ a.contact-tile:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c
   border-radius:var(--radius-lg);background:var(--paper-dark);box-shadow:6px 6px 0 var(--chalk)}
 .ask-strip p{font-size:1.08rem}
 .ico{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico-brand{background:none}
+.ico-brand img{width:46px;height:46px}

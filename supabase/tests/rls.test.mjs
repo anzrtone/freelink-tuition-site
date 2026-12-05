@@ -88,12 +88,17 @@ await t('interest_count counted live in view', 'anon', `select interest_count fr
 
 console.log('\n== guardian onboarding + requests ==');
 await t('complete_onboarding as guardian', 'guardian', `select complete_onboarding($1)`, noErr(),
-  [JSON.stringify({ display_name: 'Rahima Begum', phone: '017 1111-2222', area: 'Dhanmondi', primary_audience: 'guardian', onboarding: { class: 'Class 9' }, terms_version: '2026-12-03' })]);
+  [JSON.stringify({ display_name: 'Rahima Begum', phone: '017 1111-2222', area: 'Dhanmondi', primary_audience: 'guardian', age_band: '18+', onboarding: { class: 'Class 9' }, terms_version: '2026-12-03' })]);
 await t('profile updated, phone normalised', 'guardian', `select display_name, phone, primary_audience, onboarded_at is not null as done from profiles where id=auth.uid()`,
   noErr(r => r[0].phone === '01711112222' && r[0].display_name === 'Rahima Begum' && r[0].done));
 await t('guardian role added', 'guardian', `select role::text from profile_roles where profile_id=auth.uid()`, noErr(r => r.map(x => x.role).join() === 'guardian'));
 await t('earlier registration linked by email (case-insensitive)', 'guardian', `select name from registrations`, noErr(r => r.length === 1 && r[0].name === 'Rahima'));
-await t('student without level rejected', 'stranger', `select complete_onboarding('{"primary_audience":"student"}')`, isErr(/school or university/));
+await t('no age answer rejected', 'stranger', `select complete_onboarding('{"primary_audience":"student"}')`, isErr(/13 or older/));
+await t('13-17 without parent consent rejected', 'stranger', `select complete_onboarding('{"primary_audience":"student","age_band":"13-17"}')`, isErr(/parent or guardian/));
+await t('13-17 guardian account rejected', 'stranger', `select complete_onboarding('{"primary_audience":"guardian","age_band":"13-17","guardian_consent":true}')`, isErr(/adults/));
+await t('13-17 business account rejected', 'stranger', `select complete_onboarding('{"primary_audience":"business","age_band":"13-17","guardian_consent":true}')`, isErr(/adults/));
+await t('student onboarding stores level school', 'google', `select complete_onboarding('{"primary_audience":"student","age_band":"13-17","guardian_consent":true,"display_name":"Kid"}')`, noErr());
+await t('student is a school student', 'google', `select student_level, primary_audience from profiles where id=auth.uid()`, noErr(r => r[0].student_level === 'school' && r[0].primary_audience === 'student'));
 await t('bad audience rejected', 'stranger', `select complete_onboarding('{"primary_audience":"hacker"}')`, isErr(/pick who you are/));
 let myPost;
 await t('submit_post_request -> pending', 'guardian', `select submit_post_request($1) as id`, noErr(r => (myPost = r[0].id)),
@@ -129,7 +134,9 @@ await t('suspended user cannot apply', 'susp', `insert into post_interests (post
 
 console.log('\n== tutor ==');
 await t('tutor onboarding with details', 'tutor', `select complete_onboarding($1)`, noErr(),
-  [JSON.stringify({ display_name: 'Nafisa', phone: '01899999999', primary_audience: 'tutor', tutor: { university: 'DU', subjects: ['Maths', 'Physics'], areas: ['Dhanmondi'], curricula: ['English medium'] }, terms_version: 'x' })]);
+  [JSON.stringify({ display_name: 'Nafisa', phone: '01899999999', primary_audience: 'tutor', age_band: '13-17', guardian_consent: true, tutor: { university: 'DU', subjects: ['Maths', 'Physics'], areas: ['Dhanmondi'], curricula: ['English medium'] }, terms_version: 'x' })]);
+await t('13-17 tutor saved with consent time', 'tutor', `select age_band, guardian_consent_at is not null as c from profiles where id=auth.uid()`, noErr(r => r[0].age_band === '13-17' && r[0].c));
+await t('minor cannot edit own age to 18+', 'tutor', `update profiles set age_band='18+' where id=auth.uid() returning age_band`, val('age_band', '13-17'));
 await t('tutor_details saved', 'tutor', `select subjects from tutor_details where profile_id=auth.uid()`, val('subjects', ['Maths', 'Physics']));
 await t('tutor cannot mark self checked', 'tutor', `update tutor_details set checked_at=now() where profile_id=auth.uid() returning checked_at`, val('checked_at', null));
 await t('tutor applies with profile id', 'tutor', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Nafisa','01899999999',auth.uid())`, noErr(), [P.open2]);
@@ -163,7 +170,7 @@ await t('interests on deleted post rejected', 'anon', `insert into post_interest
 await t('restore', 'admin', `select admin_restore_post($1)`, noErr(), [P.open]);
 await t('stale close needs >= 7 days', 'admin', `select admin_close_stale_posts(3)`, isErr(/7 days/));
 await t('close posts older than 30 days closes 1', 'admin', `select admin_close_stale_posts(30) as n`, val('n', 1));
-await t('admin_stats', 'admin', `select admin_stats() as s`, noErr(r => r[0].s.pending === 4 && r[0].s.users === 7 && r[0].s.by_audience.guardian === 1));
+await t('admin_stats', 'admin', `select admin_stats() as s`, noErr(r => r[0].s.pending === 4 && r[0].s.users === 7 && r[0].s.by_audience.guardian === 1 && r[0].s.by_audience.student === 1));
 await t('admin cannot remove own admin', 'admin', `select admin_set_role(auth.uid(),'admin',false)`, isErr(/own admin/));
 await t('admin cannot suspend self', 'admin', `select admin_set_user_status(auth.uid(),'suspended')`, isErr(/yourself/));
 await t('admin grants admin to admin2', 'admin', `select admin_set_role($1,'admin',true)`, noErr(), [U.admin2]);
@@ -171,7 +178,7 @@ await t('admin2 is admin', 'admin2', `select is_admin() as a`, val('a', true));
 await t('admin grants studio_client', 'admin', `select admin_set_role($1,'studio_client',true)`, noErr(), [U.stranger]);
 await t('unknown role rejected', 'admin', `select admin_set_role($1,'god',true)`, isErr(/unknown role/), [U.stranger]);
 await t('admin suspends stranger', 'admin', `select admin_set_user_status($1,'suspended')`, noErr(), [U.stranger]);
-await t('suspended stranger cannot onboard', 'stranger', `select complete_onboarding('{"primary_audience":"guardian"}')`, isErr(/suspended/));
+await t('suspended stranger cannot onboard', 'stranger', `select complete_onboarding('{"primary_audience":"guardian","age_band":"18+"}')`, isErr(/suspended/));
 await t('admin sets checked on tutor', 'admin', `update tutor_details set checked_at=now(), checked_by=auth.uid() where profile_id=$1 returning checked_at is not null as c`, val('c', true), [U.tutor]);
 await t('audit_log has every admin action, actor set', 'admin', `select count(*)::int as n, bool_and(actor_id is not null) as a from audit_log`, noErr(r => r[0].n === 10 && r[0].a));
 await t('audit_log cannot be edited by admin', 'admin', `update audit_log set action='x' returning id`, (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)]);

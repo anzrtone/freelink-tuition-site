@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreeLink Headhunting — Hire Teachers and Developers, Pay Only on Hire</title>
-<meta name="description" content="FreeLink Headhunting finds vetted teachers, developers and long-term staff for schools, coaching centres and companies in Bangladesh. 3–5 checked candidates. No fee until your hire starts.">
+<title>FreeLink Headhunting — Tested Candidates for Any Role, Pay Only on Hire</title>
+<meta name="description" content="FreeLink Headhunting fills any role in Bangladesh: language teachers, software developers, dental and medical coders, managers and more. 3–5 tested, reference-checked candidates. No fee until your hire starts.">
 <link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
@@ -29,6 +29,8 @@
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15"/><path d="M20 20v-5h-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.8 3.5-3 6.5-6.5 8"/><path d="M12.5 21l4-9 4 9M14 18h5"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 5.5C10.5 4 8.8 3.5 7 4 4.5 4.7 3.8 7.5 4.5 10c.5 1.8 1 3 1.3 5 .4 2.6.8 5 2.2 5 1.6 0 1.6-4.5 4-4.5s2.4 4.5 4 4.5c1.4 0 1.8-2.4 2.2-5 .3-2 .8-3.2 1.3-5 .7-2.5 0-5.3-2.5-6-1.8-.5-3.5 0-5 1.5z"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></symbol>
 </svg>
 
@@ -40,7 +42,7 @@
       <div>
         <span class="sv-brand"><i><svg aria-hidden="true"><use href="#i-target"/></svg></i>FreeLink Headhunting</span>
         <h1 class="sv-h1">Hire people worth interviewing. <span class="hand">Pay only when they start.</span></h1>
-        <p class="lede">Teachers who can actually teach. Developers who can actually build. We find, test and reference-check long-term staff for schools, coaching centres and growing companies in Bangladesh, and send you a shortlist of 3–5, not a pile of 300 CVs.</p>
+        <p class="lede">Whatever the role, we find people who can actually do it. A Japanese teacher, a developer, a dental coder or a manager: we search, test them on the real work and check references, then send you a shortlist of 3–5, not a pile of 300 CVs.</p>
         <div class="ab-ctas">
           <a class="btn btn-primary" href="#brief">Tell us who you’re hiring</a>
           <a class="btn btn-ghost" href="#how">How it works</a>
@@ -53,22 +55,81 @@
       </div>
 
       <figure class="hh-card">
-        <figcaption class="hh-cap"><b>Your shortlist<small>Physics teacher · Class 9–10, English version</small></b><span class="pn-label">Example</span></figcaption>
-        <ul class="hh-list">
-          <li><span class="hh-av" aria-hidden="true">A</span>
-            <span class="hh-name">Candidate A <span>Tk 35k/mo</span></span>
-            <span class="hh-meta">MSc Physics, University of Dhaka · 4 yrs teaching</span>
-            <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo lesson</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
-          <li><span class="hh-av" aria-hidden="true">B</span>
-            <span class="hh-name">Candidate B <span>Tk 30k/mo</span></span>
-            <span class="hh-meta">BSc Physics, Jahangirnagar · 3 yrs coaching</span>
-            <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo lesson</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
-          <li><span class="hh-av" aria-hidden="true">C</span>
-            <span class="hh-name">Candidate C <span>Tk 32k/mo</span></span>
-            <span class="hh-meta">BUET graduate · Cambridge A Level tutor, 5 yrs</span>
-            <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo lesson</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
-        </ul>
-        <p class="hh-foot">Names and CVs are shared once each candidate agrees to your role.</p>
+        <!-- Example shortlists for roles FreeLink has really filled (owner 2026-12-05). Radio tabs: no JS needed. -->
+        <input class="hh-r" type="radio" name="hh-role" id="hh-jp" value="jp" checked>
+        <input class="hh-r" type="radio" name="hh-role" id="hh-dev" value="dev">
+        <input class="hh-r" type="radio" name="hh-role" id="hh-dental" value="dental">
+        <input class="hh-r" type="radio" name="hh-role" id="hh-mgr" value="mgr">
+        <div class="hh-tabs" role="group" aria-label="Example role"><label for="hh-jp">Japanese teacher</label><label for="hh-dev">Developer</label><label for="hh-dental">Dental coder</label><label for="hh-mgr">Manager</label></div>
+        <div class="hh-panel" data-role="jp">
+          <figcaption class="hh-cap"><b>Your shortlist<small>Japanese language teacher · language centre, Dhaka</small></b><span class="pn-label">Example</span></figcaption>
+          <ul class="hh-list">
+            <li><span class="hh-av" aria-hidden="true">A</span>
+              <span class="hh-name">Candidate A <span>Tk 45k/mo</span></span>
+              <span class="hh-meta">JLPT N1 · BA Japanese Studies, DU · 3 yrs teaching</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo class</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">B</span>
+              <span class="hh-name">Candidate B <span>Tk 38k/mo</span></span>
+              <span class="hh-meta">JLPT N2 · lived in Osaka 4 yrs · trains visa students</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo class</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">C</span>
+              <span class="hh-name">Candidate C <span>Tk 50k/mo</span></span>
+              <span class="hh-meta">JLPT N1 · interpreter at a Japanese firm, 5 yrs</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Demo class</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+          </ul>
+        </div>
+        <div class="hh-panel" data-role="dev">
+          <figcaption class="hh-cap"><b>Your shortlist<small>Full-stack developer · SaaS startup, remote</small></b><span class="pn-label">Example</span></figcaption>
+          <ul class="hh-list">
+            <li><span class="hh-av" aria-hidden="true">A</span>
+              <span class="hh-name">Candidate A <span>Tk 90k/mo</span></span>
+              <span class="hh-meta">React + Node · 3 yrs · shipped 2 SaaS products</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding task</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">B</span>
+              <span class="hh-name">Candidate B <span>Tk 70k/mo</span></span>
+              <span class="hh-meta">Flutter · 2 yrs · 4 apps live on Play Store</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding task</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">C</span>
+              <span class="hh-name">Candidate C <span>Tk 85k/mo</span></span>
+              <span class="hh-meta">Python and Django backend · BUET CSE</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding task</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+          </ul>
+        </div>
+        <div class="hh-panel" data-role="dental">
+          <figcaption class="hh-cap"><b>Your shortlist<small>Dental billing coder · US dental billing firm</small></b><span class="pn-label">Example</span></figcaption>
+          <ul class="hh-list">
+            <li><span class="hh-av" aria-hidden="true">A</span>
+              <span class="hh-name">Candidate A <span>Tk 40k/mo</span></span>
+              <span class="hh-meta">CDT and ICD-10 coding · 2 yrs on US claims</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding test 94%</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">B</span>
+              <span class="hh-name">Candidate B <span>Tk 35k/mo</span></span>
+              <span class="hh-meta">BDS graduate · knows the procedures behind the codes</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding test 91%</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">C</span>
+              <span class="hh-name">Candidate C <span>Tk 42k/mo</span></span>
+              <span class="hh-meta">Claims and coding, 3 yrs · happy on US night shift</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Coding test 96%</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+          </ul>
+        </div>
+        <div class="hh-panel" data-role="mgr">
+          <figcaption class="hh-cap"><b>Your shortlist<small>Operations manager · growing retail brand</small></b><span class="pn-label">Example</span></figcaption>
+          <ul class="hh-list">
+            <li><span class="hh-av" aria-hidden="true">A</span>
+              <span class="hh-name">Candidate A <span>Tk 1.2 lakh/mo</span></span>
+              <span class="hh-meta">Ran a 40-person team · 7 yrs in operations</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Case interview</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">B</span>
+              <span class="hh-name">Candidate B <span>Tk 95k/mo</span></span>
+              <span class="hh-meta">MBA, IBA · branch manager at a coaching chain</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Case interview</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+            <li><span class="hh-av" aria-hidden="true">C</span>
+              <span class="hh-name">Candidate C <span>Tk 1.1 lakh/mo</span></span>
+              <span class="hh-meta">Ex-startup ops lead · built hiring and processes</span>
+              <span class="hh-checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Case interview</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>2 references</span></span></li>
+          </ul>
+        </div>
+        <p class="hh-foot">Any role, same process. Names and CVs are shared once each candidate agrees to your role.</p>
         <span class="pay-stamp" aria-hidden="true"><span>Pay<b>on hire</b></span></span>
       </figure>
     </div>
@@ -79,7 +140,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">The hiring headache</div>
-        <h2>A bad hire costs you a term. A slow one costs you a class.</h2>
+        <h2>A bad hire costs you months. A slow one costs you customers.</h2>
       </div>
       <div class="pain-grid">
         <div class="pain reveal">
@@ -87,7 +148,7 @@
           <ul>
             <li><svg aria-hidden="true"><use href="#i-x"/></svg>One job post brings hundreds of CVs, most of them wrong.</li>
             <li><svg aria-hidden="true"><use href="#i-x"/></svg>Weeks lost to screening calls and no-show interviews.</li>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>A great CV, then a teacher who can’t hold a classroom.</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg>A great CV, then someone who can’t do the actual job.</li>
             <li><svg aria-hidden="true"><use href="#i-x"/></svg>They quit in month two and you start all over again.</li>
           </ul>
         </div>
@@ -95,9 +156,9 @@
         <div class="gain reveal">
           <h3>With FreeLink Headhunting</h3>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>3–5 candidates who match your brief and your salary.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>3–5 candidates who match your brief and your salary, for any role.</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>We do the calls, the tests and the reference checks.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>You see a demo lesson or a coding task before you meet them.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>You see them do the real work (a demo class, a coding task, a case) before you meet them.</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>If they leave early, we find a replacement free.</li>
           </ul>
         </div>
@@ -110,19 +171,25 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Roles we fill</div>
-        <h2>Long-term hires for the roles that make or break you</h2>
+        <h2>Any role. <span class="hand">Tested on the real work.</span></h2>
+        <p>If you can describe the job, we can find and test the person. Some roles we’ve already filled and been paid for:</p>
       </div>
-      <ul class="aud-grid three">
-        <li class="aud reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-board"/></svg></span>
-          <h3>Teachers</h3><p>Subject teachers for schools and coaching centres, including Cambridge and Edexcel specialists.</p>
-          <p class="aud-eg">Tested with a live demo lesson</p></li>
-        <li class="aud reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
-          <h3>Software developers</h3><p>Web, mobile and backend developers, from strong juniors to experienced engineers.</p>
-          <p class="aud-eg">Tested with a short coding task</p></li>
-        <li class="aud reveal"><span class="ico-badge"><svg aria-hidden="true"><use href="#i-brief"/></svg></span>
-          <h3>Other key roles</h3><p>Coordinators, admin, operations, marketing and front desk staff you can rely on.</p>
-          <p class="aud-eg">Tested with a role-specific task</p></li>
+      <ul class="filled" aria-label="Roles FreeLink has filled">
+        <li><span class="ico-badge"><svg aria-hidden="true"><use href="#i-lang"/></svg></span><b>Japanese language teacher</b><small>Tested with a demo class</small></li>
+        <li><span class="ico-badge"><svg aria-hidden="true"><use href="#i-code"/></svg></span><b>Software developer</b><small>Tested with a coding task</small></li>
+        <li><span class="ico-badge"><svg aria-hidden="true"><use href="#i-tooth"/></svg></span><b>Dental coder</b><small>Tested with a coding accuracy test</small></li>
+        <li><span class="ico-badge"><svg aria-hidden="true"><use href="#i-brief"/></svg></span><b>Manager</b><small>Tested with a case interview</small></li>
       </ul>
+      <div class="also-fill reveal">
+        <h3>We also search for</h3>
+        <ul class="niches" aria-label="Other roles we search for">
+          <li>Subject teachers</li><li>Language trainers</li><li>Web &amp; mobile developers</li><li>QA &amp; IT support</li>
+          <li>Medical &amp; dental coders</li><li>Medical billing</li><li>Accountants</li><li>Sales &amp; business development</li>
+          <li>Marketing &amp; content</li><li>Designers &amp; video editors</li><li>Customer support</li><li>Operations &amp; admin</li>
+          <li>Branch &amp; team managers</li><li>Executive assistants</li>
+        </ul>
+        <p class="aud-eg">Something else? Tell us the job. If it can be tested, we can fill it.</p>
+      </div>
     </div>
   </section>
 
@@ -139,7 +206,7 @@
         <tbody>
           <tr><th scope="row">Who applies</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>Anyone, hundreds of them</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>3–5 people matched to your brief</td></tr>
           <tr><th scope="row">Screening</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>Your evenings, reading CVs</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>Done by us, before you see anyone</td></tr>
-          <tr><th scope="row">Skills check</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>You find out after they join</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>Demo lesson or coding task first</td></tr>
+          <tr><th scope="row">Skills check</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>You find out after they join</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>A test of the real work first</td></tr>
           <tr><th scope="row">References</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>Often skipped</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>Two checked for every candidate</td></tr>
           <tr><th scope="row">What you pay</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>Ad fees and weeks of staff time</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>Nothing until your hire starts</td></tr>
           <tr><th scope="row">If it goes wrong</th><td class="c-them" data-label="Posting a job yourself"><svg aria-hidden="true"><use href="#i-x"/></svg>Start again from zero</td><td class="c-us" data-label="FreeLink Headhunting"><svg aria-hidden="true"><use href="#i-check"/></svg>Free replacement search</td></tr>
@@ -157,8 +224,8 @@
       </div>
       <ol class="flow five">
         <li class="reveal"><h3>Brief</h3><p>Tell us the role, salary and must-haves. We call you within one working day.</p><span class="when">10 minutes</span></li>
-        <li class="reveal"><h3>Search</h3><p>We search our network, university groups and targeted outreach.</p><span class="when">We do it</span></li>
-        <li class="reveal"><h3>Test</h3><p>Screening call, demo lesson or coding task, and two reference checks.</p><span class="when">We do it</span></li>
+        <li class="reveal"><h3>Search</h3><p>We search our network, university and professional groups, and reach out to people who aren’t job hunting yet.</p><span class="when">We do it</span></li>
+        <li class="reveal"><h3>Test</h3><p>Screening call, a test built for your role (demo class, coding task, accuracy test, case), and two reference checks.</p><span class="when">We do it</span></li>
         <li class="reveal"><h3>Shortlist</h3><p>3–5 candidates with notes on each. You choose who to meet.</p><span class="when">You choose</span></li>
         <li class="reveal"><h3>Hire</h3><p>Make your offer. You pay our fee only when they start work.</p><span class="when">Pay on start</span></li>
       </ol>
@@ -193,15 +260,18 @@
       </div>
       <form class="brief-form form" data-wa data-wa-title="FreeLink Headhunting: hiring brief" novalidate>
         <div class="row">
-          <div class="field"><label for="h-org">Organisation</label><input id="h-org" data-q="Organisation" type="text" autocomplete="organization" placeholder="e.g. Greenfield School" required></div>
-          <div class="field"><label for="h-name">Your name and role</label><input id="h-name" data-q="Contact" type="text" autocomplete="name" placeholder="e.g. Kamal Hossain, Principal" required></div>
+          <div class="field"><label for="h-org">Organisation</label><input id="h-org" data-q="Organisation" type="text" autocomplete="organization" placeholder="e.g. Sakura Language Centre" required></div>
+          <div class="field"><label for="h-name">Your name and role</label><input id="h-name" data-q="Contact" type="text" autocomplete="name" placeholder="e.g. Kamal Hossain, Director" required></div>
         </div>
-        <div class="field"><label for="h-role">Role you’re hiring for</label><input id="h-role" data-q="Role" type="text" placeholder="e.g. Physics teacher, Class 9–10 / Junior React developer" required></div>
+        <div class="field"><label for="h-role">Role you’re hiring for</label><input id="h-role" data-q="Role" type="text" placeholder="e.g. Japanese teacher / React developer / Dental coder / Branch manager" required></div>
         <fieldset data-q="Role type">
           <legend>Type of role</legend>
           <div class="opts">
-            <label><input type="checkbox" value="Teacher"><span>Teacher</span></label>
-            <label><input type="checkbox" value="Developer"><span>Developer</span></label>
+            <label><input type="checkbox" value="Teaching or training"><span>Teaching or training</span></label>
+            <label><input type="checkbox" value="Tech or IT"><span>Tech or IT</span></label>
+            <label><input type="checkbox" value="Healthcare, coding or billing"><span>Healthcare, coding or billing</span></label>
+            <label><input type="checkbox" value="Management"><span>Management</span></label>
+            <label><input type="checkbox" value="Sales, marketing or support"><span>Sales, marketing or support</span></label>
             <label><input type="checkbox" value="Other"><span>Other</span></label>
           </div>
         </fieldset>
@@ -214,9 +284,9 @@
           <div class="field"><label for="h-where">Location</label><input id="h-where" data-q="Location" type="text" placeholder="e.g. Uttara, Dhaka / Remote"></div>
           <div class="field"><label for="h-start">Start by</label><input id="h-start" data-q="Start by" type="text" placeholder="e.g. January 2027"></div>
         </div>
-        <div class="field"><label for="h-msg">Must-haves</label><textarea id="h-msg" data-q="Must-haves" rows="3" maxlength="500" placeholder="e.g. Teaches in English, Cambridge experience, can start mid-term"></textarea></div>
+        <div class="field"><label for="h-msg">Must-haves</label><textarea id="h-msg" data-q="Must-haves" rows="3" maxlength="500" placeholder="e.g. JLPT N2 or higher, 2+ years experience, can start next month"></textarea></div>
         <p class="consent">Nothing is sent from this page. WhatsApp opens with your message, and you choose whether to send it. See our <a href="/policies/privacy/">privacy notice</a>.</p>
-        <button class="btn btn-primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Send my brief on WhatsApp</button>
+        <button class="btn btn-primary" type="submit"><img class="brand-ico" src="/assets/img/brand/whatsapp.svg" alt="" width="22" height="22">Send my brief on WhatsApp</button>
         <div class="wa-status" role="status" hidden></div>
       </form>
     </div>
@@ -229,7 +299,7 @@
         <div>
           <div class="eyebrow">Looking for a job?</div>
           <h2>Get found by good employers. Free, always.</h2>
-          <p>Teachers, developers and graduates: we match you to roles at schools and companies that are hiring now.</p>
+          <p>Teachers, developers, coders, managers and fresh graduates: we match you to roles at companies that are hiring now.</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>You never pay FreeLink anything.</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>We ask you before your CV goes to any employer.</li>
@@ -237,7 +307,7 @@
           </ul>
         </div>
         <div class="cand-cta">
-          <a class="btn btn-primary" href="https://wa.me/8801963774455?text=JOB%3A%20I%27d%20like%20to%20join%20the%20FreeLink%20Headhunting%20candidate%20list" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp “JOB”</a>
+          <a class="btn btn-primary" href="https://wa.me/8801963774455?text=JOB%3A%20I%27d%20like%20to%20join%20the%20FreeLink%20Headhunting%20candidate%20list" target="_blank" rel="noopener"><img class="brand-ico" src="/assets/img/brand/whatsapp.svg" alt="" width="22" height="22">WhatsApp “JOB”</a>
           <small>Tell us the role you want and we’ll take it from there.</small>
         </div>
       </div>
@@ -266,7 +336,7 @@
       <p>Tell us the role today. Meet a shortlist of tested candidates, and pay nothing until they start.</p>
       <div class="ab-ctas">
         <a class="btn btn-light" href="#brief">Tell us who you’re hiring</a>
-        <a class="btn btn-ghost" href="https://wa.me/8801963774455?text=HIRE" target="_blank" rel="noopener">WhatsApp “HIRE”</a>
+        <a class="btn btn-ghost" href="https://wa.me/8801963774455?text=HIRE" target="_blank" rel="noopener"><img class="brand-ico" src="/assets/img/brand/whatsapp.svg" alt="" width="22" height="22">WhatsApp “HIRE”</a>
       </div>
     </div>
   </section>

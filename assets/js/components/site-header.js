@@ -72,7 +72,7 @@ class SiteHeader extends HTMLElement {
     const [people, s] = await Promise.all([mockPeople(), getSession()]);
     const label = (p) => {
       const what = p.roles.includes('admin') ? 'Admin' : p.primary_audience
-        ? p.primary_audience[0].toUpperCase() + p.primary_audience.slice(1) + (p.student_level ? ' (' + p.student_level + ')' : '')
+        ? p.primary_audience[0].toUpperCase() + p.primary_audience.slice(1) + (p.age_band === '13-17' ? ' (13–17)' : '')
         : 'Not onboarded';
       return what + ' · ' + p.display_name + (p.status === 'suspended' ? ' (suspended)' : '');
     };

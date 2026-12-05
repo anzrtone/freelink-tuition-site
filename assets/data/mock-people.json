@@ -1,61 +1,15 @@
 {
   "_readme": "Mock accounts for localhost / ?mock=1. Keys mirror supabase/migrations: profiles (+ roles from profile_roles, tutor from tutor_details). days_ago / hours_ago become timestamps when loaded. 'ownership' sets posts.owner_profile_id on seed posts; interests whose tutor_name matches a person get tutor_profile_id. 'posts' are extra seed posts waiting in the approval queue. Emails use the reserved .test domain.",
+  "ownership": {"mock-0149": "p-guardian"},
+  "posts": [{"id": "mock-req-1", "status": "pending", "owner_profile_id": "p-guardian", "guardian_name": "Rahima Begum", "guardian_phone": "01711000222", "subject": "Physics, Chemistry", "grade": "Class 10", "curriculum": "Bangla Medium", "institution_name": null, "budget": "Tk 6,000 / month", "start_date": "Next week", "notes": "Prefer a female tutor, evenings", "image_url": null, "area": "Mirpur 10", "days_per_week": 3, "fee_tk": 6000, "tutor_gender": "Female", "mode": "Home tuition", "matched_with": null, "code": null, "hours_ago": 6}, {"id": "mock-req-2", "status": "pending", "owner_profile_id": null, "guardian_name": "Mahmud Hasan", "guardian_phone": "01552000777", "subject": "English", "grade": "Class 6", "curriculum": "English Version", "institution_name": null, "budget": "Tk 4,000 / month", "start_date": null, "notes": null, "image_url": null, "area": "Banani", "days_per_week": 2, "fee_tk": 4000, "tutor_gender": "Any", "mode": "Online", "matched_with": null, "code": null, "hours_ago": 20}],
   "people": [
-    {
-      "id": "p-admin", "email": "admin@freelink.test", "display_name": "Arif Hossain", "phone": "01963774455", "area": "Dhanmondi",
-      "primary_audience": null, "student_level": null, "onboarding": {}, "onboarded_days_ago": 60, "status": "active", "days_ago": 60,
-      "roles": ["admin"]
-    },
-    {
-      "id": "p-guardian", "email": "guardian@freelink.test", "display_name": "Rahima Begum", "phone": "01711000222", "area": "Mirpur 10",
-      "primary_audience": "guardian", "student_level": null, "onboarding": { "class": "Class 9" }, "onboarded_days_ago": 12, "status": "active", "days_ago": 12,
-      "roles": ["guardian"]
-    },
-    {
-      "id": "p-tutor", "email": "tutor@freelink.test", "display_name": "Nafisa Rahman", "phone": "01711204918", "area": "Dhanmondi",
-      "primary_audience": "tutor", "student_level": null, "onboarding": {}, "onboarded_days_ago": 20, "status": "active", "days_ago": 20,
-      "roles": ["tutor"],
-      "tutor": { "university": "IBA, University of Dhaka", "subjects": ["Economics", "Maths", "Business Studies"], "areas": ["Dhanmondi", "Lalmatia", "Mohammadpur"], "curricula": ["English Medium (Cambridge)"], "available": true, "checked_at": null }
-    },
-    {
-      "id": "p-student", "email": "student@freelink.test", "display_name": "Ayaan Karim", "phone": null, "area": "Uttara",
-      "primary_audience": "student", "student_level": "school", "onboarding": { "class": "O Level" }, "onboarded_days_ago": 3, "status": "active", "days_ago": 3,
-      "roles": ["student"]
-    },
-    {
-      "id": "p-business", "email": "business@freelink.test", "display_name": "Tanzila Ahmed", "phone": "01819000333", "area": "Gulshan",
-      "primary_audience": "business", "student_level": null, "onboarding": { "org_name": "Sunrise Coaching", "needs": ["studio", "hiring"] }, "onboarded_days_ago": 5, "status": "active", "days_ago": 5,
-      "roles": []
-    },
-    {
-      "id": "p-uni", "email": "imran.uni@freelink.test", "display_name": "Imran Chowdhury", "phone": "01911000444", "area": "Bashundhara",
-      "primary_audience": "student", "student_level": "university", "onboarding": { "university": "NSU" }, "onboarded_days_ago": 1, "status": "active", "days_ago": 1,
-      "roles": ["student"]
-    },
-    {
-      "id": "p-spam", "email": "cheap.notes@freelink.test", "display_name": "Cheap Notes BD", "phone": null, "area": null,
-      "primary_audience": "business", "student_level": null, "onboarding": { "org_name": "Cheap Notes", "needs": ["studio"] }, "onboarded_days_ago": 9, "status": "suspended", "days_ago": 9,
-      "roles": []
-    },
-    {
-      "id": "p-new", "email": "half.done@freelink.test", "display_name": "half.done", "phone": null, "area": null,
-      "primary_audience": null, "student_level": null, "onboarding": {}, "onboarded_days_ago": null, "status": "active", "days_ago": 2,
-      "roles": []
-    }
-  ],
-  "ownership": { "mock-0149": "p-guardian" },
-  "posts": [
-    {
-      "id": "mock-req-1", "status": "pending", "owner_profile_id": "p-guardian", "guardian_name": "Rahima Begum", "guardian_phone": "01711000222",
-      "subject": "Physics, Chemistry", "grade": "Class 10", "curriculum": "Bangla Medium", "institution_name": null, "budget": "Tk 6,000 / month",
-      "start_date": "Next week", "notes": "Prefer a female tutor, evenings", "image_url": null, "area": "Mirpur 10", "days_per_week": 3, "fee_tk": 6000,
-      "tutor_gender": "Female", "mode": "Home tuition", "matched_with": null, "code": null, "hours_ago": 6
-    },
-    {
-      "id": "mock-req-2", "status": "pending", "owner_profile_id": null, "guardian_name": "Mahmud Hasan", "guardian_phone": "01552000777",
-      "subject": "English", "grade": "Class 6", "curriculum": "English Version", "institution_name": null, "budget": "Tk 4,000 / month",
-      "start_date": null, "notes": null, "image_url": null, "area": "Banani", "days_per_week": 2, "fee_tk": 4000,
-      "tutor_gender": "Any", "mode": "Online", "matched_with": null, "code": null, "hours_ago": 20
-    }
+    {"id": "p-admin", "email": "admin@freelink.test", "display_name": "Arif Hossain", "phone": "01963774455", "area": "Dhanmondi", "primary_audience": null, "student_level": null, "onboarding": {}, "onboarded_days_ago": 60, "status": "active", "days_ago": 60, "roles": ["admin"], "age_band": "18+"},
+    {"id": "p-guardian", "email": "guardian@freelink.test", "display_name": "Rahima Begum", "phone": "01711000222", "area": "Mirpur 10", "primary_audience": "guardian", "student_level": null, "onboarding": {"class": "Class 9"}, "onboarded_days_ago": 12, "status": "active", "days_ago": 12, "roles": ["guardian"], "age_band": "18+"},
+    {"id": "p-tutor", "email": "tutor@freelink.test", "display_name": "Nafisa Rahman", "phone": "01711204918", "area": "Dhanmondi", "primary_audience": "tutor", "student_level": null, "onboarding": {}, "onboarded_days_ago": 20, "status": "active", "days_ago": 20, "roles": ["tutor"], "tutor": {"university": "IBA, University of Dhaka", "subjects": ["Economics", "Maths", "Business Studies"], "areas": ["Dhanmondi", "Lalmatia", "Mohammadpur"], "curricula": ["English Medium (Cambridge)"], "available": true, "checked_at": null}, "age_band": "18+"},
+    {"id": "p-student", "email": "student@freelink.test", "display_name": "Ayaan Karim", "phone": null, "area": "Uttara", "primary_audience": "student", "student_level": "school", "onboarding": {"class": "Class 9", "curriculum": "English Version", "subjects": ["Maths", "Physics"]}, "onboarded_days_ago": 3, "status": "active", "days_ago": 3, "roles": ["student"], "age_band": "13-17"},
+    {"id": "p-business", "email": "business@freelink.test", "display_name": "Tanzila Ahmed", "phone": "01819000333", "area": "Gulshan", "primary_audience": "business", "student_level": null, "onboarding": {"org_name": "Sunrise Coaching", "needs": ["studio", "hiring"]}, "onboarded_days_ago": 5, "status": "active", "days_ago": 5, "roles": [], "age_band": "18+"},
+    {"id": "p-uni", "email": "imran.uni@freelink.test", "display_name": "Imran Chowdhury", "phone": "01911000444", "area": "Bashundhara", "primary_audience": "tutor", "student_level": null, "onboarding": {}, "onboarded_days_ago": 1, "status": "active", "days_ago": 1, "roles": ["tutor"], "age_band": "18+"},
+    {"id": "p-spam", "email": "cheap.notes@freelink.test", "display_name": "Cheap Notes BD", "phone": null, "area": null, "primary_audience": "business", "student_level": null, "onboarding": {"org_name": "Cheap Notes", "needs": ["studio"]}, "onboarded_days_ago": 9, "status": "suspended", "days_ago": 9, "roles": [], "age_band": "18+"},
+    {"id": "p-new", "email": "half.done@freelink.test", "display_name": "half.done", "phone": null, "area": null, "primary_audience": null, "student_level": null, "onboarding": {}, "onboarded_days_ago": null, "status": "active", "days_ago": 2, "roles": [], "age_band": null}
   ]
 }

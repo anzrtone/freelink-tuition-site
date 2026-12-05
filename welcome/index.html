@@ -47,7 +47,7 @@
             <input type="radio" name="aud" value="student">
             <span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v2H5.5A1.5 1.5 0 0 1 4 20.5zM8 8h7M8 11h5"/></svg></span>
             <span class="ac-name">Student</span>
-            <span class="ac-desc">I’m at school or university.</span>
+            <span class="ac-desc">I’m at school and want help with a subject.</span>
           </label>
           <label class="aud-card aud-business">
             <input type="radio" name="aud" value="business">
@@ -56,6 +56,7 @@
             <span class="ac-desc">I need marketing videos, or I’m hiring staff.</span>
           </label>
         </div>
+        <p class="note">At university? Pick <b>Tutor</b>: you can earn by teaching and keep 100% of your pay.</p>
       </fieldset>
 
       <!-- Step 2 -->
@@ -84,15 +85,12 @@
         </div>
 
         <div class="onb-part" data-for="student" hidden>
-          <fieldset class="seg"><legend>Where do you study?</legend>
-            <label><input type="radio" name="level" value="school"> <span>School or college</span></label>
-            <label><input type="radio" name="level" value="university"> <span>University</span></label>
-          </fieldset>
-          <div class="field" data-level="school" hidden><label for="sClass">Your class</label><input id="sClass" placeholder="e.g. Class 8, O Level, HSC 1st year"></div>
-          <!-- TODO(owner): minimum age for school-student accounts (OQ L-8). Until then we ask under-18s to tell a parent and store only the class. -->
-          <p class="note" data-level="school" hidden>If you’re under 18, please tell a parent you’re using FreeLink. We only save your class, never your school or address.</p>
-          <div class="field" data-level="university" hidden><label for="sUni">Your university</label><input id="sUni" placeholder="e.g. DU, BRAC, NSU"></div>
-          <p class="note good" data-level="university" hidden>University students can earn by tutoring, and tutors keep 100% of their pay with FreeLink.</p>
+          <p class="lede">We’ll show you tutors for your class and make it easy to get a parent on board.</p>
+          <div class="field"><label for="sClass">Your class</label><input id="sClass" placeholder="e.g. Class 8, O Level, HSC 1st year"></div>
+          <div class="field"><label for="sCurr">Curriculum</label>
+            <select id="sCurr"><option value="">Choose…</option><option>Bangla Medium</option><option>English Version</option><option>English Medium (Cambridge)</option><option>English Medium (Edexcel)</option><option>Madrasah</option><option>Other</option></select></div>
+          <div class="field"><label for="sSubj">Subjects you want help with</label><input id="sSubj" placeholder="e.g. Maths, Physics"><span class="hint">Separate with commas.</span></div>
+          <p class="note">We only save your class and subjects, never your school or address.</p>
         </div>
 
         <div class="onb-part" data-for="business" hidden>
@@ -110,6 +108,15 @@
         <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
         <div class="field"><label for="phone">Phone <span id="phoneOpt" class="opt">(optional)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
         <div class="field"><label for="area">Area</label><input id="area" autocomplete="address-level3" placeholder="e.g. Mirpur 10, Dhaka"></div>
+        <!-- Age gate (owner 2026-12-05): 13+ only. Under 18 needs a parent's or guardian's OK
+             (Bangladesh Personal Data Protection Ordinance 2025). Lawyer to confirm (L-1, L-8). -->
+        <fieldset class="seg" id="ageSet"><legend>How old are you?</legend>
+          <label><input type="radio" name="age" value="under13"> <span>Under 13</span></label>
+          <label><input type="radio" name="age" value="13-17"> <span>13–17</span></label>
+          <label><input type="radio" name="age" value="18+"> <span>18 or older</span></label>
+        </fieldset>
+        <p class="note" id="under13" hidden>Sorry, FreeLink accounts are for people aged 13 or older. You can still look around the site, or ask a parent to <a href="/join/guardian/">post a tuition request</a> for you.</p>
+        <label class="consent" id="parentOk" hidden><input type="checkbox" id="parentAgree"> A parent or guardian knows I’m making a FreeLink account and agrees.</label>
         <label class="consent"><input type="checkbox" id="agree" required> I agree to FreeLink’s <a href="/policies/terms/" target="_blank">terms</a> and <a href="/policies/privacy/" target="_blank">privacy notice</a>. FreeLink may store my details to run my account.</label>
       </fieldset>
 

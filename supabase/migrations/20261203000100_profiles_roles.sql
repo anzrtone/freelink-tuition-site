@@ -40,7 +40,13 @@ create table public.profiles (
   -- Onboarding: which pitch this person gets. Business is an audience, not a role:
   -- studio_client / employer roles are granted by an admin once there is a deal.
   primary_audience   text check (primary_audience in ('guardian','tutor','student','business')),
-  student_level      text check (student_level in ('school','university')),
+  student_level      text check (student_level in ('school','university')),  -- students are school pupils looking for a tutor ('school'); university students sign up as tutors
+  -- Age gate (owner 2026-12-05): accounts are 13+. Bangladesh's Personal Data Protection
+  -- Ordinance 2025 treats under-18s as children who need a parent's or guardian's consent,
+  -- so 13-17 must also tick that a parent/guardian agrees. Guardian and business are 18+.
+  age_band           text check (age_band in ('13-17','18+')),
+  guardian_consent_at timestamptz,
+  constraint profiles_minor_consent check (age_band is distinct from '13-17' or guardian_consent_at is not null),
   -- Short answers from the onboarding step 2 (e.g. {"class":"Class 9"} or
   -- {"org_name":"Sunrise Coaching","needs":["studio"]}). Never S1/S2 data.
   onboarding         jsonb not null default '{}'::jsonb
@@ -123,6 +129,11 @@ begin
     new.status     := old.status;
     new.email      := old.email;
     new.created_at := old.created_at;
+    -- The age answer is set once (by complete_onboarding); after that only an admin can change it.
+    if old.age_band is not null then
+      new.age_band            := old.age_band;
+      new.guardian_consent_at := old.guardian_consent_at;
+    end if;
   end if;
   new.updated_at := now();
   return new;

@@ -277,6 +277,7 @@ async function openApply(id) {
         : accountsEnabled ? `<p class="acct-line"><a href="${loginUrl(location.pathname + '?id=' + encodeURIComponent(p.code || p.id) + '&apply=1')}">Log in</a> to apply in one tap next time. Or just fill this in.</p>` : ''}
       <div class="field"><label for="aName">Your name</label><input id="aName" autocomplete="name" required value="${me ? esc(me.profile.display_name) : ''}"></div>
       <div class="field"><label for="aPhone">Phone</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required value="${me ? esc(me.profile.phone || '') : ''}"></div>
+      <label class="consent age-ok"><input type="checkbox" id="aAge"> I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</label>
       <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed. By sending this you agree FreeLink may store your name and phone to contact you. <a href="/policies/privacy/">Privacy notice</a>.</div>
       <div class="form-error" id="aErr" role="alert" hidden></div>
       <button class="btn btn-primary" type="submit" id="aSend">Send my interest</button>
@@ -290,6 +291,7 @@ async function openApply(id) {
     const showErr = (html) => { err.innerHTML = html; err.hidden = false; };
     if (!name) return showErr('Please add your name.');
     if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ''))) return showErr('Please enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.');
+    if (!$('#aAge').checked) return showErr('Please confirm you’re 13 or older (and, if under 18, that a parent or guardian agrees).');
     const btn = $('#aSend'); btn.disabled = true; btn.textContent = 'Sending...';
     try {
       await submitInterest({ postId: p.id, subjectText, name, phone, tutorProfileId: me && hasRole(me, 'tutor') ? me.user.id : null });

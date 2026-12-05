@@ -19,8 +19,10 @@
 -- =============================================================================
 
 -- ---------- onboarding ----------
--- p: { display_name, phone, area, primary_audience, student_level?, onboarding?: {...},
+-- p: { display_name, phone, area, primary_audience, age_band ('13-17'|'18+'),
+--      guardian_consent (true, needed for 13-17), onboarding?: {...},
 --      tutor?: { university, subjects[], areas[], curricula[] }, terms_version }
+-- Students are school pupils looking for a tutor; university students pick Tutor.
 create or replace function public.complete_onboarding(p jsonb)
 returns void language plpgsql security definer set search_path = public as $$
 declare
@@ -31,8 +33,14 @@ begin
   if uid is null then raise exception 'sign in first' using errcode = '42501'; end if;
   if not public.is_active_user() then raise exception 'account suspended' using errcode = '42501'; end if;
   if aud not in ('guardian','tutor','student','business') then raise exception 'pick who you are'; end if;
-  if aud = 'student' and coalesce(p->>'student_level','') not in ('school','university') then
-    raise exception 'pick school or university';
+  if coalesce(p->>'age_band','') not in ('13-17','18+') then
+    raise exception 'FreeLink accounts are for people aged 13 or older';
+  end if;
+  if p->>'age_band' = '13-17' and coalesce((p->>'guardian_consent')::boolean, false) is not true then
+    raise exception 'under 18: a parent or guardian needs to agree first';
+  end if;
+  if aud in ('guardian','business') and p->>'age_band' <> '18+' then
+    raise exception 'guardian and business accounts are for adults (18+)';
   end if;
 
   update public.profiles set
@@ -40,7 +48,9 @@ begin
     phone             = nullif(regexp_replace(coalesce(p->>'phone',''), '[\s-]', '', 'g'), ''),
     area              = left(nullif(trim(p->>'area'), ''), 80),
     primary_audience  = aud,
-    student_level     = case when aud = 'student' then p->>'student_level' else null end,
+    student_level     = case when aud = 'student' then 'school' else null end,
+    age_band          = p->>'age_band',
+    guardian_consent_at = case when p->>'age_band' = '13-17' then coalesce(guardian_consent_at, now()) else null end,
     onboarding        = coalesce(p->'onboarding', '{}'::jsonb),
     onboarded_at      = coalesce(onboarded_at, now()),
     terms_version     = p->>'terms_version',

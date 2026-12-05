@@ -253,3 +253,43 @@
 .aud-wide p{color:var(--chalk-muted)}
 .aud-wide .aud-eg{color:var(--highlight);border-top-color:var(--chalk-line)}
 .aud-wide .ico-badge{background:var(--highlight);color:var(--chalk)}
+
+/* Headhunting: example shortlist with role tabs (radio inputs, no JS) */
+.hh-r{position:absolute;opacity:0;pointer-events:none}
+.hh-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hh-tabs label{cursor:pointer;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);transition:background .15s ease}
+.hh-tabs label:hover{background:var(--brand-tint)}
+#hh-jp:checked ~ .hh-tabs label[for="hh-jp"],#hh-dev:checked ~ .hh-tabs label[for="hh-dev"],
+#hh-dental:checked ~ .hh-tabs label[for="hh-dental"],#hh-mgr:checked ~ .hh-tabs label[for="hh-mgr"]{background:var(--brand);border-color:var(--brand);color:var(--paper)}
+.hh-r:focus-visible ~ .hh-tabs{outline:3px solid var(--highlight);outline-offset:3px;border-radius:12px}
+.hh-panel{display:none}
+#hh-jp:checked ~ .hh-panel[data-role="jp"],#hh-dev:checked ~ .hh-panel[data-role="dev"],
+#hh-dental:checked ~ .hh-panel[data-role="dental"],#hh-mgr:checked ~ .hh-panel[data-role="mgr"]{display:block;animation:hhIn .25s ease}
+@keyframes hhIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hh-panel{animation:none!important}}
+/* Headhunting: roles already filled */
+.filled{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:600px){.filled{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.filled{grid-template-columns:repeat(4,1fr)}}
+.filled li{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:20px 18px 18px;box-shadow:4px 4px 0 var(--chalk)}
+.filled li::after{content:"Filled";position:absolute;top:14px;right:14px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ok-ink);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
+.filled .ico-badge{margin-bottom:6px}
+.filled .ico-badge svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.filled b{font-family:var(--font-head);font-size:1.08rem}
+.filled small{font-size:.86rem;color:var(--ink-soft)}
+.also-fill{margin-top:18px;background:var(--paper-dark);border:1.5px dashed var(--ink);border-radius:var(--radius-lg);padding:20px 20px 16px}
+.also-fill h3{font-size:1.05rem;margin-bottom:10px}
+
+/* Studio: one simple "call for a quote" band (replaces the three packages, 2026-12-05) */
+.quote-band{display:grid;gap:24px;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:6px 6px 0 var(--stamp-red)}
+@media (min-width:860px){.quote-band{grid-template-columns:1.4fr 1fr;padding:36px 38px;gap:40px}}
+.quote-band h2{font-size:clamp(1.5rem,3.4vw,2.2rem)}
+.quote-band p{color:var(--ink-soft);margin-top:10px}
+.quote-cta{display:grid;gap:10px}
+.quote-cta .btn{width:100%}
+.quote-cta small{font-size:.84rem;color:var(--ink-soft);text-align:center}
+.quote-num{display:flex;align-items:center;justify-content:center;gap:10px;font:700 clamp(1.6rem,4vw,2.1rem)/1 var(--font-head);color:var(--brand);text-decoration:none;padding:6px 0 4px}
+.quote-num .ico{width:28px;height:28px}
+.quote-num:hover{color:var(--stamp-red)}
+.ig-host{position:absolute;left:8px;top:30px;font-size:.55rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--highlight);color:var(--chalk);border-radius:999px;padding:2px 7px}
+.also-fill .aud-eg{margin-top:12px;font-size:.84rem;color:var(--ink-soft)}

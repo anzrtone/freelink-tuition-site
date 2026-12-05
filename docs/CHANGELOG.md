@@ -4,6 +4,17 @@ Status: Built (kept current)
 
 Newest first. One line per change that users or the team would notice. Headings: Added / Changed / Fixed / Removed / Security.
 
+## 2026-12-05
+
+### Changed
+- **Headhunting** now sells any role, not just teachers and developers. The example shortlist in the hero has tabs for four roles FreeLink has really filled (Japanese language teacher, software developer, dental coder, manager), each with its own test (demo class, coding task, coding accuracy test, case interview). "Roles we fill" shows those four as "Filled", plus a wider list (accountants, sales, support, designers and more). The brief form's role types and the rest of the copy are role-neutral.
+- **Studio**: the three packages are gone. One "No packages to decode. Just call us." section has a big phone number, Call and WhatsApp buttons and what a quote can include. The page now leads with what most businesses can't do themselves: our creators do the talking on camera (new hero "We get on camera. You get the customers."). Coaching the client's own team is now a small optional extra, not the pitch.
+- **Student accounts** are for school students (13+) who want a tutor. Their account shows the steps and a one-tap WhatsApp message to a parent with their class and subjects already filled in. University students pick Tutor.
+
+### Added
+- WhatsApp, Facebook and Instagram logos (brand colours, white mark) on every WhatsApp button, the footer's social links and the About contact tile (`assets/img/brand/`). The footer's Contact list has a WhatsApp line and matching icons.
+- **Age check (13+) everywhere people give us their details.** Onboarding asks "How old are you?" (Under 13 / 13–17 / 18 or older). Under 13 can't make an account, though they can still use the site. 13–17 must also tick that a parent or guardian agrees. Guardian and business accounts are 18+. The join forms and "I'm interested" have a required "I'm 13 or older. If I'm under 18, a parent or guardian knows and agrees." box, which isn't sent, so the Apps Script payload is unchanged. Database: `profiles.age_band` and `guardian_consent_at`, enforced in `complete_onboarding` and locked after the first answer. `npm run test:db` now runs 103 checks.
+
 ## 2026-12-04
 
 ### Added

@@ -101,7 +101,10 @@ export async function completeOnboarding(d) {
   const { s, p } = await needUser();
   const aud = d.primary_audience;
   if (!['guardian', 'tutor', 'student', 'business'].includes(aud)) fail('Pick who you are.');
-  if (aud === 'student' && !['school', 'university'].includes(d.student_level)) fail('Pick school or university.');
+  // Mirrors complete_onboarding(): 13+ only; 13-17 need a parent's OK; guardian/business are 18+.
+  if (!['13-17', '18+'].includes(d.age_band)) fail('FreeLink accounts are for people aged 13 or older.');
+  if (d.age_band === '13-17' && d.guardian_consent !== true) fail('Under 18: a parent or guardian needs to agree first.');
+  if (['guardian', 'business'].includes(aud) && d.age_band !== '18+') fail('Guardian and business accounts are for adults (18+).');
   const phone = cleanPhone(d.phone);
   if (phone && !PHONE_RE.test(phone)) fail('Please enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.');
   Object.assign(p, {
@@ -109,7 +112,9 @@ export async function completeOnboarding(d) {
     phone: phone || null,
     area: cut(d.area, 80),
     primary_audience: aud,
-    student_level: aud === 'student' ? d.student_level : null,
+    student_level: aud === 'student' ? 'school' : null,
+    age_band: p.age_band || d.age_band,
+    guardian_consent_at: (p.age_band || d.age_band) === '13-17' ? (p.guardian_consent_at || now()) : null,
     onboarding: d.onboarding || {},
     onboarded_at: p.onboarded_at || now(),
     terms_version: d.terms_version, terms_accepted_at: now(),

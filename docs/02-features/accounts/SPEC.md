@@ -7,6 +7,10 @@ Give every visitor one FreeLink account. A short onboarding asks who they are (g
 
 Owner request 2026-12-03: "a log in accounts system … onboarding for all new regular users … asking if they are a business or guardian or tutor or student so we can focus pitch them each … admin account admin dashboard administrate all board posts and manage posts".
 
+## Owner answers 2026-12-05 (supersede the student answer below)
+- **Student = a school student looking for a tutor.** Not university students: they pick Tutor. Students can't post a request themselves (a parent pays and decides). Their account is a warm lead: the steps, a link to the board, and a one-tap WhatsApp message to a parent with their class and subjects. Onboarding stores class, curriculum and subjects only.
+- **13+ everywhere.** Owner: "we should confirm that everywhere anyway". Onboarding asks the age band. Under 13 is refused (the site stays usable). 13–17 also confirm a parent or guardian agrees, because Bangladesh's Personal Data Protection Ordinance 2025 is reported to define a child as under 18 and to require parental consent. Guardian and business accounts are 18+. The join forms and "I'm interested" carry a required 13+ box. Needs lawyer review (L-1, L-8): whether a tick-box is enough "verifiable" consent, and whether the 2026 amendment changed the age.
+
 ## Owner answers 2026-12-03
 - **Student = both, ask which.** "School or university?" School students: pitched to pass the request to a parent (FreeLink Match); store level only, no school name. University students: pitched to become tutors (feeds tutor onboarding). Minimum age still waits on L-8.
 - **Login is optional.** Request forms, "I'm interested" and WhatsApp keep working without an account; logging in adds prefill, history and tracking.

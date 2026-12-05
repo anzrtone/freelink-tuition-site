@@ -168,7 +168,7 @@ function renderUsers() {
       <div class="u-main">
         <span class="u-av" aria-hidden="true">${esc((u.display_name || '?')[0].toUpperCase())}</span>
         <div><b>${esc(u.display_name)}</b>${self ? ' <span class="chip">you</span>' : ''}<small>${esc(u.email)}${u.phone ? ' · ' + esc(u.phone) : ''}</small>
-          <small>${u.primary_audience ? AUD[u.primary_audience] + (u.student_level ? ' (' + u.student_level + ')' : '') : 'Not onboarded'}${u.onboarding?.org_name ? ' · ' + esc(u.onboarding.org_name) : ''} · joined ${ago(Date.parse(u.created_at))}</small></div>
+          <small>${u.primary_audience ? AUD[u.primary_audience] + (u.age_band === '13-17' ? ' (13–17)' : '') : 'Not onboarded'}${u.onboarding?.org_name ? ' · ' + esc(u.onboarding.org_name) : ''} · joined ${ago(Date.parse(u.created_at))}</small></div>
       </div>
       <div class="u-roles">${u.roles.map((r) => `<span class="role-chip role-${r}">${ROLE[r] || r}${['admin', 'studio_client', 'employer'].includes(r) && !(r === 'admin' && self) ? ` <button type="button" class="x" aria-label="Remove ${ROLE[r]} role" data-revoke="${u.id}" data-role="${r}">×</button>` : ''}</span>`).join('') || '<span class="muted">No roles</span>'}
         ${u.status === 'suspended' ? '<span class="pill deleted">Suspended</span>' : ''}</div>
