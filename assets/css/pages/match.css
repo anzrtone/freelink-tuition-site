@@ -148,3 +148,5 @@ svg use{fill:none}
 .tb-meta .code{font-size:.7rem;font-weight:600;color:var(--ink-soft);border:1px solid var(--rule-blue);border-radius:4px;padding:0 4px;margin-left:1px;letter-spacing:.02em}
 .tb-meta > span:first-child{flex-wrap:wrap;row-gap:2px}
 .tb-meta .subj{white-space:nowrap}
+/* Phones: keep the 24h stamp inside the screen (it used to stick out 5-15px and cause sideways scroll). */
+@media (max-width:480px){.stamp-24{right:-4px}}

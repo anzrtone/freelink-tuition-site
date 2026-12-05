@@ -7,9 +7,13 @@ Newest first. One line per change that users or the team would notice. Headings:
 ## 2026-12-05
 
 ### Changed
+- Copy fixes: the login page's Students line now describes school students; How we earn says Studio is paid "Per project" (no packages); the Studio FAQ says videos and designs are yours once the job is paid; Headhunting says "Healthcare or admin" and "sales staff" instead of niche roles.
 - **Headhunting** now sells any role, not just teachers and developers. The example shortlist in the hero has one-row tabs for four general roles (teacher, developer, manager, sales), each with its own test (demo class, coding task, case interview, sales role-play). All examples are Bangladesh-based. "Roles we fill" shows those four families plus a wider list (accountants, support, designers, healthcare admin and more). The brief form's role types and the rest of the copy are role-neutral.
 - **Studio**: the three packages are gone. One "No packages to decode. Just call us." section has a big phone number, Call and WhatsApp buttons and what a quote can include. The page now leads with what most businesses can't do themselves: our creators do the talking on camera (new hero "We get on camera. You get the customers."). Coaching the client's own team is now a small optional extra, not the pitch.
 - **Student accounts** are for school students (13+) who want a tutor. Their account shows the steps and a one-tap WhatsApp message to a parent with their class and subjects already filled in. University students pick Tutor.
+
+### Fixed
+- Match page on phones: the 24-hour stamp no longer pokes past the screen edge and causes sideways scrolling.
 
 ### Added
 - WhatsApp, Facebook and Instagram logos (brand colours, white mark) on every WhatsApp button, the footer's social links and the About contact tile (`assets/img/brand/`). The footer's Contact list has a WhatsApp line and matching icons.
