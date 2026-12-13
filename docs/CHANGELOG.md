@@ -8,6 +8,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 
 - **Tutor form is a standard form** (owner): labelled boxes in three groups (About you; What and where you teach; Your studies) instead of the fill-in-the-blanks sentence. Curriculum is now a dropdown with Other. Same fields sent to Supabase and the Sheet.
 - **Studio and Headhunting briefs are standard forms** (owner), no fill-in-the-blanks. "Send on Messenger" opens Messenger with the brief already typed (`m.me/freelinktuition?text=…`), no copy and paste; "Message on Instagram" just opens the chat (Instagram links can't carry a message). Copy-and-paste stays only on the parents' page.
+- **Fixed:** step descriptions on Headhunting and Studio broke onto three lines around figures like the fee; they read as one sentence again.
 - **Green "active" dot** on the FreeLink picture in the example chat (Looking for a tutor?).
 - **Instagram button** is plain white with a pink icon instead of the gradient; its hover no longer washes out.
 

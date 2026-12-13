@@ -126,7 +126,7 @@ section{padding:var(--s-7) 0}
 .steps li::before{content:counter(s);font-weight:700;color:var(--brand)}
 .steps li b{display:flex;align-items:center}
 .steps li b .i{color:var(--brand);margin-right:8px}
-.steps li span{color:var(--ink-soft);font-size:.95rem;display:block}
+.steps li > div > span{color:var(--ink-soft);font-size:.95rem;display:block}   /* only the description line: spans inside it (e.g. data-fact) stay inline */
 .steps li small{color:var(--ink-faint);font-size:.82rem;white-space:nowrap}
 @media (max-width:560px){.steps li{grid-template-columns:28px 1fr}.steps li small{grid-column:2}}
 
