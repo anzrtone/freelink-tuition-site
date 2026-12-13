@@ -111,5 +111,11 @@
   "I’m a candidate. Do I pay anything?": "আমি প্রার্থী। আমাকে কি কিছু দিতে হবে?",
   "Never. Employers pay us. You apply for free, and we ask before sharing your CV with anyone.": "কখনো না। নিয়োগকর্তারা আমাদের টাকা দেন। আপনি ফ্রিতে আবেদন করেন, আর কারও সঙ্গে সিভি শেয়ার করার আগে আপনাকে জিজ্ঞেস করি।",
   "Nothing is sent from this page. WhatsApp opens with your message, and you choose whether to send it. See our <a>privacy notice</a>.": "এই পাতা থেকে কিছুই পাঠানো হয় না। আপনার মেসেজসহ WhatsApp খুলবে, পাঠাবেন কি না আপনিই ঠিক করবেন। আমাদের <a>গোপনীয়তা নীতি</a> দেখুন।",
-  "{0}Send brief on WhatsApp": "{0}WhatsApp-এ ব্রিফ পাঠান"
+  "{0}Send brief on WhatsApp": "{0}WhatsApp-এ ব্রিফ পাঠান",
+  "Nothing is sent from this page. We copy your message and open Messenger or Instagram; you paste it and choose whether to send it. See our <a>privacy policy</a>.": "এই পাতা থেকে কিছু পাঠানো হয় না। আমরা আপনার মেসেজ কপি করে Messenger বা Instagram খুলে দিই; আপনি পেস্ট করে নিজেই ঠিক করেন পাঠাবেন কি না। আমাদের <a>গোপনীয়তা নীতি</a> দেখুন।",
+  "{0}Send on Messenger": "{0}Messenger-এ পাঠান",
+  "{0}Send on Instagram": "{0}Instagram-এ পাঠান",
+  "No Messenger or Instagram? Call or email. We call back within <span>one working day</span>, and your brief stays confidential.": "Messenger বা Instagram নেই? কল বা ইমেইল করুন। আমরা <span>এক কর্মদিবসের</span> মধ্যে ফোন করি, আর আপনার ব্রিফ গোপন থাকে।",
+  "{0}Message “JOB” on Messenger": "{0}Messenger-এ “JOB” লিখে মেসেজ করুন",
+  "A shortlist usually takes <span>[2–3] weeks</span>. Senior or rare roles can take longer; we agree a timeline when we take your brief and update you on Messenger every week.": "তালিকা তৈরিতে সাধারণত <span>[2–3] সপ্তাহ</span> লাগে। সিনিয়র বা বিরল পদে আরও বেশি লাগতে পারে; ব্রিফ নেওয়ার সময় সময়সীমা ঠিক করি এবং প্রতি সপ্তাহে Messenger-এ আপডেট দিই।"
 }

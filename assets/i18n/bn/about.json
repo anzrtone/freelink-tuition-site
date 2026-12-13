@@ -38,7 +38,7 @@
   "Tutors apply": "টিউটররা আগ্রহ জানান",
   "We post it on the board and tutors tap “I’m interested”.": "আমরা বোর্ডে পোস্ট করি আর টিউটররা “আমি আগ্রহী” চাপেন।",
   "You choose": "আপনি বেছে নেন",
-  "We send you their details and you contact the ones you like. Or let <a>FreeLink Match</a> shortlist for you, from Tk 300.": "আমরা তাঁদের তথ্য পাঠাই, আর যাঁদের পছন্দ হয় আপনি তাঁদের সঙ্গে যোগাযোগ করেন। অথবা <a>FreeLink Match</a>-কে বাছতে দিন, ৳300 থেকে।",
+  "We send you their details and you contact the ones you like. Or let <a>FreeLink Match</a> shortlist for you, from Tk 300.": "আমরা তাঁদের তথ্য পাঠাই, আপনি পছন্দের জনদের সঙ্গে যোগাযোগ করেন। অথবা <a>FreeLink Match</a>-কে বেছে দিতে দিন, ৳300 থেকে শুরু।",
   "How do I reach you?": "কীভাবে যোগাযোগ করব?",
   "{0}WhatsApp or call": "{0}WhatsApp বা কল",
   "{0}Email": "{0}ইমেইল",
@@ -48,5 +48,18 @@
   "Facebook group": "Facebook গ্রুপ",
   "Instagram": "Instagram",
   "{0}Where": "{0}কোথায়",
-  "Dhaka, Bangladesh": "ঢাকা, বাংলাদেশ"
+  "Dhaka, Bangladesh": "ঢাকা, বাংলাদেশ",
+  "University students in Bangladesh. Tuition media often take a large share of a new tutor’s first month, commonly 40–70%. We think tutors should keep what they earn, so FreeLink takes nothing from them.": "বাংলাদেশের ইউনিভার্সিটির শিক্ষার্থীরা। টিউশন মিডিয়া প্রায়ই নতুন টিউটরের প্রথম মাসের বেতনের বড় অংশ নেয়, সাধারণত 40–70%। আমরা মনে করি আয়ের টাকা টিউটরেরই থাকা উচিত, তাই FreeLink তাঁদের কাছ থেকে কিছুই নেয় না।",
+  "{0}Become a tutor": "{0}টিউটর হিসেবে যোগ দিন",
+  "Register once": "একবার নাম লেখান",
+  "What you teach and where. Two minutes, no fee.": "কী পড়ান আর কোথায়। 2 মিনিট, কোনো ফি নেই।",
+  "Apply with the Tuition ID": "টিউশন আইডি দিয়ে আবেদন করুন",
+  "New tuitions go up on our Facebook and Instagram. Message us the ID of the ones that fit.": "নতুন টিউশন আমাদের Facebook ও Instagram-এ পোস্ট হয়। মানানসইগুলোর আইডি দিয়ে আমাদের মেসেজ করুন।",
+  "Register as a tutor": "টিউটর হিসেবে নাম লেখান",
+  "{0}Parents: find a tutor, asking is free": "{0}অভিভাবক: টিউটর খুঁজুন, জিজ্ঞেস করা ফ্রি",
+  "Message us what you need": "কী দরকার, মেসেজ করে জানান",
+  "On Messenger or Instagram. It takes two minutes.": "Messenger বা Instagram-এ। 2 মিনিট লাগে।",
+  "We post it on Facebook and Instagram, without your name or number, and tutors message us.": "আমরা আপনার নাম বা নম্বর ছাড়া Facebook ও Instagram-এ পোস্ট করি, আর টিউটররা আমাদের মেসেজ করেন।",
+  "What to send us": "কী পাঠাবেন",
+  "{0}Message or call": "{0}মেসেজ বা কল করুন"
 }

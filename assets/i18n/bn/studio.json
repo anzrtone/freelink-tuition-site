@@ -109,5 +109,11 @@
   "Will my posts appear on FreeLink Tuition’s page?": "আমার পোস্ট কি FreeLink Tuition-এর পেজে দেখাবে?",
   "Not unless you ask, and then only clearly labelled “Sponsored”. We never share FreeLink Tuition’s guardian or tutor data with Studio clients.": "আপনি না চাইলে না, আর চাইলেও স্পষ্টভাবে “Sponsored” লেখা থাকবে। FreeLink Tuition-এর অভিভাবক বা টিউটরদের তথ্য আমরা কখনো Studio-র ক্লায়েন্টদের দিই না।",
   "Do you run paid Facebook ads?": "পেইড Facebook বিজ্ঞাপন চালান?",
-  "We design the ads and the posts. For now, you keep control of your own ad budget and boost settings.": "আমরা বিজ্ঞাপন আর পোস্ট ডিজাইন করি। আপাতত বিজ্ঞাপনের বাজেট আর বুস্ট সেটিংস আপনার হাতেই থাকে।"
+  "We design the ads and the posts. For now, you keep control of your own ad budget and boost settings.": "আমরা বিজ্ঞাপন আর পোস্ট ডিজাইন করি। আপাতত বিজ্ঞাপনের বাজেট আর বুস্ট সেটিংস আপনার হাতেই থাকে।",
+  "Finished files on Messenger or Google Drive within <span>[7] days</span> of the shoot.": "শুটের <span>[7] দিনের</span> মধ্যে Messenger বা Google Drive-এ তৈরি ফাইল।",
+  "Reels arrive on Messenger or Google Drive. Ask for changes (<span>[2] rounds</span> included), then post them.": "রিল আসে Messenger বা Google Drive-এ। পরিবর্তন চান (<span>[2] বার</span> পর্যন্ত ধরা আছে), তারপর পোস্ট করুন।",
+  "Nothing is sent from this page. We copy your message and open Messenger or Instagram; you paste it and choose whether to send it. See our <a>privacy policy</a>.": "এই পাতা থেকে কিছু পাঠানো হয় না। আমরা আপনার মেসেজ কপি করে Messenger বা Instagram খুলে দিই; আপনি পেস্ট করে নিজেই ঠিক করেন পাঠাবেন কি না। আমাদের <a>গোপনীয়তা নীতি</a> দেখুন।",
+  "{0}Send on Messenger": "{0}Messenger-এ পাঠান",
+  "{0}Send on Instagram": "{0}Instagram-এ পাঠান",
+  "No Messenger or Instagram? Call or email. A person reads every brief and replies within 24 hours.": "Messenger বা Instagram নেই? কল বা ইমেইল করুন। একজন মানুষ প্রতিটি ব্রিফ পড়েন এবং 24 ঘণ্টার মধ্যে উত্তর দেন।"
 }

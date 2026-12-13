@@ -1,0 +1,109 @@
+{
+  "redirects": [
+    {
+      "source": "/posts",
+      "destination": "/join/tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/",
+      "destination": "/join/tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/:rest*",
+      "destination": "/join/tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/join/guardian",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/join/guardian/",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/join/guardian/:rest*",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/match",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/match/",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/match/:rest*",
+      "destination": "/find-a-tutor/",
+      "permanent": false
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/how-it-works/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/how-it-works/:rest*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/account",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/account/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/account/:rest*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/welcome",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/welcome/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/welcome/:rest*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/inbox",
+      "destination": "/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/inbox/",
+      "destination": "/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/inbox/:rest*",
+      "destination": "/admin/",
+      "permanent": false
+    }
+  ]
+}

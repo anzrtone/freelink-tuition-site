@@ -18,7 +18,7 @@ function rollbackSteps(sql) {
   return out.join('\n').split(';').map(s => s.trim()).filter(Boolean);
 }
 
-const db = await freshDb();
+const db = await freshDb({ upTo: '20261213000600' });
 await db.exec(`
   insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000a','a@x.test');
   insert into public.profile_roles (profile_id, role) values ('00000000-0000-0000-0000-00000000000a','admin');
@@ -27,7 +27,8 @@ await db.exec(`
   insert into public.registrations (role, user_email) values ('tutor','t@x.test');
 `);
 
-const files = readdirSync(mig).filter(f => f.endsWith('.sql') && !f.includes('000000_')).sort().reverse();
+// Up to 0600 (the live chain). 0700 (staging only) has no rollback by design: it deletes the board.
+const files = readdirSync(mig).filter(f => f.endsWith('.sql') && !f.includes('000000_') && f.slice(0, 14) <= '20261213000600').sort().reverse();
 for (const f of files) {
   const steps = rollbackSteps(readFileSync(join(mig, f), 'utf8'));
   for (const s of steps) {

@@ -12,7 +12,7 @@
 //   - Text that scripts build with names or numbers uses wildcards {a}, {b}… in the key and value.
 //   - Anything not in a dictionary stays in English (so new copy never breaks the page).
 //     On localhost, missing strings are collected in window.__i18nMissing (see docs/05-runbooks/translating.md).
-//   - Values that get SENT (form option values, checkbox values, WhatsApp message labels) stay English,
+//   - Values that get SENT (form option values, checkbox values, Messenger message labels) stay English,
 //     so the team still receives English.
 
 const html = document.documentElement;

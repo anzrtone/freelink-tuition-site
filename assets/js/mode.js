@@ -1,7 +1,7 @@
 // Mock vs live.
 //   Live everywhere except: localhost (development: never send test data to the live project), or
 //   ?mock=1 in the URL (the "demo data" preview, opened from the admin dashboard; owner 2026-12-08).
-//   The Vercel site (*.vercel.app) is LIVE since 2026-12-08: real board, real forms, real accounts.
+//   The Vercel site (*.vercel.app) is LIVE since 2026-12-08: real forms and team logins (staging database).
 //   In mock mode nothing is sent to Supabase or the Apps Script; reads come from
 //   assets/data/mock-posts.json and submits are logged to the console. ?mock=1 needs no password:
 //   it only ever shows fake data kept in that browser, so it can't reach anything real.

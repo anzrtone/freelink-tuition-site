@@ -5,7 +5,7 @@
 <script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Become a Tutor — FreeLink Tuition</title>
-<meta name="description" content="Register as a tutor with FreeLink Tuition. List what you teach and where. Keep every taka you earn from your students.">
+<meta name="description" content="Register as a tutor with FreeLink Tuition: what you teach and where. We get in touch when a tuition fits. No media fee, no commission: you keep every taka.">
 <link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
@@ -18,10 +18,11 @@
 
 <main id="main">
   <section class="ask">
-    <div class="wrap join-one">
-      <div class="seg" role="group" aria-label="Who are you?"><a href="/"><span data-i="home"></span>I need a tutor</a><a class="on" href="/join/tutor/" aria-current="page"><span data-i="cap"></span>I want to teach</a></div>
+    <div class="wrap join-layout">
+     <div>
+      <p class="kick">For tutors</p>
       <h1 class="q">What do you teach, and where?</h1>
-      <p class="lede">Fill in the blanks. We’ll text you when a post fits. You keep every taka you earn.</p>
+      <p class="lede">Register once. We get in touch when a tuition fits you. No media fee and no commission: you keep every taka you earn.</p>
 
       <form class="join-form" data-role="tutor">
         <input type="hidden" name="form" value="tutor">
@@ -29,6 +30,7 @@
         <!-- No NID or exact address here (ADR-0010). FreeLink checks a tutor's ID only after a match is confirmed. -->
         <p class="sentence">My name is
           <label class="blank"><span data-i="user"></span><span class="sr-only">Your name</span><input id="t-name" name="Name" placeholder="your name" size="10" autocomplete="name" required></label>
+          (<label class="blank"><span class="sr-only">Gender</span><select data-db="gender"><option value="">gender?</option><option value="Female">female</option><option value="Male">male</option></select></label>)
           and my number is
           <label class="blank"><span data-i="phone"></span><span class="sr-only">Phone number</span><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" size="11" autocomplete="tel" required></label>.
           I can teach
@@ -51,9 +53,24 @@
         </div>
         <!-- Age gate (owner 2026-12-05). Unnamed, so the Apps Script payload is unchanged. -->
         <label class="consent age-ok"><input type="checkbox" required data-name="the 13+ box"> I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</label>
-        <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. Read our <a href="/policies/privacy/">privacy notice</a>.</p>
-        <div class="go"><button class="btn btn-primary" type="submit">Register as a tutor</button><small>Or skip this and just tap “I’m interested” on a <a href="/posts/">post</a>.</small></div>
+        <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. Read our <a href="/policies/privacy/">privacy policy</a>.</p>
+        <div class="go"><button class="btn btn-primary" type="submit">Register as a tutor</button></div>
       </form>
+     </div>
+      <aside class="tutor-how" aria-labelledby="howT">
+        <h2 id="howT">How it works for tutors</h2>
+        <ol class="steps">
+          <li><div><b>Register here, once</b><span>Two minutes. No fee and no documents now.</span></div></li>
+          <li><div><b>See new tuitions</b><span>We post them every day on Facebook and Instagram, each with a Tuition ID like FLT-054.</span></div></li>
+          <li><div><b>Message us the Tuition ID</b><span>On Messenger or Instagram. We also call registered tutors when a tuition fits.</span></div></li>
+          <li><div><b>Meet the parent, keep your pay</b><span>Agree the fee and days directly. FreeLink never takes a share, now or later.</span></div></li>
+        </ol>
+        <div class="follow-row">
+          <a class="btn btn-sm" href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener"><span data-i="fb"></span>Facebook</a>
+          <a class="btn btn-sm" href="https://www.facebook.com/groups/580300287838586" target="_blank" rel="noopener"><span data-i="fb"></span>Group</a>
+          <a class="btn btn-sm" href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener"><span data-i="ig"></span>Instagram</a>
+        </div>
+      </aside>
     </div>
   </section>
 </main>

@@ -50,6 +50,7 @@ const SYMBOLS = `
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path fill="currentColor" stroke="none" d="M9.3 7.6c.2-.2.4-.3.7-.3h.5c.2 0 .4.1.5.3l.7 1.7c.1.2 0 .5-.1.6l-.5.6c-.1.2-.2.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.2.1.3.3.3.5v.5c0 .3-.1.5-.3.7-.5.5-1.2.7-1.9.6-2.8-.6-5-2.8-5.6-5.6-.1-.7.1-1.4.6-1.9z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.2 0 2.5 1.2 4.7 3 6.2v3.2l3-1.7c.9.3 1.8.4 2.8.4 4.9 0 8.8-3.6 8.8-8.1S16.9 3.2 12 3.2z"/><path d="M7.5 13.6l3-3.2 2 2 3.9-2.1-3 3.2-2-2z" fill="currentColor"/></symbol>
 <symbol id="i-fb" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M15.5 8h-1.6A2 2 0 0 0 12 10v10.5M9.5 13h5.5"/></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>

@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreeLink Tuition — Tutor matching in Bangladesh. Tutors pay nothing.</title>
-<meta name="description" content="FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. Tutors pay no media fee and no commission. Guardians post for free.">
+<title>FreeLink Tuition — Tutors in Bangladesh. Tutors pay nothing.</title>
+<meta name="description" content="Looking for a tutor? Message FreeLink Tuition on Messenger or Instagram. Want to teach? Register once. Tutors pay no media fee and no commission.">
 <link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/parents.css">
 <link rel="stylesheet" href="/assets/css/pages/home.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -17,71 +18,70 @@
 
 <site-header current="home"></site-header>
 
+<!-- Social first (owner 2026-12-13, ADR-0016): no tuition posts on the website. Parents message us on
+     Messenger or Instagram; tuitions are posted on Facebook and Instagram; tutors register here. -->
 <main id="main">
-
-<!-- Parent mode (owner 2026-12-05): a parent's home is the request itself, not the tutors' job board.
-     The board and the tutor numbers live on /posts/ ("I want to teach"). -->
-<section class="ask" id="join">
+<section class="ask">
   <div class="wrap">
-    <div class="seg" role="group" aria-label="Who are you?"><a class="on" href="/" aria-current="page"><span data-i="home"></span>I need a tutor</a><a href="/posts/"><span data-i="cap"></span>I want to teach</a></div>
-    <h1 class="q">Find a tutor for your child.</h1>
-    <p class="lede">Fill in the blanks. Tutors who teach that subject near you get in touch, and you choose who to meet. It’s free.</p>
-    <form class="ask-form" action="/join/guardian/" method="get" novalidate>
-      <p class="sentence">My child is in
-        <label class="blank"><span data-i="school"></span><span class="sr-only">Class</span><select name="Grade" required><option value="">which class?</option><option>Play group</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC candidate</option><option>HSC 1st year</option><option>HSC 2nd year</option><option>O Level</option><option>AS Level</option><option>A2 Level</option><option>Admission prep</option></select></label>,
-        studying
-        <label class="blank"><span class="sr-only">Curriculum</span><select name="Curriculum"><option value="">which medium?</option><option>Bangla medium</option><option>English medium</option><option>English version</option><option>Madrasah</option><option>Other</option></select></label>,
-        and needs help with
-        <label class="blank"><span data-i="book"></span><span class="sr-only">Subjects</span><input name="Subjects needed" placeholder="which subjects?" size="12" required></label>
-        in
-        <label class="blank"><span data-i="pin"></span><span class="sr-only">Area</span><input name="Area" placeholder="which area?" size="10" required></label>,
-        <label class="blank"><span data-i="cal"></span><span class="sr-only">Days per week</span><select name="Days per week" required><option value="">how many?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
-        days a week. We can pay up to
-        <label class="blank"><span class="sr-only">Budget per month</span><input name="Budget" placeholder="how much?" size="8"></label>
-        a month.</p>
-      <p class="form-error" id="askErr" role="alert" hidden></p>
-      <div class="go"><button class="btn btn-primary" type="submit">Next: your name and number</button></div>
-      <ul class="ask-facts">
-        <li><span data-i="check"></span>Free to post. You pay the tutor directly.</li>
-        <li><span data-i="check"></span>Your name and number are never shown on the board.</li>
-        <li><span data-i="check"></span>A person at FreeLink reads every request, usually the same day.</li>
-      </ul>
-    </form>
+    <h1 class="q">Find a tutor, or find tuitions.</h1>
+    <p class="lede">FreeLink connects parents with student tutors across Bangladesh. Tutors keep their whole salary: no media fee, no commission.</p>
+    <ul class="doors">
+      <li>
+        <h2><span data-i="home"></span>Looking for a tutor?</h2>
+        <p>Message us on Messenger or Instagram with your child’s class, subjects and area. A person at FreeLink replies and finds tutors who fit. It’s free to ask.</p>
+        <div class="social-go">
+          <a class="btn btn-msg" href="https://m.me/freelinktuition" target="_blank" rel="noopener" data-social="messenger"><span data-i="msg"></span>Messenger</a>
+          <a class="btn btn-ig" href="https://ig.me/m/freelinktuition" target="_blank" rel="noopener" data-social="instagram"><span data-i="ig"></span>Instagram</a>
+        </div>
+        <p class="more"><a href="/find-a-tutor/">What to send us, and what happens next</a></p>
+      </li>
+      <li>
+        <h2><span data-i="cap"></span>Want to teach?</h2>
+        <p>Register once with what you teach and where. We get in touch when a tuition fits you, and you keep every taka you earn.</p>
+        <div class="social-go"><a class="btn btn-primary" href="/join/tutor/"><span data-i="pen"></span>Register as a tutor</a></div>
+        <p class="more">New tuitions are posted every day on our <a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener">Instagram</a>.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="sec" id="how">
   <div class="wrap">
-    <h2>What happens after you post?</h2>
+    <h2>How does FreeLink work?</h2>
     <ol class="steps">
-      <li><div><b><span data-i="pen"></span>We check your request</b><span>A person at FreeLink reads it and puts it on the board without your name or number.</span></div><small>Same day</small></li>
-      <li><div><b><span data-i="board"></span>Tutors who fit say they’re interested</b><span>Tutors who teach that subject in your area tap “I’m interested”. We send you their details.</span></div><small>Usually 1–2 days</small></li>
-      <li><div><b><span data-i="phone"></span>You call and choose</b><span>Talk to the ones you like and meet them first. Agree the fee and days directly with the tutor. <a href="/safety/">How to meet a tutor safely</a></span></div><small>You decide</small></li>
+      <li><div><b><span data-i="chat"></span>A parent messages us</b><span>On Messenger or Instagram: class, subjects, area, days a week and salary.</span></div><small>2 minutes</small></li>
+      <li><div><b><span data-i="board"></span>We post it with a Tuition ID</b><span>On our Facebook and Instagram, for example FLT-054. Never the parent’s name or number.</span></div><small>Same day</small></li>
+      <li><div><b><span data-i="users"></span>Tutors apply, we send the best fits</b><span>Tutors message us the Tuition ID. We send the parent the ones who fit.</span></div><small>Usually 1–2 days</small></li>
+      <li><div><b><span data-i="phone"></span>The parent meets and chooses</b><span>Fee and days are agreed directly. The parent pays the tutor, and FreeLink takes nothing from it. <a href="/safety/">Meeting a tutor safely</a></span></div><small>They decide</small></li>
     </ol>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <h2>What does it cost you?</h2>
+    <h2>What does it cost?</h2>
     <div class="answers">
-      <div><b><span data-i="home"></span>Posting a request</b><p>Free. You pay your tutor directly, the fee you agree with them. FreeLink takes nothing from it.</p></div>
-      <div><b><span data-i="cap"></span>Why tutors don’t charge more</b><p>Tutors don’t pay FreeLink a media fee either, so there’s no commission for them to make back from you.</p></div>
-      <div><b><span data-i="target"></span>If you’d rather not choose yourself</b><p>FreeLink Match is optional: a person phones tutors, sees their ID and sends you 3 that fit, within 24 hours, for a one-time Tk 300–500. <a href="/match/">How Match works</a></p></div>
+      <div><b><span data-i="home"></span>Parents</b><p>Free to ask. You pay your tutor directly. If you’d rather we pick for you, <a href="/find-a-tutor/#match">FreeLink Match</a> sends 3 phoned and ID-checked tutors in 24 hours for a one-time Tk 300–500.</p></div>
+      <div><b><span data-i="cap"></span>Tutors</b><p>Nothing, ever. No media fee and no share of your salary.</p></div>
+      <div><b><span data-i="brief"></span>Businesses</b><p>FreeLink Studio and Headhunting are paid services. <a href="/business/">For businesses</a> · <a href="/about/how-we-earn/">How we earn</a></p></div>
     </div>
   </div>
 </section>
 
-<section class="sec">
+<section class="band">
   <div class="wrap">
-    <p class="note">Questions? <a href="https://wa.me/8801963774455">WhatsApp a person at FreeLink</a> or call 01963774455. Are you a tutor? <a href="/posts/">See open tuitions</a>.</p>
+    <h2>Follow FreeLink for new tuitions</h2>
+    <div class="follow-row">
+      <a class="btn" href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener"><span data-i="fb"></span>Facebook page</a>
+      <a class="btn" href="https://www.facebook.com/groups/580300287838586" target="_blank" rel="noopener"><span data-i="fb"></span>Facebook group</a>
+      <a class="btn" href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener"><span data-i="ig"></span>Instagram</a>
+    </div>
   </div>
 </section>
-
 </main>
 
 <site-footer></site-footer>
 
-<script type="module" src="/assets/js/pages/home.js"></script>
+<script type="module" src="/assets/js/pages/plain.js"></script>
 </body>
 </html>

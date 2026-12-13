@@ -1,7 +1,9 @@
 // Row-level security and RPC behaviour, run as anon / each kind of user / admin.
 // Run: npm run test:db   (needs: npm install --no-save @electric-sql/pglite)
 import { freshDb } from './lib.mjs';
-const db = await freshDb({ log: true });
+// The old live chain (board and public accounts), up to 0600. 0700 (staging only, ADR-0016)
+// removes all of this; it has its own tests in tutors.test.mjs.
+const db = await freshDb({ log: true, upTo: '20261213000600' });
 
 const U = {
   admin:    '00000000-0000-0000-0000-00000000000a',

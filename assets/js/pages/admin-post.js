@@ -1,13 +1,12 @@
-// "Post once" generator. Client-side only: it draws the Instagram card and writes the captions.
-// It NEVER writes to Supabase. In mock mode it can also add the listing to the local mock board.
-// TODO(owner): needs authentication (Supabase Auth + row-level security) before it ever publishes to the live board.
+// Post card maker (team). Client-side only: it draws the Instagram card and writes the Instagram and
+// Facebook captions. It never writes to Supabase (ADR-0016: tuitions live on Facebook and Instagram only).
+// The next Tuition ID is remembered in this browser as a suggestion; the team's own list is the source of truth.
 import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
-import { isMock } from '../mode.js';
 import { $, $$, esc } from '../lib/format.js';
 import { toast } from '../lib/toast.js';
-import * as mock from '../lib/mock-store.js';
+import { nextCode, takeCode } from '../lib/mock-store.js';
 import { drawCard, downloadCard } from '../board/card-canvas.js';
 import { captionIG, captionFB } from '../board/captions.js';
 
@@ -25,15 +24,8 @@ function copyText(t) {
   } catch (e) { fallback(); }
 }
 
-async function setup() {
-  if (isMock) {
-    $('#pSubmit').textContent = 'Generate and add to mock board';
-    $('#lede').textContent = 'Type a guardian’s request once. In mock mode it is also added to the mock board, and you get the Instagram card and both captions.';
-    $('#pCode').value = await mock.nextCode();
-    const posts = await mock.listPosts();
-    const areas = Array.from(new Set(posts.map((p) => p.area).filter(Boolean))).sort();
-    $('#areaList').innerHTML = areas.map((a) => `<option value="${esc(a)}">`).join('');
-  }
+function setup() {
+  if (!$('#pCode').value) $('#pCode').value = nextCode();
 }
 
 $('#postForm').addEventListener('submit', async (e) => {
@@ -54,19 +46,9 @@ $('#postForm').addEventListener('submit', async (e) => {
     days: +$('#pDays').value, fee, gender: $('#pGender').value, mode: $('#pMode').value, notes: $('#pNote').value.trim(),
   };
 
-  let published = false;
-  if (isMock) {
-    await mock.addPost({
-      code, subject: subjects.join(', '), grade: l.grade, curriculum: l.curriculum, budget: 'Tk ' + fee.toLocaleString('en-IN') + ' / month',
-      notes: l.notes || null, area, days_per_week: l.days, fee_tk: fee, tutor_gender: l.gender, mode: l.mode,
-    });
-    published = true;
-  }
-
+  takeCode(code);
   $('#outEmpty').hidden = true; $('#outs').hidden = false;
-  $('#doneMsg').innerHTML = published
-    ? `<span>✓</span><span><b>${esc(code)}</b> added to the mock board. Card and captions are ready below.</span>`
-    : `<span>✓</span><span>Card and captions for <b>${esc(code)}</b> are ready below. Nothing was saved or published.</span>`;
+  $('#doneMsg').innerHTML = `<span>✓</span><span>Card and captions for <b>${esc(code)}</b> are ready below. Nothing was saved or published.</span>`;
   await drawCard($('#card'), l);
   $('#capIG').textContent = captionIG(l);
   $('#capFB').textContent = captionFB(l);
@@ -74,7 +56,7 @@ $('#postForm').addEventListener('submit', async (e) => {
     try { downloadCard($('#card'), code); toast('Card downloaded'); } catch (x) { toast('Long-press the card to save it'); }
   };
   e.target.reset(); $('#pDays').value = '3';
-  if (isMock) $('#pCode').value = await mock.nextCode();
+  $('#pCode').value = nextCode();
 });
 
 document.addEventListener('click', (e) => {

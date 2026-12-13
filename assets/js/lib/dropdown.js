@@ -1,5 +1,5 @@
 // FreeLink's own dropdown (ADR-0014). It sits on top of a real <select>, which stays in the page,
-// hidden, as the one source of truth: forms, FormData, the WhatsApp brief, URL prefill and the board
+// hidden, as the one source of truth: forms, FormData, the Messenger brief and URL prefill
 // filters keep reading and setting select.value exactly as before.
 //   Button: aria-haspopup="listbox"; Enter, Space, Alt+Down, Up or Down open it.
 //   List: role="listbox" with aria-activedescendant; arrows, Home/End, PageUp/PageDown, typing a

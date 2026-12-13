@@ -54,5 +54,15 @@
   "That login link has expired or was already used. Enter your email to get a new one.": "লগইন লিংকটির মেয়াদ শেষ বা আগেই ব্যবহার হয়েছে। নতুন লিংক পেতে আপনার ইমেইল দিন।",
   "FreeLink accounts are for people aged 13 or older. By continuing you agree to our <a>terms</a> and <a>privacy policy</a>.": "FreeLink অ্যাকাউন্ট 13 বা তার বেশি বয়সীদের জন্য। চালিয়ে গেলে আপনি আমাদের <a>শর্তাবলি</a> ও <a>গোপনীয়তা নীতিতে</a> রাজি হচ্ছেন।",
   "We sent an email to": "এই ঠিকানায় একটি ইমেইল পাঠিয়েছি:",
-  ". Open it on this phone or computer and tap the link to log in. If the email shows a 6-digit code instead, type it below.": "। এই ফোন বা কম্পিউটারেই ইমেইলটি খুলে লিংকে চাপুন, লগইন হয়ে যাবে। ইমেইলে 6 সংখ্যার কোড থাকলে নিচে লিখুন।"
+  ". Open it on this phone or computer and tap the link to log in. If the email shows a 6-digit code instead, type it below.": "। এই ফোন বা কম্পিউটারেই ইমেইলটি খুলে লিংকে চাপুন, লগইন হয়ে যাবে। ইমেইলে 6 সংখ্যার কোড থাকলে নিচে লিখুন।",
+  "Team login — FreeLink Tuition": "টিমের লগইন — FreeLink Tuition",
+  "FreeLink team": "FreeLink টিম",
+  "Team login": "টিমের লগইন",
+  "This login is only for the FreeLink team, to open the admin dashboard. No password: we email you a login link.": "এই লগইন শুধু FreeLink টিমের জন্য, অ্যাডমিন ড্যাশবোর্ড খুলতে। কোনো পাসওয়ার্ড নেই: ইমেইলে লগইন লিংক পাঠাই।",
+  "Not on the team?": "টিমে নেই?",
+  "You don’t need an account. <a>Looking for a tutor?</a> Message us on Messenger or Instagram. <a>Want to teach?</a> Register on the tutor form.": "আপনার অ্যাকাউন্ট লাগবে না। <a>টিউটর খুঁজছেন?</a> Messenger বা Instagram-এ মেসেজ করুন। <a>পড়াতে চান?</a> টিউটর ফর্মে নাম লেখান।",
+  "Team logins are switched off.": "টিমের লগইন এখন বন্ধ।",
+  "{0}Log in": "{0}লগইন",
+  "Use the email the team added as an admin.": "যে ইমেইলটি টিম অ্যাডমিন হিসেবে যোগ করেছে, সেটি দিন।",
+  "Team only. Every admin action is logged. <a>Privacy policy</a>.": "শুধু টিমের জন্য। অ্যাডমিনের প্রতিটি কাজের রেকর্ড থাকে। <a>গোপনীয়তা নীতি</a>।"
 }

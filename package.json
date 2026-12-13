@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "start": "node scripts/dev-server.mjs",
-    "test:db": "node supabase/tests/rls.test.mjs && node supabase/tests/rollback.test.mjs"
+    "test:db": "node supabase/tests/rls.test.mjs && node supabase/tests/rollback.test.mjs && node supabase/tests/tutors.test.mjs"
   },
   "engines": {
     "node": ">=18"

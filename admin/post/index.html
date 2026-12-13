@@ -5,7 +5,7 @@
 <script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Post once (team) — FreeLink Tuition</title>
+<title>Post card maker (team) — FreeLink Tuition</title>
 <link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
@@ -19,10 +19,8 @@
 
 <main id="main" class="admin-page">
   <div class="wrap">
-    <!-- TODO(owner): this page needs real authentication (e.g. Supabase Auth + row-level security) before it
-         ever writes to Supabase. Today it is client-side only: it never writes to any database, and it is not
-         linked from the site navigation. -->
-    <div class="teamnote">Team view · client-side only, no database writes. Needs a login before it ever publishes.</div>
+    <!-- Client-side only (ADR-0016): it never writes to any database. Linked from the admin dashboard. -->
+    <div class="teamnote">Team tool · nothing is saved or published from this page</div>
     <div class="eyebrow">Post once</div>
     <h1>One form. <span class="hand">three outputs.</span></h1>
     <p class="lede" id="lede">Type a guardian’s request once and get the Instagram card and both captions, ready to post.</p>

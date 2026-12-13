@@ -2,21 +2,18 @@
 import { isMock, mockViaUrl, withMode, liveHref } from '../mode.js';
 import { IS_STAGING } from '../config.js';
 import { MOCK_STORAGE_KEY } from '../lib/mock-store.js';
-import { accountsEnabled, getSession, isAdmin, loginUrl, signOut, mockActAs, mockPeople } from '../lib/accounts.js';
+import { accountsEnabled, getSession, isAdmin, signOut, mockActAs, mockPeople } from '../lib/accounts.js';
 import { MOCK_AUTH_KEY } from '../lib/accounts-mock.js';
 import { icon, initIcons } from '../lib/icons.js';
 import { initDropdowns } from '../lib/dropdown.js';
-import { homeFor, sideOf, rememberSide } from '../lib/side.js';
 import { lang, setLang } from '../lib/i18n.js';
 import '../lib/page-guard.js';   // friendly errors everywhere, never a raw one
 
-// Plain links (ADR-0014), led by what a parent needs (guardian walk-through, 2026-12-05):
-// how it works, the board, Match, safety. Studio and Headhunting sit under "For businesses".
-// Join lives on the home page and in "Post a tuition"; Contact is the footer.
+// Plain links (ADR-0014). Since 2026-12-13 (ADR-0016) there is no board on the site: parents message
+// FreeLink on Messenger or Instagram ("Find a tutor"), tutors register here (the blue button).
+// Studio and Headhunting sit under "For businesses". Contact is the footer.
 const LINKS = [
-  ['How it works', '/how-it-works/', 'how'],
-  ['Posts', '/posts/', 'posts'],
-  ['Match', '/match/', 'match'],
+  ['Find a tutor', '/find-a-tutor/', 'find'],
   ['Safety', '/safety/', 'safety'],
 ];
 const BIZ = [
@@ -43,9 +40,9 @@ class SiteHeader extends HTMLElement {
       ${!isMock && IS_STAGING ? `<div class="mock-bar notranslate" translate="no"><div class="wrap"><span><b>Staging</b> · a test copy of the database · forms are not sent to the Google Sheet</span></div></div>` : ''}
       <header class="site-header">
         <div class="navrow">
-          <a class="brand" href="${withMode(homeFor(null))}"><span class="brand-logo"><img src="/assets/img/freelink-logo.png" alt="FreeLink Tuition" width="1027" height="577"></span></a>
+          <a class="brand" href="${withMode('/')}"><span class="brand-logo"><img src="/assets/img/freelink-logo.png" alt="FreeLink Tuition" width="1027" height="577"></span></a>
           <nav class="pages" id="site-nav" aria-label="Main">${links}</nav>
-          <a class="navcta" href="${withMode('/join/guardian/')}"${current === 'post' ? ' aria-current="page"' : ''}>${icon('pen')}<span class="cta-full">Post a tuition</span><span class="cta-short">Post</span></a>
+          <a class="navcta" href="${withMode('/join/tutor/')}"${current === 'join' ? ' aria-current="page"' : ''}>${icon('cap')}<span class="cta-full">Become a tutor</span><span class="cta-short">Teach</span></a>
           <button class="lang-btn" type="button" data-lang-switch translate="no" lang="${lang === 'bn' ? 'en' : 'bn'}" aria-label="${lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}" title="${lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}">${lang === 'bn' ? 'EN' : 'বাংলা'}</button>
           ${accountsEnabled ? '<div class="acct" data-acct></div>' : ''}
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">${icon('grid')}<span>Menu</span></button>
@@ -75,17 +72,6 @@ class SiteHeader extends HTMLElement {
       try { localStorage.removeItem(MOCK_STORAGE_KEY); localStorage.removeItem(MOCK_AUTH_KEY); } catch (e) { /* ignore */ }
       location.reload();
     });
-    // "I need a tutor / I want to teach": remember the tap so a guest lands on that side next time.
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('.seg a[href]');
-      if (!a) return;
-      const path = new URL(a.href, location.origin).pathname;
-      rememberSide(path === '/posts/' || path === '/join/tutor/' ? 'tutor' : 'parent');
-    });
-    if (accountsEnabled) getSession().then((s) => {
-      if (s) this.querySelector('.brand').href = withMode(homeFor(s));
-      this.welcome(s);
-    }).catch(() => {});
     if (accountsEnabled) {
       this.renderAccount();
       window.addEventListener('freelink:auth', () => this.renderAccount());
@@ -93,40 +79,11 @@ class SiteHeader extends HTMLElement {
     if (isMock) this.fillActAs();
   }
 
-  /** After the welcome steps (?welcome=1): one line on top of their page saying what to do here. */
-  welcome(s) {
-    const q = new URLSearchParams(location.search);
-    if (!s || q.get('welcome') !== '1' || location.pathname.startsWith('/account/')) return;
-    const first = esc((s.profile.display_name || '').split(' ')[0]);
-    const what = {
-      parent: s.profile.primary_audience === 'student'
-        ? 'Fill this in with a parent to find a tutor. It’s free.'
-        : 'Fill in the blanks below to post your first request. It’s free.',
-      tutor: 'These are the open tuitions. Tap “I’m interested” on any that fit you.',
-      business: 'Pick what you need below. Your first message is free.',
-    }[sideOf(s)];
-    if (!what) return;
-    const main = document.getElementById('main');
-    if (!main) return;
-    const p = document.createElement('div');
-    p.className = 'welcome-note';
-    p.setAttribute('role', 'status');
-    p.innerHTML = `<div class="wrap"><b>You’re all set${first ? ', ' + first : ''}.</b> ${what}</div>`;
-    main.prepend(p);
-    q.delete('welcome');
-    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-  }
-
   async fillActAs() {
     const sel = this.querySelector('[data-actas]');
     if (!sel) return;
     const [people, s] = await Promise.all([mockPeople(), getSession()]);
-    const label = (p) => {
-      const what = p.roles.includes('admin') ? 'Admin' : p.primary_audience
-        ? p.primary_audience[0].toUpperCase() + p.primary_audience.slice(1) + (p.age_band === '13-17' ? ' (13–17)' : '')
-        : 'Not onboarded';
-      return what + ' · ' + p.display_name + (p.status === 'suspended' ? ' (suspended)' : '');
-    };
+    const label = (p) => (p.roles.includes('admin') ? 'Admin' : 'Not on the team') + ' · ' + p.display_name + (p.status === 'suspended' ? ' (suspended)' : '');
     sel.innerHTML = '<option value="">Guest</option>' + people.map((p) => `<option value="${p.id}">${esc(label(p))}</option>`).join('');
     sel.value = s ? s.user.id : '';
     sel.addEventListener('change', async () => { await mockActAs(sel.value || null); location.reload(); });
@@ -136,16 +93,13 @@ class SiteHeader extends HTMLElement {
     const box = this.querySelector('[data-acct]');
     if (!box) return;
     const s = await getSession();
-    if (!s) {
-      box.innerHTML = `<a class="acct-login" href="${loginUrl()}" aria-label="Log in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg><span>Log in</span></a>`;
-      return;
-    }
+    // Only the team logs in (ADR-0016): guests see no Log in button; the footer has a small "Team login".
+    if (!s) { box.innerHTML = ''; return; }
     const name = s.profile.display_name || s.user.email;
     box.innerHTML = `
       <button class="acct-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Account menu for ${esc(name)}"><span class="notranslate">${esc((name.trim()[0] || '?').toUpperCase())}</span></button>
       <div class="acct-menu" hidden>
         <p class="acct-who notranslate"><b>${esc(name)}</b><span>${esc(s.user.email)}</span></p>
-        <a href="${withMode('/account/')}">My account</a>
         ${isAdmin(s) ? `<a href="${withMode('/admin/')}">Admin dashboard</a>` : ''}
         <button type="button" data-signout>Log out</button>
       </div>`;

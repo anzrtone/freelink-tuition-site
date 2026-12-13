@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/js/lang-boot.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looking for a tutor? Message us — FreeLink Tuition</title>
+<meta name="description" content="Message FreeLink Tuition on Messenger or Instagram with your child's class, subjects and area. A person replies, usually the same day, and finds tutors who fit. Free to ask.">
+<link rel="icon" href="/assets/img/freelink-logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/info.css">
+<link rel="stylesheet" href="/assets/css/pages/parents.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- For parents (owner 2026-12-13, ADR-0016). Replaces /match/, /how-it-works/ and /join/guardian/:
+     nothing is posted from the website. The builder below only writes a message; the parent sends it
+     on Messenger or Instagram themselves. -->
+<site-header current="find"></site-header>
+
+<main id="main">
+  <section class="ask">
+    <div class="wrap ask-side">
+      <div>
+        <p class="kick">For parents and students</p>
+        <h1 class="q">Looking for a tutor? Message us.</h1>
+        <p class="lede">Send your child’s class, subjects and area on Messenger or Instagram. A person at FreeLink replies, usually the same day, and finds tutors who fit. It’s free to ask.</p>
+        <div class="social-go">
+          <a class="btn btn-msg" href="https://m.me/freelinktuition" target="_blank" rel="noopener" data-send="messenger"><span data-i="msg"></span>Message on Messenger</a>
+          <a class="btn btn-ig" href="https://ig.me/m/freelinktuition" target="_blank" rel="noopener" data-send="instagram"><span data-i="ig"></span>Message on Instagram</a>
+        </div>
+        <p class="note"><span data-i="check"></span><span>No account and no form. Not sure what to write? <a href="#write">Fill in the blanks below</a> and we’ll write the message for you.</span></p>
+      </div>
+      <div class="phone" aria-label="Example chat with FreeLink">
+        <div class="bar"><img src="/assets/img/freelink-logo.png" alt="" width="34" height="34"><span><b>FreeLink Tuition</b><small>Usually replies the same day</small></span></div>
+        <div class="msgs">
+          <p class="ex">Example</p>
+          <p class="bub me notranslate">Hi FreeLink, I need a tutor.
+Class: O Level (English medium)
+Subjects: Chemistry, Physics
+Area: Shahjadpur
+Days a week: 3
+Salary: Tk 10,000 a month</p>
+          <p class="bub us">Thanks! Your Tuition ID is <b class="notranslate">FLT-054</b>. We’ll post it today and send you tutors who fit.</p>
+          <p class="bub us">Here are 3 tutors who applied, with their university and subjects. Call any of them to meet first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="write">
+    <div class="wrap">
+      <h2>What should I send?</h2>
+      <p class="sub">Fill in the blanks. We write the message, copy it, and open Messenger or Instagram. Paste it there and press Send. Nothing is saved or sent by this website.</p>
+      <form class="builder" id="builder" novalidate autocomplete="off">
+        <p class="sentence">My child is in
+          <label class="blank"><span data-i="school"></span><span class="sr-only">Class</span><select name="Grade"><option value="">which class?</option><option>Play group</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC candidate</option><option>HSC 1st year</option><option>HSC 2nd year</option><option>O Level</option><option>AS Level</option><option>A2 Level</option><option>Admission prep</option><option>Other</option></select></label>,
+          studying
+          <label class="blank"><span class="sr-only">Medium</span><select name="Curriculum"><option value="">which medium?</option><option>Bangla medium</option><option>English medium</option><option>English version</option><option>Madrasah</option><option>Other</option></select></label>,
+          and needs help with
+          <label class="blank"><span data-i="book"></span><span class="sr-only">Subjects</span><input name="Subjects" placeholder="which subjects?" size="12"></label>
+          in
+          <label class="blank"><span data-i="pin"></span><span class="sr-only">Area</span><input name="Area" placeholder="which area?" size="10"></label>,
+          <label class="blank"><span data-i="cal"></span><span class="sr-only">Days a week</span><select name="Days a week"><option value="">how many?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          days a week. We can pay up to
+          <label class="blank"><span class="sr-only">Salary per month</span><input name="Salary" placeholder="how much?" size="8"></label>
+          a month. We’d like
+          <label class="blank"><span class="sr-only">Tutor</span><select name="Tutor"><option value="">any tutor</option><option value="Female">a female tutor</option><option value="Male">a male tutor</option></select></label>.</p>
+        <div class="preview" aria-live="polite"><p class="k"><span>Your message</span><button class="linkbtn" type="button" data-copy>Copy</button></p><pre id="msgText" class="notranslate"></pre></div>
+        <div class="social-go">
+          <button class="btn btn-msg" type="button" data-send="messenger"><span data-i="msg"></span>Copy and open Messenger</button>
+          <button class="btn btn-ig" type="button" data-send="instagram"><span data-i="ig"></span>Copy and open Instagram</button>
+        </div>
+        <div class="social-status" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What happens after you message us?</h2>
+      <div class="steps-ex">
+        <ol class="steps">
+          <li><div><b><span data-i="chat"></span>We reply with a Tuition ID</b><span>A person reads your message and asks anything missing. Your request gets an ID like FLT-054.</span></div><small>Same day</small></li>
+          <li><div><b><span data-i="board"></span>We post it on Facebook and Instagram</b><span>Class, subjects, area and salary only. Never your name, number or address.</span></div><small>Same day</small></li>
+          <li><div><b><span data-i="users"></span>We send you tutors who fit</b><span>Tutors message us the Tuition ID. We send you their university, subjects and number.</span></div><small>Usually 1–2 days</small></li>
+          <li><div><b><span data-i="phone"></span>You call, meet and choose</b><span>Agree the fee and days with the tutor and pay them directly. FreeLink takes nothing from it. <a href="/safety/">How to meet a tutor safely</a></span></div><small>You decide</small></li>
+        </ol>
+        <div>
+          <p class="kick">Example post</p>
+          <div class="post-ex" aria-label="Example tuition post">
+            <span class="id">Tuition ID: <b class="notranslate">FLT-054</b></span>
+            <h3>O Level · Chemistry, Physics</h3>
+            <p><span data-i="book"></span>English medium (Edexcel)</p>
+            <p><span data-i="pin"></span>Suvastu, Shahjadpur</p>
+            <p><span data-i="cal"></span>3 days a week</p>
+            <p class="fee">Tk 10,000 / month</p>
+            <small>To apply, tutors message FreeLink with FLT-054.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="match">
+    <div class="wrap">
+      <h2>Rather we pick for you? FreeLink Match</h2>
+      <p class="sub">Optional. We phone tutors, see their student or university ID, and send you 3 who fit within 24 hours. One price by class, paid once. Ask for <b>Match</b> when you message us.</p>
+      <div class="prices">
+        <div><span><span data-i="school"></span>Junior</span><b>Tk 300</b><small>Play group to Class 5</small></div>
+        <div><span><span data-i="book"></span>Secondary</span><b>Tk 400</b><small>Class 6–10, SSC, O Level</small></div>
+        <div><span><span data-i="cap"></span>Senior</span><b>Tk 500</b><small>HSC, A Level, admission tests, IELTS and SAT prep</small></div>
+      </div>
+      <p class="note"><span data-i="refresh"></span><span>Full refund if we can’t send 3 tutors within 24 hours. A free new shortlist within 7 days if it doesn’t work out. <a href="/policies/refunds/">Refund policy</a></span></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is it free?</summary><p>Yes. Asking us and getting tutors’ details is free. You pay your tutor directly, the fee you agree with them. FreeLink Match is an optional paid extra.</p></details>
+        <details><summary>Will you share my number?</summary><p>No. The post shows the class, subjects, area and salary only. We give your number only to the tutor you choose to talk to.</p></details>
+        <details><summary>How do tutors pay FreeLink?</summary><p>They don’t. Tutors pay no media fee and no share of their salary, so there is nothing for them to make back from you.</p></details>
+        <details><summary>Are the tutors checked?</summary><p>Tutors register with their studies and results. With Match we also phone each one and see their student or university ID. We do not do police checks, so please meet the tutor first. Our <a href="/safety/">safety checklist</a> covers what to ask and agree.</p></details>
+        <details><summary>I don’t use Messenger or Instagram.</summary><p>Call <a href="tel:+8801963774455">01963774455</a> or email <a href="mailto:freelinktuitions@gmail.com">freelinktuitions@gmail.com</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Ready? Send us a message.</h2>
+      <div class="social-go">
+        <a class="btn btn-msg" href="https://m.me/freelinktuition" target="_blank" rel="noopener" data-send="messenger"><span data-i="msg"></span>Messenger</a>
+        <a class="btn btn-ig" href="https://ig.me/m/freelinktuition" target="_blank" rel="noopener" data-send="instagram"><span data-i="ig"></span>Instagram</a>
+        <a class="btn" href="tel:+8801963774455"><span data-i="phone"></span>Call 01963774455</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<site-footer></site-footer>
+
+<script type="module" src="/assets/js/pages/find-a-tutor.js"></script>
+</body>
+</html>

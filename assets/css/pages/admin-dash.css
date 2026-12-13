@@ -94,3 +94,16 @@ a.tile:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
 .audit li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 14px;border-top:1.5px solid var(--card-line);font-size:.92rem}
 .audit li:first-child{border-top:0}
 .audit small{display:block;color:var(--ink-faint);font-size:.8rem}
+
+/* tutors (ADR-0016) */
+.pill.t-new{background:var(--brand);color:#fff}
+.pill.t-called{background:#FFF1B8;color:#6B5200}
+.pill.t-checked{background:var(--ok-bg);color:var(--ok-ink)}
+.pill.t-inactive{background:var(--paper-dark);color:var(--ink-faint)}
+.t-card small{display:block}
+.t-card small a{color:var(--brand)}
+.t-note{color:var(--ink) !important;font-style:italic}
+.t-later{margin:12px 0;font-size:.9rem}
+.t-later summary{cursor:pointer;font-weight:600}
+.t-later p{margin-top:6px}
+#dlgBody .q-meta{margin:14px 0}

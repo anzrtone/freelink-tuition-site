@@ -20,7 +20,7 @@
 
 <!-- Pages are not secret; data is. This page shows nothing unless the session is an admin, and in live mode
      every read and write is checked again by row-level security and the audited admin RPCs
-     (supabase/migrations …000300, …000500). Cloudflare Access is a second lock once the domain is on Cloudflare. -->
+     (supabase/migrations …000300, …000500, …000700). Cloudflare Access is a second lock once the domain is on Cloudflare. -->
 <main id="main" class="admin-page">
   <div class="wrap">
     <div id="soon" class="notice" hidden><b>The admin dashboard isn’t switched on yet.</b> Accounts are off in <code>assets/js/config.js</code> (<code>ACCOUNTS_LIVE</code>).</div>
@@ -34,42 +34,32 @@
           <h1>Admin <span class="hand">dashboard.</span></h1>
         </div>
         <div class="btn-row">
-          <a class="btn btn-ghost btn-sm" href="/?mock=1" target="_blank" rel="noopener" id="demoLink" title="Opens the site with fake posts and fake logins in a new tab. Nothing real is shown or changed.">Preview with demo data</a>
-          <a class="btn btn-ghost btn-sm" href="/admin/post/">Card generator</a>
-          <a class="btn btn-ghost btn-sm" href="/admin/inbox/">Interest inbox</a>
-          <button class="btn btn-primary btn-sm" type="button" data-new-post>+ New post</button>
+          <a class="btn btn-ghost btn-sm" href="/?mock=1" target="_blank" rel="noopener" id="demoLink" title="Opens the site with fake tutors and fake logins in a new tab. Nothing real is shown or changed.">Preview with demo data</a>
+          <a class="btn btn-ghost btn-sm" href="/admin/post/">Post card maker</a>
         </div>
       </div>
 
       <nav class="dash-tabs" aria-label="Dashboard sections">
         <a href="#overview" data-tab="overview">Overview</a>
-        <a href="#queue" data-tab="queue">Approval queue <span class="count" id="qCount"></span></a>
-        <a href="#posts" data-tab="posts">All posts</a>
-        <a href="#users" data-tab="users">Users</a>
+        <a href="#tutors" data-tab="tutors">Tutors <span class="count" id="tCount"></span></a>
+        <a href="#team" data-tab="team">Team</a>
         <a href="#audit" data-tab="audit">Activity log</a>
       </nav>
 
       <section class="dash-panel" data-panel="overview" hidden></section>
-      <section class="dash-panel" data-panel="queue" hidden></section>
-      <section class="dash-panel" data-panel="posts" hidden>
+      <section class="dash-panel" data-panel="tutors" hidden>
         <div class="toolbar">
-          <input type="search" id="pSearch" placeholder="Search code, subject, area, guardian…" aria-label="Search posts">
-          <select id="pStatus" aria-label="Filter by status">
-            <option value="live">All on the board</option><option value="available">Open</option><option value="matched">Matched</option>
-            <option value="unavailable">Closed</option><option value="pending">Waiting for approval</option><option value="deleted">Deleted</option><option value="all">Everything</option>
+          <input type="search" id="tSearch" placeholder="Search name, phone, area, subject, university…" aria-label="Search tutors">
+          <select id="tStatus" aria-label="Filter by status">
+            <option value="">Every status</option><option value="new">New</option><option value="called">Called</option><option value="checked">Checked</option><option value="inactive">Inactive</option>
           </select>
-          <button class="btn btn-ghost btn-sm" type="button" data-close-stale>Close posts older than 30 days</button>
+          <select id="tGender" aria-label="Filter by gender"><option value="">Any gender</option><option value="Female">Female</option><option value="Male">Male</option></select>
+          <button class="btn btn-ghost btn-sm" type="button" data-csv>Download CSV</button>
         </div>
-        <div id="postsList"></div>
+        <div id="tutorsList"></div>
       </section>
-      <section class="dash-panel" data-panel="users" hidden>
-        <div class="toolbar">
-          <input type="search" id="uSearch" placeholder="Search name, email, phone…" aria-label="Search users">
-          <select id="uAud" aria-label="Filter by type">
-            <option value="">Everyone</option><option value="guardian">Guardians</option><option value="tutor">Tutors</option><option value="student">Students</option>
-            <option value="business">Businesses</option><option value="admin">Admins</option><option value="none">Not onboarded</option><option value="suspended">Suspended</option>
-          </select>
-        </div>
+      <section class="dash-panel" data-panel="team" hidden>
+        <p class="fine">Anyone can request a login link, but only admins see anything. After a new team member logs in once, make them an admin here.</p>
         <div id="usersList"></div>
       </section>
       <section class="dash-panel" data-panel="audit" hidden></section>

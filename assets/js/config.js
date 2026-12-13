@@ -30,17 +30,20 @@ export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQMyeqh
 // version here, test in live-like mode, upload. Planned next step: self-host this file (threat T12).
 export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
-// Table / view names (unchanged)
-export const POSTS_VIEW = 'posts_public';
-export const INTERESTS_TABLE = 'post_interests';
-// The board fetches newest first, this many at a time ("Load more" fetches the next batch).
-export const POSTS_PAGE_SIZE = 30;
+// Contact (owner 2026-12-13, ADR-0016): Facebook Messenger and Instagram are the main ways in.
+// No WhatsApp for now. Neither link can carry a ready-made message reliably, so the site copies
+// the message first and then opens the app (lib/social.js).
+export const MESSENGER_URL = 'https://m.me/freelinktuition';
+export const INSTAGRAM_DM_URL = 'https://ig.me/m/freelinktuition';
+export const FACEBOOK_URL = 'https://www.facebook.com/freelinktuition';
+export const FACEBOOK_GROUP_URL = 'https://www.facebook.com/groups/580300287838586';
+export const INSTAGRAM_URL = 'https://www.instagram.com/freelinktuition/';
+export const PHONE_LOCAL = '01963774455';
+export const PHONE_INTL = '+8801963774455';
+export const EMAIL = 'freelinktuitions@gmail.com';
 
-// Contact (used for WhatsApp fallbacks and the FreeLink Match call to action)
-export const WHATSAPP_LOCAL = '01963774455';
-export const WHATSAPP_INTL = '8801963774455';
-
-// Accounts (login, onboarding, /account/, /admin/). Mock mode always has them, using fake logins and
+// Accounts: since 2026-12-13 (ADR-0016) only the team logs in, for /admin/. No public accounts.
+// Accounts (login, /admin/). Mock mode always has them, using fake logins and
 // mock data. Live ON since 2026-12-08 (migrations 0050–0500 applied, first admin granted; owner).
 // Logins need the Supabase sign-in settings in docs/05-runbooks/accounts-go-live.md (part A).
 // Set to false to hide Log in and show "coming soon" on the account pages again.
@@ -51,5 +54,3 @@ export const ACCOUNTS_LIVE = true;
 // Cloud OAuth client); otherwise the button leads to a raw "provider is not enabled" error.
 // Mock mode (localhost, ?mock=1) always shows it.
 export const GOOGLE_LOGIN = false;
-// Version of the terms people accept during onboarding (stored on profiles.terms_version).
-export const TERMS_VERSION = '2026-12-03';

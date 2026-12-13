@@ -1,4 +1,4 @@
-/* Guardian / tutor registration (ADR-0014): a fill-in-the-blanks sentence, then plain label rows. */
+/* Tutor registration (ADR-0014, ADR-0016): a fill-in-the-blanks sentence, then plain label rows. */
 .join-layout{display:grid;gap:32px}
 .join-layout > *{min-width:0}
 @media (min-width:1000px){.join-layout{grid-template-columns:1fr 380px;gap:56px;align-items:start}}
@@ -14,29 +14,13 @@
 .preview .alt .i{color:var(--brand)}
 @media (min-width:1000px){.preview{position:sticky;top:96px}}
 .form-success{font-size:1.2rem;padding:20px 0}
-/* After posting: "what happens now" (request-done.js) */
-.done{margin-top:12px;max-width:720px;display:grid;gap:28px}
-.done-lede{font-size:1.1rem;color:var(--ink-soft)}
-.done-sum{border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:grid;gap:8px;background:#fff}
-.done-sum p{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.done-k{color:var(--ink-soft);font-size:.9rem;min-width:11em}
-.done-sum b{font-weight:700}
-.done-fix{font-size:.9rem;color:var(--ink-soft)}
-.done-steps{list-style:none;margin:0;padding:0;counter-reset:d;display:grid;gap:0}
-.done-steps li{counter-increment:d;position:relative;padding:0 0 20px 44px;display:grid;gap:2px}
-.done-steps li::before{content:counter(d);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong,#B8C0CC);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--ink-soft);background:#fff}
-.done-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;border-left:1.5px solid var(--line)}
-.done-steps li.now::before{background:var(--brand);border-color:var(--brand);color:#fff}
-.done-steps b{font-size:1rem}
-.done-steps span{color:var(--ink-soft)}
-.done-help{background:var(--brand-tint);border-radius:var(--radius);padding:18px 20px;display:grid;gap:10px;justify-items:start}
-.done-help h2{font-size:1.05rem}
-.done-help .btn .i{width:1.1em;height:1.1em}
-.done-more{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.done-more li{display:flex;gap:10px;align-items:flex-start}
-.done-more .i{color:var(--brand);flex:none;margin-top:.2em}
-.done-more a{font-weight:600}
-.done-call{color:var(--ink-soft);font-size:.92rem}
-.done-safe{display:grid;gap:12px}
-.done-safe h2{font-size:1.05rem}
-.done-safe .safety-g h3{display:none}
+.form-success p + p{font-size:1rem;font-weight:400;color:var(--ink-soft);margin-top:8px;max-width:60ch}
+/* "How it works for tutors" beside the form */
+.tutor-how{border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:18px 20px}
+.tutor-how h2{font-size:1.05rem}
+.tutor-how .steps{margin-top:10px}
+.tutor-how .steps li{grid-template-columns:28px 1fr}
+.tutor-how .follow-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tutor-how .follow-row .btn .i{color:var(--brand)}
+@media (min-width:1000px){.tutor-how{position:sticky;top:96px}}
+.blank select[data-db]{min-width:6ch}
