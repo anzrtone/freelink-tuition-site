@@ -5,9 +5,11 @@
 .social-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn-msg{background:#0866FF;border-color:#0866FF;color:#fff}
 .btn-msg:hover{background:#0753D4;border-color:#0753D4;color:#fff}
-.btn-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);border-color:transparent;color:#fff}
-.btn-ig:hover{filter:brightness(.94);color:#fff}
-.btn-msg .i,.btn-ig .i{color:#fff}
+/* Instagram: quiet white button next to the solid Messenger one; only the icon carries Instagram's colour */
+.btn-ig{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-ig:hover{background:#fdf2f6;color:var(--ink);box-shadow:inset 0 0 0 2px #E1306C}
+.btn-msg .i{color:#fff}
+.btn-ig .i{color:#E1306C}
 .social-status{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:.95rem;max-width:620px}
 .social-status pre{white-space:pre-wrap;margin-top:8px;font:inherit;font-size:.9rem;color:var(--ink-soft)}
 
