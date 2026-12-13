@@ -1,11 +1,15 @@
-/* Tutor registration (ADR-0014, ADR-0016): a fill-in-the-blanks sentence, then plain label rows. */
+/* Tutor registration (ADR-0014, ADR-0016): a standard labelled form in three groups (owner, 2026-12-14). */
 .join-layout{display:grid;gap:32px}
 .join-layout > *{min-width:0}
 @media (min-width:1000px){.join-layout{grid-template-columns:1fr 380px;gap:56px;align-items:start}}
 .join-one{max-width:980px}
 .join-form{display:flex;flex-direction:column;gap:14px;margin-top:18px}
-.join-form .sentence{margin-top:4px;font-size:clamp(1.15rem,2.4vw,1.55rem)}
-.join-form .rows{margin-top:8px}
+.join-form .form-part{border:0;padding:0;margin:0;min-width:0}
+.join-form .form-part + .form-part{border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.join-form legend{float:left;width:100%;display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;margin-bottom:12px;padding:0}
+.join-form legend .i{color:var(--brand)}
+.join-form .opt{font-weight:400;color:var(--ink-faint);font-size:.85em}
+.join-form .form-grid{clear:both}
 .join-form .go{margin-top:6px}
 .join-form .acct-note{margin-bottom:4px}
 .preview h2{font-size:.88rem;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
@@ -23,4 +27,3 @@
 .tutor-how .follow-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tutor-how .follow-row .btn .i{color:var(--brand)}
 @media (min-width:1000px){.tutor-how{position:sticky;top:96px}}
-.blank select[data-db]{min-width:6ch}

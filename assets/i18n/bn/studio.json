@@ -115,5 +115,22 @@
   "Nothing is sent from this page. We copy your message and open Messenger or Instagram; you paste it and choose whether to send it. See our <a>privacy policy</a>.": "এই পাতা থেকে কিছু পাঠানো হয় না। আমরা আপনার মেসেজ কপি করে Messenger বা Instagram খুলে দিই; আপনি পেস্ট করে নিজেই ঠিক করেন পাঠাবেন কি না। আমাদের <a>গোপনীয়তা নীতি</a> দেখুন।",
   "{0}Send on Messenger": "{0}Messenger-এ পাঠান",
   "{0}Send on Instagram": "{0}Instagram-এ পাঠান",
-  "No Messenger or Instagram? Call or email. A person reads every brief and replies within 24 hours.": "Messenger বা Instagram নেই? কল বা ইমেইল করুন। একজন মানুষ প্রতিটি ব্রিফ পড়েন এবং 24 ঘণ্টার মধ্যে উত্তর দেন।"
+  "No Messenger or Instagram? Call or email. A person reads every brief and replies within 24 hours.": "Messenger বা Instagram নেই? কল বা ইমেইল করুন। একজন মানুষ প্রতিটি ব্রিফ পড়েন এবং 24 ঘণ্টার মধ্যে উত্তর দেন।",
+  "e.g. Bright Future Coaching": "যেমন Bright Future Coaching",
+  "Your name": "আপনার নাম",
+  "Choose": "বেছে নিন",
+  "Type of business <span>(optional)</span>": "ব্যবসার ধরন <span>(ঐচ্ছিক)</span>",
+  "Type of business (optional): Choose": "ব্যবসার ধরন (ঐচ্ছিক): বেছে নিন",
+  "What do you want more of? <span>(optional)</span>": "কী বাড়াতে চান? <span>(ঐচ্ছিক)</span>",
+  "e.g. Admissions": "যেমন ভর্তি",
+  "What do you need? <span>(optional)</span>": "আপনার কী দরকার? <span>(ঐচ্ছিক)</span>",
+  "When <span>(optional)</span>": "কখন <span>(ঐচ্ছিক)</span>",
+  "When (optional): Choose": "কখন (ঐচ্ছিক): বেছে নিন",
+  "Monthly budget <span>(optional)</span>": "মাসিক বাজেট <span>(ঐচ্ছিক)</span>",
+  "Monthly budget (optional): Choose": "মাসিক বাজেট (ঐচ্ছিক): বেছে নিন",
+  "Facebook or Instagram page <span>(optional)</span>": "Facebook বা Instagram পেজ <span>(ঐচ্ছিক)</span>",
+  "Link or page name": "লিংক বা পেজের নাম",
+  "Anything else? <span>(optional)</span>": "আর কিছু? <span>(ঐচ্ছিক)</span>",
+  "Nothing is sent from this page. Messenger opens with your brief already typed; you choose whether to send it. See our <a>privacy policy</a>.": "এই পাতা থেকে কিছু পাঠানো হয় না। আপনার ব্রিফ লেখা অবস্থায় Messenger খুলবে; পাঠাবেন কি না আপনিই ঠিক করবেন। আমাদের <a>গোপনীয়তা নীতি</a> দেখুন।",
+  "{0}Message on Instagram": "{0}Instagram-এ মেসেজ করুন"
 }

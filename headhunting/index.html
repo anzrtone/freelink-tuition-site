@@ -82,20 +82,14 @@
     <div class="wrap">
       <h2>Tell us about the role. It’s free until your hire starts.</h2>
       <form data-wa data-wa-title="FreeLink Headhunting: hiring brief" novalidate>
-        <p class="sentence">We’re
-          <label class="blank"><span data-i="shop"></span><span class="sr-only">Organisation</span><input data-q="Organisation" autocomplete="organization" placeholder="Greenfield School" size="14" required></label>.
-          We need a
-          <label class="blank"><span data-i="brief"></span><span class="sr-only">Role</span><input data-q="Role" placeholder="full-stack developer" size="15" required></label>
-          in
-          <label class="blank"><span data-i="pin"></span><span class="sr-only">Location</span><input data-q="Location" placeholder="Dhaka" size="7"></label>
-          by
-          <label class="blank"><span data-i="cal"></span><span class="sr-only">Start by</span><input data-q="Start by" placeholder="March" size="7"></label>,
-          paying around
-          <label class="blank"><span class="sr-only">Salary in taka per month</span><input data-q="Salary" placeholder="Tk 80k" size="7" required></label>
-          a month. I’m
-          <label class="blank"><span data-i="user"></span><span class="sr-only">Your name and role</span><input data-q="Contact" autocomplete="name" placeholder="name, role" size="11" required></label>.</p>
-        <div class="rows">
-          <fieldset class="rowset" data-q="Role type"><legend><span data-i="grid"></span>Type of role</legend>
+        <div class="form-grid">
+          <div class="field"><label for="h-org">Organisation</label><input id="h-org" data-q="Organisation" autocomplete="organization" placeholder="e.g. Greenfield School" required></div>
+          <div class="field"><label for="h-contact">Your name and role</label><input id="h-contact" data-q="Contact" autocomplete="name" placeholder="e.g. Rahim, HR manager" required></div>
+          <div class="field"><label for="h-role">Role to fill</label><input id="h-role" data-q="Role" placeholder="e.g. Full-stack developer" required></div>
+          <div class="field"><label for="h-salary">Salary per month</label><input id="h-salary" data-q="Salary" placeholder="e.g. Tk 80,000" required></div>
+          <div class="field"><label for="h-loc">Location <span class="opt">(optional)</span></label><input id="h-loc" data-q="Location" placeholder="e.g. Dhaka"></div>
+          <div class="field"><label for="h-start">Start by <span class="opt">(optional)</span></label><input id="h-start" data-q="Start by" placeholder="e.g. March"></div>
+          <fieldset class="field span-2" data-q="Role type"><legend>Type of role <span class="opt">(optional)</span></legend>
             <div class="opts">
               <label><input type="checkbox" value="Teaching or training">Teaching or training</label>
               <label><input type="checkbox" value="Tech or IT">Tech or IT</label>
@@ -105,11 +99,11 @@
               <label><input type="checkbox" value="Other">Other</label>
             </div>
           </fieldset>
-          <div class="row"><label for="h-count"><span data-i="users"></span>How many hires?</label><select id="h-count" data-q="Hires"><option>1</option><option>2–3</option><option>4 or more</option></select></div>
-          <div class="row"><label for="h-msg"><span data-i="check"></span>Must-haves</label><textarea id="h-msg" data-q="Must-haves" rows="2" maxlength="500" placeholder="e.g. 2+ years experience, fluent English, can start next month"></textarea></div>
+          <div class="field"><label for="h-count">How many hires?</label><select id="h-count" data-q="Hires"><option>1</option><option>2–3</option><option>4 or more</option></select></div>
+          <div class="field span-2"><label for="h-msg">Must-haves <span class="opt">(optional)</span></label><textarea id="h-msg" data-q="Must-haves" rows="3" maxlength="500" placeholder="e.g. 2+ years experience, fluent English, can start next month"></textarea></div>
         </div>
-        <p class="consent" style="margin-top:14px">Nothing is sent from this page. We copy your message and open Messenger or Instagram; you paste it and choose whether to send it. See our <a href="/policies/privacy/">privacy policy</a>.</p>
-        <div class="go"><button class="btn btn-msg" type="submit" data-send="messenger"><span data-i="msg"></span>Send on Messenger</button><button class="btn btn-ig" type="submit" data-send="instagram"><span data-i="ig"></span>Send on Instagram</button><a class="btn" href="tel:+8801963774455"><span data-i="phone"></span>Call 01963774455</a><a class="btn" href="mailto:freelinktuitions@gmail.com?subject=FreeLink%20Headhunting%20brief"><span data-i="mail"></span>Email us</a><small>No Messenger or Instagram? Call or email. We call back within <span data-fact="hhCallback">one working day</span>, and your brief stays confidential.</small></div>
+        <p class="consent" style="margin-top:14px">Nothing is sent from this page. Messenger opens with your brief already typed; you choose whether to send it. See our <a href="/policies/privacy/">privacy policy</a>.</p>
+        <div class="go"><button class="btn btn-msg" type="submit" data-send="messenger"><span data-i="msg"></span>Send on Messenger</button><a class="btn btn-ig" href="https://ig.me/m/freelinktuition" target="_blank" rel="noopener"><span data-i="ig"></span>Message on Instagram</a><a class="btn" href="tel:+8801963774455"><span data-i="phone"></span>Call 01963774455</a><a class="btn" href="mailto:freelinktuitions@gmail.com?subject=FreeLink%20Headhunting%20brief"><span data-i="mail"></span>Email us</a><small>No Messenger or Instagram? Call or email. We call back within <span data-fact="hhCallback">one working day</span>, and your brief stays confidential.</small></div>
         <div class="wa-status" role="status" hidden></div>
       </form>
     </div>

@@ -17,6 +17,8 @@
 .phone{max-width:380px;width:100%;justify-self:center;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);background:#fff;overflow:hidden}
 .phone .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-soft);font-size:.9rem}
 .phone .bar img{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line-soft)}
+.phone .bar .av{position:relative;flex:none;display:block;width:34px;height:34px}
+.phone .bar .on{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#31A24C;border:2px solid #fff}
 .phone .bar b{display:block}
 .phone .bar small{color:var(--ink-faint)}
 .phone .msgs{display:grid;gap:8px;padding:16px 14px 18px;background:#fff}

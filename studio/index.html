@@ -66,18 +66,12 @@
     <div class="wrap">
       <h2>Send a short brief. The first idea is free.</h2>
       <form data-wa data-wa-title="FreeLink Studio: free content idea request" novalidate>
-        <p class="sentence">We’re
-          <label class="blank"><span data-i="shop"></span><span class="sr-only">Organisation</span><input data-q="Organisation" autocomplete="organization" placeholder="Bright Future Coaching" size="16" required></label>,
-          a
-          <label class="blank"><span class="sr-only">Type of organisation</span><select data-q="Type"><option value="">kind of business…</option><option>Coaching centre</option><option>School or university</option><option>Study abroad or education agency</option><option>Real estate</option><option>Restaurant or café</option><option>Shop, brand or e-commerce</option><option>Healthcare or clinic</option><option>Beauty or fitness</option><option>Tech or startup</option><option>Event, wedding or club</option><option>Other</option></select></label>.
-          We want more
-          <label class="blank"><span data-i="target"></span><span class="sr-only">Goal</span><input data-q="Goal" placeholder="admissions" size="10"></label>
-          by
-          <label class="blank"><span data-i="cal"></span><span class="sr-only">When</span><select data-q="When"><option value="">when…</option><option>This week</option><option>This month</option><option>Before a launch or busy season</option><option>Just exploring</option></select></label>.
-          I’m
-          <label class="blank"><span data-i="user"></span><span class="sr-only">Your name</span><input data-q="Name" autocomplete="name" placeholder="your name" size="10" required></label>.</p>
-        <div class="rows">
-          <fieldset class="rowset" data-q="Interested in"><legend><span data-i="spark"></span>What do you need?</legend>
+        <div class="form-grid">
+          <div class="field"><label for="s-org">Organisation</label><input id="s-org" data-q="Organisation" autocomplete="organization" placeholder="e.g. Bright Future Coaching" required></div>
+          <div class="field"><label for="s-name">Your name</label><input id="s-name" data-q="Name" autocomplete="name" required></div>
+          <div class="field"><label for="s-type">Type of business <span class="opt">(optional)</span></label><select id="s-type" data-q="Type"><option value="">Choose</option><option>Coaching centre</option><option>School or university</option><option>Study abroad or education agency</option><option>Real estate</option><option>Restaurant or café</option><option>Shop, brand or e-commerce</option><option>Healthcare or clinic</option><option>Beauty or fitness</option><option>Tech or startup</option><option>Event, wedding or club</option><option>Other</option></select></div>
+          <div class="field"><label for="s-goal">What do you want more of? <span class="opt">(optional)</span></label><input id="s-goal" data-q="Goal" placeholder="e.g. Admissions"></div>
+          <fieldset class="field span-2" data-q="Interested in"><legend>What do you need? <span class="opt">(optional)</span></legend>
             <div class="opts">
               <label><input type="checkbox" value="Reels hosted by your creators">Reels with your creators</label>
               <label><input type="checkbox" value="Filmed reels">Filmed reels</label>
@@ -86,12 +80,13 @@
               <label><input type="checkbox" value="Not sure">Not sure yet</label>
             </div>
           </fieldset>
-          <div class="row"><label for="s-budget"><span data-i="wallet"></span>Monthly budget</label><select id="s-budget" data-q="Budget"><option value="">Choose one (optional)</option><option>Under Tk 5,000</option><option>Tk 5,000–15,000</option><option>Over Tk 15,000</option><option>Not sure</option></select></div>
-          <div class="row"><label for="s-page"><span data-i="heart"></span>Facebook or Instagram page</label><input id="s-page" data-q="Page" placeholder="Link or page name (optional)"></div>
-          <div class="row"><label for="s-msg"><span data-i="pen"></span>Anything else?</label><textarea id="s-msg" data-q="Message" rows="2" maxlength="500" placeholder="e.g. 4 reels for our new restaurant opening next month"></textarea></div>
+          <div class="field"><label for="s-when">When <span class="opt">(optional)</span></label><select id="s-when" data-q="When"><option value="">Choose</option><option>This week</option><option>This month</option><option>Before a launch or busy season</option><option>Just exploring</option></select></div>
+          <div class="field"><label for="s-budget">Monthly budget <span class="opt">(optional)</span></label><select id="s-budget" data-q="Budget"><option value="">Choose</option><option>Under Tk 5,000</option><option>Tk 5,000–15,000</option><option>Over Tk 15,000</option><option>Not sure</option></select></div>
+          <div class="field span-2"><label for="s-page">Facebook or Instagram page <span class="opt">(optional)</span></label><input id="s-page" data-q="Page" placeholder="Link or page name"></div>
+          <div class="field span-2"><label for="s-msg">Anything else? <span class="opt">(optional)</span></label><textarea id="s-msg" data-q="Message" rows="3" maxlength="500" placeholder="e.g. 4 reels for our new restaurant opening next month"></textarea></div>
         </div>
-        <p class="consent" style="margin-top:14px">Nothing is sent from this page. We copy your message and open Messenger or Instagram; you paste it and choose whether to send it. See our <a href="/policies/privacy/">privacy policy</a>.</p>
-        <div class="go"><button class="btn btn-msg" type="submit" data-send="messenger"><span data-i="msg"></span>Send on Messenger</button><button class="btn btn-ig" type="submit" data-send="instagram"><span data-i="ig"></span>Send on Instagram</button><a class="btn" href="tel:+8801963774455"><span data-i="phone"></span>Call 01963774455</a><a class="btn" href="mailto:freelinktuitions@gmail.com?subject=FreeLink%20Studio%20brief"><span data-i="mail"></span>Email us</a><small>No Messenger or Instagram? Call or email. A person reads every brief and replies within 24 hours.</small></div>
+        <p class="consent" style="margin-top:14px">Nothing is sent from this page. Messenger opens with your brief already typed; you choose whether to send it. See our <a href="/policies/privacy/">privacy policy</a>.</p>
+        <div class="go"><button class="btn btn-msg" type="submit" data-send="messenger"><span data-i="msg"></span>Send on Messenger</button><a class="btn btn-ig" href="https://ig.me/m/freelinktuition" target="_blank" rel="noopener"><span data-i="ig"></span>Message on Instagram</a><a class="btn" href="tel:+8801963774455"><span data-i="phone"></span>Call 01963774455</a><a class="btn" href="mailto:freelinktuitions@gmail.com?subject=FreeLink%20Studio%20brief"><span data-i="mail"></span>Email us</a><small>No Messenger or Instagram? Call or email. A person reads every brief and replies within 24 hours.</small></div>
         <div class="wa-status" role="status" hidden></div>
       </form>
     </div>

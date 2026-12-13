@@ -42,8 +42,7 @@ export function wireRegistrationForm(form) {
   const fieldName = (el) => {
     if (el.dataset.name) return BN ? (BN_NAMES[el.dataset.name] || el.dataset.name) : el.dataset.name;
     if (el.type === 'checkbox') return L('the confirmation box', BN_NAMES['the confirmation box']);
-    const lab = el.labels?.[0] || el.closest('.blank');
-    const t = (lab?.querySelector('.sr-only') || lab)?.textContent.trim() || el.name;
+    const t = el.labels?.[0]?.textContent.trim() || el.name;
     return BN ? t : t.replace(/\(s\)/, 's').toLowerCase();
   };
 
@@ -55,7 +54,7 @@ export function wireRegistrationForm(form) {
       errBox.textContent = L('Please fill in: ', 'এগুলো পূরণ করুন: ') + listL(missing.map(fieldName)) + L('.', '।');
       errBox.hidden = false;
       const first = missing[0];
-      (first.closest('.blank')?.querySelector('.dd-btn') || first).focus();
+      (first.closest('.field')?.querySelector('.dd-btn') || first).focus();
       return;
     }
     const ph = form.elements.Phone;

@@ -28,29 +28,37 @@
         <input type="hidden" name="form" value="tutor">
         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <!-- No NID or exact address here (ADR-0010). FreeLink checks a tutor's ID only after a match is confirmed. -->
-        <p class="sentence">My name is
-          <label class="blank"><span data-i="user"></span><span class="sr-only">Your name</span><input id="t-name" name="Name" placeholder="your name" size="10" autocomplete="name" required></label>
-          (<label class="blank"><span class="sr-only">Gender</span><select data-db="gender"><option value="">gender?</option><option value="Female">female</option><option value="Male">male</option></select></label>)
-          and my number is
-          <label class="blank"><span data-i="phone"></span><span class="sr-only">Phone number</span><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" size="11" autocomplete="tel" required></label>.
-          I can teach
-          <label class="blank"><span data-i="book"></span><span class="sr-only">Subject(s) you teach</span><input id="t-subject" name="Subjects taught" placeholder="Physics, Maths" size="11" required></label>
-          for
-          <label class="blank"><span class="sr-only">Curriculum</span><input id="t-curriculum" name="Curriculum" placeholder="English medium" size="12" list="curricula"></label>
-          in
-          <label class="blank"><span data-i="pin"></span><span class="sr-only">Areas you can teach in</span><input id="t-area" name="Area" placeholder="Uttara, Mirpur" size="11" required></label>.</p>
-        <datalist id="curricula"><option value="Bangla medium"><option value="English medium"><option value="English version"><option value="Madrasah"></datalist>
+        <fieldset class="form-part">
+          <legend><span data-i="user"></span>About you</legend>
+          <div class="form-grid">
+            <div class="field"><label for="t-name">Full name</label><input id="t-name" name="Name" autocomplete="name" required></div>
+            <div class="field"><label for="t-phone">Mobile number</label><input id="t-phone" type="tel" name="Phone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel" required></div>
+            <!-- Gender has no name, so the Apps Script payload is unchanged (registration-form.js reads data-db). -->
+            <div class="field"><label for="t-gender">Gender <span class="opt">(optional)</span></label><select id="t-gender" data-db="gender"><option value="">Choose</option><option value="Female">Female</option><option value="Male">Male</option></select></div>
+          </div>
+        </fieldset>
 
-        <div class="rows">
-          <h3><span data-i="cap"></span>Your studies (optional, but parents look at these)</h3>
-          <div class="row"><label for="t-uni">University</label><input id="t-uni" name="University name" placeholder="e.g. BUET, Electrical Engineering, 3rd year"></div>
-          <div class="row"><label for="t-cgpa">CGPA</label><input id="t-cgpa" name="CGPA" placeholder="e.g. 3.75 out of 4.00"></div>
-          <div class="row"><label for="t-hsc">HSC / A Level results</label><input id="t-hsc" name="HSC or equivalent grades" placeholder="e.g. GPA 5.00 or 3A*"></div>
-          <div class="row"><label for="t-ssc">SSC / O Level results</label><input id="t-ssc" name="SSC or equivalent grades" placeholder="e.g. GPA 5.00 or 8A*"></div>
-          <div class="row"><label for="t-college">College</label><input id="t-college" name="College name" placeholder="e.g. Notre Dame College"></div>
-          <div class="row"><label for="t-school">School</label><input id="t-school" name="School name" placeholder="e.g. St. Joseph Higher Secondary School"></div>
-          <div class="row"><label for="t-notes">Anything else</label><textarea id="t-notes" name="Notes" rows="2" placeholder="Days you’re free, online or home, experience"></textarea></div>
-        </div>
+        <fieldset class="form-part">
+          <legend><span data-i="book"></span>What and where you teach</legend>
+          <div class="form-grid">
+            <div class="field"><label for="t-subject">Subjects</label><input id="t-subject" name="Subjects taught" placeholder="e.g. Physics, Maths" required></div>
+            <div class="field"><label for="t-curriculum">Curriculum <span class="opt">(optional)</span></label><select id="t-curriculum" name="Curriculum"><option value="">Choose</option><option value="Bangla medium">Bangla medium</option><option value="English medium">English medium</option><option value="English version">English version</option><option value="Madrasah">Madrasah</option><option value="Other" data-other>Other</option></select></div>
+            <div class="field span-2"><label for="t-area">Areas you can teach in</label><input id="t-area" name="Area" placeholder="e.g. Uttara, Mirpur" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-part">
+          <legend><span data-i="cap"></span>Your studies <span class="opt">(optional, but parents look at these)</span></legend>
+          <div class="form-grid">
+            <div class="field span-2"><label for="t-uni">University</label><input id="t-uni" name="University name" placeholder="e.g. BUET, Electrical Engineering, 3rd year"></div>
+            <div class="field"><label for="t-cgpa">CGPA</label><input id="t-cgpa" name="CGPA" placeholder="e.g. 3.75 out of 4.00"></div>
+            <div class="field"><label for="t-hsc">HSC / A Level results</label><input id="t-hsc" name="HSC or equivalent grades" placeholder="e.g. GPA 5.00 or 3A*"></div>
+            <div class="field"><label for="t-ssc">SSC / O Level results</label><input id="t-ssc" name="SSC or equivalent grades" placeholder="e.g. GPA 5.00 or 8A*"></div>
+            <div class="field"><label for="t-college">College</label><input id="t-college" name="College name" placeholder="e.g. Notre Dame College"></div>
+            <div class="field span-2"><label for="t-school">School</label><input id="t-school" name="School name" placeholder="e.g. St. Joseph Higher Secondary School"></div>
+            <div class="field span-2"><label for="t-notes">Anything else</label><textarea id="t-notes" name="Notes" rows="3" placeholder="Days you’re free, online or home, experience"></textarea></div>
+          </div>
+        </fieldset>
         <!-- Age gate (owner 2026-12-05). Unnamed, so the Apps Script payload is unchanged. -->
         <label class="consent age-ok"><input type="checkbox" required data-name="the 13+ box"> I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</label>
         <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. Read our <a href="/policies/privacy/">privacy policy</a>.</p>

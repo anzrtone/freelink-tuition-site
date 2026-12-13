@@ -1,10 +1,11 @@
 // FreeLink Studio (/studio/) and FreeLink Headhunting (/headhunting/).
-// The brief forms do not post anywhere: they turn the answers into a message to FreeLink, copy it and
-// open Messenger or Instagram (ADR-0016: no WhatsApp for now), so nothing reaches our servers and the
-// visitor pastes and presses Send themselves.
+// The brief forms do not post anywhere: "Send on Messenger" opens m.me/freelinktuition?text=… with the
+// answers already typed in the chat box (Meta's documented `text` parameter), and the visitor presses Send.
+// No copy-and-paste here (owner 2026-12-14; that stays only on the parents' page). Instagram has no such
+// parameter, so its button is a plain link that opens the chat.
 // Mock mode: the message is shown on the page and logged, and nothing is opened.
 import { isMock } from '../mode.js';
-import { copyAndOpen } from '../lib/social.js';
+import { MESSENGER_URL } from '../config.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
 import { initReveal } from '../lib/reveal.js';
@@ -45,8 +46,14 @@ for (const form of document.querySelectorAll('form[data-wa]')) {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const text = composeMessage(form);
-    draft.clear();   // the message is copied now
-    copyAndOpen(text, e.submitter?.dataset.send || 'messenger', status);
+    const url = `${MESSENGER_URL}?text=${encodeURIComponent(text).slice(0, 2000)}`.replace(/%[0-9A-F]?$/i, '');
+    if (isMock) {
+      console.info('[mock] would open', url);
+      if (status) { status.hidden = false; status.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Mock mode: Messenger was not opened. The message it would carry:' }), Object.assign(document.createElement('pre'), { textContent: text })); }
+      return;
+    }
+    draft.clear();
+    window.open(url, '_blank', 'noopener');
   });
 }
 

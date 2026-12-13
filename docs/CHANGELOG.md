@@ -4,6 +4,13 @@ Status: Built (kept current)
 
 Newest first. One line per change that users or the team would notice. Headings: Added / Changed / Fixed / Removed / Security.
 
+## 2026-12-14
+
+- **Tutor form is a standard form** (owner): labelled boxes in three groups (About you; What and where you teach; Your studies) instead of the fill-in-the-blanks sentence. Curriculum is now a dropdown with Other. Same fields sent to Supabase and the Sheet.
+- **Studio and Headhunting briefs are standard forms** (owner), no fill-in-the-blanks. "Send on Messenger" opens Messenger with the brief already typed (`m.me/freelinktuition?text=…`), no copy and paste; "Message on Instagram" just opens the chat (Instagram links can't carry a message). Copy-and-paste stays only on the parents' page.
+- **Green "active" dot** on the FreeLink picture in the example chat (Looking for a tutor?).
+- **Instagram button** is plain white with a pink icon instead of the gradient; its hover no longer washes out.
+
 ## 2026-12-13
 
 - **Built the new direction on staging (ADR-0016).** Removed from the site: the board, "I'm interested", post a tuition, Match page, How it works page, public accounts (welcome, My account) and the interest inbox; old addresses redirect (`vercel.json`). New **"Looking for a tutor?"** page (`/find-a-tutor/`): Messenger and Instagram buttons, an example chat, fill-in-the-blanks that writes the message and copies it, the steps, an example post with its Tuition ID, FreeLink Match as an optional section, FAQ. New home page with two doors (parents message us, tutors register). Tutor form saves to Supabase and the Google Sheet, with an optional gender. Login is team-only. Admin dashboard rebuilt around tutors (search, filters, status, notes, CSV) plus Team and Activity log; the card maker stays. Bangla for every changed page.
