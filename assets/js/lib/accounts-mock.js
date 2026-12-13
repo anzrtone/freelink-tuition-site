@@ -168,6 +168,7 @@ export async function submitPostRequest(d) {
   const { s, p } = await needUser();
   if (!p.phone) fail('Add a phone number to your account first.');
   if (!cut(d.subject, 120)) fail('Subject is required.');
+  if (!d.days_per_week) fail('Choose how many days a week.');
   if (s.posts.filter((x) => x.owner_profile_id === p.id && x.status === 'pending').length >= 5) fail('You already have 5 requests waiting for approval.');
   const row = {
     id: mockId('req'), status: 'pending', owner_profile_id: p.id, guardian_name: p.display_name, guardian_phone: p.phone, guardian_address: null,

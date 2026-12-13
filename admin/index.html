@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin dashboard (team) — FreeLink Tuition</title>
@@ -22,7 +23,8 @@
      (supabase/migrations …000300, …000500). Cloudflare Access is a second lock once the domain is on Cloudflare. -->
 <main id="main" class="admin-page">
   <div class="wrap">
-    <div id="soon" class="notice" hidden><b>The admin dashboard isn’t switched on yet.</b> It works on localhost with mock data until the database migrations are applied.</div>
+    <div id="soon" class="notice" hidden><b>The admin dashboard isn’t switched on yet.</b> Accounts are off in <code>assets/js/config.js</code> (<code>ACCOUNTS_LIVE</code>).</div>
+    <div class="page-loading" id="pageLoading" role="status"><span class="spinner" aria-hidden="true"></span><span>Loading...</span></div>
     <div id="denied" class="notice" hidden></div>
 
     <div id="app" hidden>
@@ -32,6 +34,7 @@
           <h1>Admin <span class="hand">dashboard.</span></h1>
         </div>
         <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="/?mock=1" target="_blank" rel="noopener" id="demoLink" title="Opens the site with fake posts and fake logins in a new tab. Nothing real is shown or changed.">Preview with demo data</a>
           <a class="btn btn-ghost btn-sm" href="/admin/post/">Card generator</a>
           <a class="btn btn-ghost btn-sm" href="/admin/inbox/">Interest inbox</a>
           <button class="btn btn-primary btn-sm" type="button" data-new-post>+ New post</button>

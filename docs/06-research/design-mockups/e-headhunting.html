@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · FreeLink Headhunting</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.cand{display:grid;gap:12px;margin-top:4px}
+@media (min-width:900px){.cand{grid-template-columns:repeat(3,1fr)}}
+.cand article{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(17,20,24,.08);padding:14px 16px;background:#fff}
+.cand .top{display:flex;justify-content:space-between;gap:8px}
+.cand b{font-size:1.02rem}
+.cand .pay{font-weight:700}
+.cand p{font-size:.9rem;color:var(--ink-soft);margin-top:4px}
+.cand .ok{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.cand .ok span{font-size:.78rem;font-weight:600;color:#1D5434;background:#E3EEE4;border-radius:4px;padding:2px 8px}
+.res-h{display:flow-root}
+.res-h .ex{float:right;font-weight:400}
+</style>
+</head>
+<body data-page="headhunting">
+<main>
+  <section class="ask">
+    <div class="wrap">
+      <p class="kick">FreeLink Headhunting · for employers in Bangladesh</p>
+      <h1 class="q">Who do you need to hire?</h1>
+      <p class="lede">Any role. We search, test people on the real work and check references, then send you 3–5 worth interviewing. You pay only when your hire starts.</p>
+      <div class="qbox"><div class="in"><span data-i="search"></span><span class="tok"><span data-i="brief"></span>English teacher</span> <i>in</i> <span class="tok"><span data-i="pin"></span>Dhaka</span> <i>around</i> <span class="tok">Tk 40k/month</span></div><button type="button">Start</button></div>
+      <p class="sugg"><span>Roles we test for:</span><a href="#"><span data-i="school"></span>Teacher (demo class)</a><a href="#"><span data-i="code"></span>Developer (coding task)</a><a href="#"><span data-i="users"></span>Manager (case interview)</a><a href="#"><span data-i="chat"></span>Sales (role-play)</a></p>
+    </div>
+  </section>
+  <section class="res">
+    <div class="wrap">
+      <p class="res-h"><b>What you’d get:</b> a shortlist like this one <span class="ex">Example · CVs shared once each candidate agrees</span></p>
+      <div class="cand">
+        <article><div class="top"><b>Candidate A</b><span class="pay">Tk 40k/mo</span></div><p>MA English, DU · 5 years at an English-medium school</p><div class="ok"><span><span data-i="check"></span>Demo class</span><span><span data-i="check"></span>2 references</span></div></article>
+        <article><div class="top"><b>Candidate B</b><span class="pay">Tk 35k/mo</span></div><p>CELTA certified · IELTS trainer, 4 years</p><div class="ok"><span><span data-i="check"></span>Demo class</span><span><span data-i="check"></span>2 references</span></div></article>
+        <article><div class="top"><b>Candidate C</b><span class="pay">Tk 38k/mo</span></div><p>BA English, NSU · O Level teacher, 3 years</p><div class="ok"><span><span data-i="check"></span>Demo class</span><span><span data-i="check"></span>2 references</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Why not just post a job?</h2>
+      <table class="table vs">
+        <thead><tr><th></th><th class="them">Posting a job yourself</th><th class="us">FreeLink Headhunting</th></tr></thead>
+        <tr><th>Who applies</th><td class="them"><span data-i="x"></span>Hundreds, mostly wrong</td><td class="us"><span data-i="check"></span>3–5 matched to your brief</td></tr>
+        <tr><th>Skills check</th><td class="them"><span data-i="x"></span>You find out after they join</td><td class="us"><span data-i="check"></span>A test of the real work first</td></tr>
+        <tr><th>References</th><td class="them"><span data-i="x"></span>Often skipped</td><td class="us"><span data-i="check"></span>Two checked for every candidate</td></tr>
+        <tr><th>What you pay</th><td class="them"><span data-i="x"></span>Ad fees and weeks of staff time</td><td class="us"><span data-i="check"></span>Nothing until your hire starts</td></tr>
+        <tr><th>If it goes wrong</th><td class="them"><span data-i="x"></span>Start from zero</td><td class="us"><span data-i="check"></span>Free replacement within 60 days</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What happens after you tell us?</h2>
+      <ol class="steps">
+        <li><div><b><span data-i="brief"></span>Brief</b><span>Role, salary, must-haves. We call within one working day.</span></div><small>10 minutes</small></li>
+        <li><div><b><span data-i="search"></span>Search</b><span>Our network, university and professional groups, and people not job hunting yet.</span></div><small>We do it</small></li>
+        <li><div><b><span data-i="pen"></span>Test</b><span>Screening call, a test built for the role, two reference checks.</span></div><small>We do it</small></li>
+        <li><div><b><span data-i="users"></span>Shortlist</b><span>3–5 candidates with notes. You choose who to meet.</span></div><small>You choose</small></li>
+        <li><div><b><span data-i="check"></span>Hire</b><span>Make your offer. Our fee is due only when they start work.</span></div><small>Pay on start</small></li>
+      </ol>
+      <p class="note"><span data-i="lock"></span> Confidential searches: we never name your organisation without your OK.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Tell us about the role. It’s free until your hire starts.</h2>
+      <p class="sentence">We need a <u><span data-i="code"></span>full-stack developer</u> in <u><span data-i="pin"></span>Dhaka</u> by <u><span data-i="cal"></span>March</u>, paying around <u>Tk 80k</u> a month. Call me on <u class="empty"><span data-i="phone"></span>your number</u>.</p>
+      <div class="go"><a class="btn" href="#">Send brief</a><small>A call back within one working day. Your brief stays confidential.</small></div>
+    </div>
+  </section>
+</main>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

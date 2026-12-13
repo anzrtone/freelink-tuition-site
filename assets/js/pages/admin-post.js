@@ -44,7 +44,7 @@ $('#postForm').addEventListener('submit', async (e) => {
   const subjects = $('#pSubj').value.split(',').map((s) => s.trim()).filter(Boolean);
   const area = $('#pArea').value.trim();
   const fee = parseInt($('#pFee').value, 10);
-  if (!/^FL-\d{4}$/.test(code)) return showErr('Use a code like FL-0151.');
+  if (!/^FLT-\d{3,}$/.test(code)) return showErr('Use a Tuition ID like FLT-052.');
   if (!subjects.length) return showErr('Add at least one subject.');
   if (!area) return showErr('Add the area.');
   if (!(fee >= 500)) return showErr('Add the monthly salary in taka.');

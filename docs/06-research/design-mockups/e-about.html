@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · About</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.month{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(17,20,24,.08);overflow:hidden;background:#fff}
+.month .h{padding:12px 16px;font-size:.85rem;color:var(--ink-soft);border-bottom:1px solid #EEF1F5}
+.month .r{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF1F5;align-items:baseline}
+.month .r:last-child{border-bottom:0}
+.month .r b{font-size:1.4rem}
+.month .r small{display:block;color:var(--ink-soft);font-size:.85rem}
+.month .r.us b{color:var(--brand)}
+.side{display:grid;gap:28px}
+@media (min-width:900px){.side{grid-template-columns:1fr 380px;gap:64px;align-items:center}}
+.team{margin-top:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.team div{font-size:.88rem;color:var(--ink-soft)}
+.team i{display:block;aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(135deg,#F4F6F9 0 10px,#E6EAF0 10px 20px);margin-bottom:8px}
+.team b{display:block;color:var(--ink)}
+</style>
+</head>
+<body data-page="about">
+<main>
+  <section class="ask">
+    <div class="wrap side">
+      <div>
+        <p class="kick">About FreeLink</p>
+        <h1 class="q">Who runs FreeLink, and why don’t tutors pay?</h1>
+        <p class="lede">University students in Dhaka. Tuition media often take 40–70% of a new tutor’s first month. We think tutors should keep what they earn, so we built a board that takes nothing from them.</p>
+        <p class="sugg"><a href="e-posts.html"><span data-i="board"></span>Browse open tuitions</a><a href="e-post-tuition.html"><span data-i="search"></span>Find a tutor</a><a href="#"><span data-i="receipt"></span>How we earn</a></p>
+      </div>
+      <div class="month" aria-label="Example">
+        <div class="h">Example · a new tutor’s first month, Tk 10,000</div>
+        <div class="r"><span>Typical tuition media<small>40–70% cut</small></span><b>Tk 3,000–6,000</b></div>
+        <div class="r us"><span>FreeLink<small>100% yours</small></span><b>Tk 10,000</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Who are “we”?</h2>
+      <p class="sub">Real names and faces make this page. Placeholders until the team sends photos.</p>
+      <div class="team">
+        <div><i></i><b>[Name]</b>[University, subject] · founder</div>
+        <div><i></i><b>[Name]</b>[University, subject] · matching</div>
+        <div><i></i><b>[Name]</b>[University, subject] · Studio</div>
+        <div><i></i><b>[Name]</b>[University, subject] · Headhunting</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What can you hold us to?</h2>
+      <div class="answers">
+        <div><b><span data-i="wallet"></span>Tutors keep their pay</b><p>No media fee, no commission, no share of their salary. Ever.</p></div>
+        <div><b><span data-i="receipt"></span>Honest about money</b><p>We earn from optional Match for parents, and from Studio and Headhunting for businesses. <a class="t" href="#">How we earn</a></p></div>
+        <div><b><span data-i="shield"></span>Safety for students</b><p>We check tutors before we introduce them, and act fast on any concern. <a class="t" href="#">Safeguarding policy</a></p></div>
+        <div><b><span data-i="chat"></span>Real people</b><p>A person at FreeLink answers your messages, not a bot.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>How do I reach you?</h2>
+      <div class="answers">
+        <div><b><span data-i="phone"></span>WhatsApp or call</b><p><a class="t" href="#">01963774455</a></p></div>
+        <div><b><span data-i="mail"></span>Email</b><p><a class="t" href="#">freelinktuitions@gmail.com</a></p></div>
+        <div><b><span data-i="pin"></span>Where</b><p>Dhaka, Bangladesh</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

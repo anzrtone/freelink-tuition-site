@@ -1,6 +1,7 @@
-/* Design tokens: fonts, colours, spacing. Brand = the live freelinktuition.com look. */
+/* Design tokens: fonts, colours, spacing. Look = ADR-0014 (logo blue on white, "search first"). */
 
-/* ---------- fonts (self-hosted, see assets/fonts/README.txt) ---------- */
+/* ---------- fonts (self-hosted, see assets/fonts/README.txt). Only Poppins is still used (Instagram card canvas);
+   the others are declared but no longer referenced, so browsers do not download them. ---------- */
 @font-face{font-family:'Space Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-500.woff2') format('woff2')}
 @font-face{font-family:'Space Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-600.woff2') format('woff2')}
 @font-face{font-family:'Space Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/space-grotesk-700.woff2') format('woff2')}
@@ -16,56 +17,58 @@
 @font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url('../fonts/poppins-800.woff2') format('woff2')}
 
 :root{
-  /* colours: FreeLink blue is navy #1B2A63 on the cream notebook look (ADR-0004).
-     Contrast (WCAG): white on brand 13.48, brand on paper 11.41, highlight on brand 5.60.
-     RULES: never put --stamp-red or --ink on --brand/--chalk (2.48 / 1.15). On navy use
-     --chalk-text, --chalk-muted or --highlight. Body links are underlined because the
-     brand navy is too close to --ink to tell apart by colour. */
-  --paper:#F1ECDD;
-  --paper-dark:#E8E1CC;
-  --ink:#14243F;
-  --ink-soft:#4B5768;
-  --ink-faint:#535F76;          /* small secondary text: 4.92 on paper-dark, 5.44 on paper */
-  --brand:#1B2A63;              /* FreeLink blue */
-  --brand-dark:#121D47;         /* borders on brand-coloured things */
-  --brand-hover:#2A3C85;        /* hover goes LIGHTER: darker would be invisible on navy */
-  --brand-tint:#EAEDF7;         /* pale navy for chips/pills; brand text on it 11.52 */
-  --rule-blue:#7C93B8;          /* paper ruling, decorative */
-  --rule-blue-strong:#1B2A63;
-  --margin-red:#B23A2E;
-  --stamp-red:#B33427;          /* accent on cream/white only: 4.68 on paper-dark, 5.17 on paper (was #C0392B, 4.16 on paper-dark) */
-  --chalk:#1B2A63;              /* dark sections = brand navy (merged, ADR-0004) */
-  --chalk-line:#2E3F80;
-  --chalk-text:#ECEFF6;         /* 11.71 on navy */
-  --chalk-muted:#B9C3DE;        /* 7.65 on navy */
-  --highlight:#6FA8FF;          /* accent on navy */
-  --focus-ring:rgba(27,42,99,.35);
-  --placeholder:#7A8499;
-  --err-bg:#F7E4E1;
+  /* colours: logo blue #0267F3 on plain white (ADR-0014, supersedes the navy/cream ADR-0004).
+     Contrast (WCAG): brand on white 4.96, white on brand 4.96, ink on white 18.3, ink-soft on white 7.4.
+     RULES: never put --stamp-red on --brand (1.23). Text on --brand is white only.
+     --chalk (old dark sections) is near-black ink, so the light-on-dark pairs below still pass. */
+  --paper:#FFFFFF;
+  --paper-dark:#F4F6F9;         /* soft grey panels */
+  --ink:#111418;
+  --ink-soft:#4A5260;           /* 7.4 on white */
+  --ink-faint:#5D6573;          /* small secondary text: 5.9 on white, 5.4 on paper-dark */
+  --brand:#0267F3;              /* FreeLink logo blue */
+  --brand-dark:#0252C4;
+  --brand-hover:#0252C4;        /* hover goes darker on white */
+  --brand-tint:#EAF1FE;         /* pale blue bands and tokens; ink on it 16.9, brand on it 4.4 (large/bold only) */
+  --rule-blue:#C9D2DE;          /* light dividers */
+  --rule-blue-strong:#0267F3;
+  --margin-red:#B33427;
+  --stamp-red:#B33427;          /* crosses and warnings on white only: 6.11 */
+  --chalk:#111418;              /* dark sections: near-black */
+  --chalk-line:#2A2F37;
+  --chalk-text:#F2F4F7;
+  --chalk-muted:#B8BFCB;        /* 9.7 on chalk */
+  --highlight:#7DB2FF;          /* accent on chalk: 8.5 */
+  --focus-ring:rgba(2,103,243,.35);
+  --placeholder:#7B8391;
+  --err-bg:#FBEAE8;
   --err-ink:#7A1F16;
-  --foot-text:#C7CCD8;          /* 8.38 on navy */
-  --foot-muted:#A3ABBD;         /* 5.85 on navy */
-  --foot-line:#3A4D8F;
-  --check-green:#3CCB7F;        /* green tick badges on navy: 6.44 vs --chalk (both ways) */
+  --foot-text:#4A5260;
+  --foot-muted:#5D6573;
+  --foot-line:#DDE1E7;
+  --check-green:#3CCB7F;
   --ok:#2F7D4F;
   --ok-bg:#E3EEE4;
   --ok-ink:#1D5434;
   --white:#fff;
-  /* names used by pages built during the short white-look trial (2026-12-02), mapped to cream */
+  --line:#DDE1E7;               /* card borders and table rules */
+  --line-soft:#EEF1F5;
+  --shadow:0 1px 3px rgba(17,20,24,.08);
   --accent:var(--stamp-red);
-  --accent-tint:#F6E7DA;        /* warm "draft stamp" tint; ink on it 14.9 */
-  --card-bg:var(--paper-dark);
-  --card-line:#B8AE95;          /* light divider on cream, decorative */
-  --card-shadow:none;
+  --accent-tint:#FBEAE8;
+  --card-bg:#FFFFFF;
+  --card-line:#DDE1E7;
+  --card-shadow:var(--shadow);
 
   /* type */
-  --font-head:'Space Grotesk',system-ui,sans-serif;
-  --font-body:'Inter',system-ui,sans-serif;
-  --font-hand:'Caveat','Comic Sans MS',cursive;
+  /* the system font (ADR-0014): nothing to download, looks native on every phone */
+  --font-head:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Bengali',sans-serif;
+  --font-body:var(--font-head);
+  --font-hand:var(--font-head);  /* the handwritten accent is retired; old .hand markup renders as plain text */
 
   /* spacing (4px scale) and shape */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
-  --radius:6px; --radius-lg:10px; --radius-xl:12px;
+  --radius:8px; --radius-lg:10px; --radius-xl:12px;
   --max:1120px;
   --gutter:16px;                /* grows on wider screens in base.css */
   --tap:44px;                   /* minimum touch target */

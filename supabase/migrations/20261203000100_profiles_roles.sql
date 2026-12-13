@@ -4,13 +4,18 @@
 --              plus what the onboarding asks (accounts SPEC): who you are (guardian,
 --              tutor, student, business), student level, and short per-type answers.
 -- Depends on:  Supabase Auth (email OTP + Google, ADR-0002).
--- Status:      *** NOT APPLIED *** (written 2026-12-03; Supabase not connected yet)
+-- Status:      APPLIED 2026-12-08 by the owner (apply-step1.sql, with 0200). Check: tables, trigger and RLS made; 4 existing logins got profiles.
 -- Replaces:    docs/04-database/planned-sql/0001_profiles_roles.sql (removed)
 -- RLS summary:
---   profiles       user reads/updates own row (status/flags protected by trigger); admin all.
---   profile_roles  user reads own; user may self-add/remove guardian|tutor|student|candidate;
---                  admin|studio_client|employer only by an admin.
---   tutor_details  user own; admin all. "checked" can only be set by an admin.
+--   profiles       user reads own row, updates it while active (status/email/age protected by
+--                  trigger); admin reads all. Admin changes only through audited RPCs (0500).
+--   profile_roles  user reads own; while active may self-add/remove guardian|tutor|student|
+--                  candidate; admin reads all; admin|studio_client|employer only via admin_set_role.
+--   tutor_details  user reads own, writes own while active; admin reads all. "checked" is set
+--                  only through admin_set_tutor_checked (0500).
+--   No admin write policies anywhere: every admin change leaves an audit_log row.
+-- Security review 2026-12-08: admin "for all" policies removed (they skipped the audit log);
+--   suspended users can no longer edit their profile, tutor details or roles.
 -- Mock mirror: assets/data/mock-people.json + localStorage key freelink-mock-auth
 -- Rollback (in this order):
 --   drop trigger if exists on_auth_user_created on auth.users;
@@ -113,10 +118,8 @@ create policy profiles_select_own on public.profiles
   for select to authenticated using (id = auth.uid() or public.is_admin());
 
 create policy profiles_update_own on public.profiles
-  for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
-
-create policy profiles_admin_all on public.profiles
-  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+  for update to authenticated using (id = auth.uid() and public.is_active_user())
+  with check (id = auth.uid());
 
 -- A WITH CHECK cannot compare old and new values, so a trigger stops users changing
 -- their own status, email or created_at. Admin changes go through admin RPCs.
@@ -152,16 +155,19 @@ create policy roles_self_add_basic on public.profile_roles
 
 create policy roles_self_remove_basic on public.profile_roles
   for delete to authenticated
-  using (profile_id = auth.uid() and role in ('guardian','tutor','student','candidate'));
-
-create policy roles_admin_all on public.profile_roles
-  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+  using (profile_id = auth.uid() and public.is_active_user()
+         and role in ('guardian','tutor','student','candidate'));
 
 -- ---------- policies: tutor_details ----------
-create policy tutor_details_own on public.tutor_details
-  for all to authenticated
-  using (profile_id = auth.uid() or public.is_admin())
-  with check (profile_id = auth.uid() or public.is_admin());
+create policy tutor_details_select on public.tutor_details
+  for select to authenticated using (profile_id = auth.uid() or public.is_admin());
+create policy tutor_details_insert_own on public.tutor_details
+  for insert to authenticated with check (profile_id = auth.uid() and public.is_active_user());
+create policy tutor_details_update_own on public.tutor_details
+  for update to authenticated using (profile_id = auth.uid() and public.is_active_user())
+  with check (profile_id = auth.uid());
+create policy tutor_details_delete_own on public.tutor_details
+  for delete to authenticated using (profile_id = auth.uid() and public.is_active_user());
 
 create or replace function public.protect_tutor_checked()
 returns trigger language plpgsql security definer set search_path = public as $$
@@ -197,6 +203,16 @@ end $$;
 
 create trigger on_auth_user_created
   after insert on auth.users for each row execute function public.handle_new_user();
+
+-- People who already have a login on live (before this trigger existed) get a profile too.
+-- Safe to run again: existing profiles are left alone.
+insert into public.profiles (id, display_name, email)
+select u.id,
+       left(coalesce(nullif(u.raw_user_meta_data->>'full_name', ''),
+                     nullif(split_part(u.email, '@', 1), ''), 'User'), 80),
+       u.email
+from auth.users u
+on conflict (id) do nothing;
 
 -- The first admin is granted by the owner in the SQL editor (never from the API):
 --   insert into public.profile_roles (profile_id, role)

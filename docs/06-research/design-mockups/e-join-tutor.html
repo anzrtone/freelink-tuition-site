@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · Become a tutor</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.formcol{max-width:920px}
+.more{margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}
+.more label{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+@media (min-width:760px){.more label{grid-template-columns:260px 1fr;gap:24px;align-items:center}}
+.more label span{font-weight:600}
+.more label i{font-style:normal;color:var(--ink-faint);border-bottom:1.5px solid var(--line);padding:6px 0}
+.more h3{font-size:.85rem;color:var(--ink-soft);padding:16px 0 4px;font-weight:600}
+.check{margin-top:18px;display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.check b{flex:none;width:20px;height:20px;border:2px solid var(--ink);border-radius:4px;margin-top:1px}
+.consent{margin-top:8px;font-size:.84rem;color:var(--ink-soft)}
+.consent a{color:var(--brand)}
+</style>
+</head>
+<body data-page="">
+<main>
+  <section class="ask">
+    <div class="wrap formcol">
+      <div class="seg"><span><span data-i="home"></span>I need a tutor</span><span class="on"><span data-i="cap"></span>I want to teach</span></div>
+      <h1 class="q">What do you teach, and where?</h1>
+      <p class="lede">Fill in the blanks. We’ll text you when a post fits. You keep every taka you earn.</p>
+      <p class="sentence">My name is <u class="empty"><span data-i="user"></span>your name</u> and my number is <u class="empty"><span data-i="phone"></span>01X…</u>. I can teach <u><span data-i="book"></span>Physics, Maths</u> for <u>English Medium ▾</u> in <u><span data-i="pin"></span>Uttara, Mirpur</u>.</p>
+      <div class="more">
+        <h3><span data-i="cap"></span> Your studies (optional, but parents look at these)</h3>
+        <label><span>University</span><i>e.g. BUET, Electrical Engineering, 3rd year</i></label>
+        <label><span>CGPA</span><i>e.g. 3.6</i></label>
+        <label><span>HSC / A Level results</span><i>e.g. GPA 5 or 3A*</i></label>
+        <label><span>SSC / O Level results</span><i>e.g. GPA 5 or 8A*</i></label>
+        <label><span>College and school</span><i>e.g. Notre Dame College; St. Joseph</i></label>
+        <label><span>Anything else</span><i>Days you’re free, online or home, experience</i></label>
+      </div>
+      <p class="check"><b></b>I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</p>
+      <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. <a href="#">Privacy notice</a></p>
+      <div class="go"><a class="btn" href="#">Register as a tutor</a><small>Or skip this and just tap “I’m interested” on a <a class="t" href="e-posts.html" style="color:var(--brand)">post</a>.</small></div>
+    </div>
+  </section>
+</main>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

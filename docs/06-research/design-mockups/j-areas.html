@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup J: The area index (experimental)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:system-ui,'Segoe UI',sans-serif;--c-head:Georgia,serif;--c-fee-font:Georgia,serif;--c-title-size:1.08rem;--c-bg:#fff;--c-border:1px solid var(--ink);--c-bar:1px;--c-bar-color:var(--ink);--c-radius:0;--c-chip-radius:0;--c-pill-radius:0;--c-btn-radius:0;--c-tag-radius:0;--c-rule:1px solid var(--card-line)}
+/* J. THE AREA INDEX (experimental): tuition is about where you live. The home page is a big
+   typographic index of neighbourhoods with live counts; pick one and its posts open beside it. */
+body{font-family:system-ui,'Segoe UI',sans-serif}
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+.hd .fl-logo{--h:40px}
+.hd nav{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
+.hd nav a{text-decoration:none}
+.hd nav .b{color:var(--brand);font-weight:700}
+.hd nav .hide{display:none}
+@media (min-width:800px){.hd nav .hide{display:inline}}
+.top{padding:22px 0 14px;border-bottom:2px solid var(--ink)}
+.top h1{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:700;max-width:40ch;line-height:1.25}
+.top p{color:var(--ink-soft);margin-top:6px;font-size:.95rem}
+.top p b{color:var(--brand)}
+.layout{display:grid;gap:24px;padding-bottom:64px}
+.layout > *{min-width:0}
+@media (min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 400px;gap:48px}}
+.index li{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--card-line);padding:10px 0;cursor:pointer}
+.index .name{font:700 clamp(1.7rem,5vw,3.2rem)/1.05 Georgia,serif;letter-spacing:-.02em;color:var(--ink);flex:1;min-width:0}
+.index .n{font:700 1rem system-ui;color:var(--brand);white-space:nowrap}
+.index .n.none{color:var(--ink-faint);font-weight:500}
+.index li.on .name{color:var(--brand)}
+.index li.on{border-bottom:2px solid var(--brand)}
+.index .sub{font-size:.85rem;color:var(--ink-soft);white-space:nowrap;display:none}
+@media (min-width:700px){.index .sub{display:inline}}
+.panel{align-self:start;padding-top:18px}
+@media (min-width:980px){.panel{position:sticky;top:16px}}
+.panel h2{font-size:.9rem;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
+.panel h2 b{color:var(--ink);font-size:1.05rem}
+.panel .more{display:block;margin-top:14px;font-size:.92rem;color:var(--ink-soft)}
+.panel .more a{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup J · The area index (experimental, tap an area) · not the live site · <a href="index.html">all directions</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+    <nav aria-label="Main"><a class="hide" href="#">For parents</a><a class="hide" href="#">Businesses</a><a href="#">All posts</a><a class="b" href="#">Post a tuition</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="top">
+    <h1>Tuition near you. Tutors keep their whole salary.</h1>
+    <p><b>7 open posts</b> across Dhaka right now, plus online. Pick your area.</p>
+  </section>
+  <div class="layout">
+    <ul class="index" id="idx"></ul>
+    <aside class="panel" aria-live="polite">
+      <h2 id="ph"></h2>
+      <div class="tickets" id="pc"></div>
+      <p class="more">Your area isn’t listed? <a href="#">Post a tuition</a> and tutors near you will see it.</p>
+    </aside>
+  </div>
+</main>
+<script src="mock-cards.js"></script>
+<script>
+const groups = {};
+MOCK_POSTS.forEach((p) => {
+  const area = p.area.replace(/^Sector \d+, /, '').replace(/^Suvastu, /, '').replace(/ \d+$/, '').replace(' R/A', '');
+  (groups[area] = groups[area] || []).push(p);
+});
+const order = Object.keys(groups).sort((a, b) => groups[b].filter((p) => p.status === 'available').length - groups[a].filter((p) => p.status === 'available').length || a.localeCompare(b));
+const idx = document.getElementById('idx');
+idx.innerHTML = order.map((a) => {
+  const open = groups[a].filter((p) => p.status === 'available');
+  const subj = groups[a][0].subject.split(',')[0];
+  return `<li data-a="${a}"><span class="name">${a}</span><span class="sub">${groups[a][0].grade} ${subj}</span><span class="n${open.length ? '' : ' none'}">${open.length ? open.length + ' open' : 'tutor found'}</span></li>`;
+}).join('');
+function pick(a) {
+  idx.querySelectorAll('li').forEach((li) => li.classList.toggle('on', li.dataset.a === a));
+  const list = groups[a];
+  document.getElementById('ph').innerHTML = `<b>${a}</b> · ${list.length} post${list.length > 1 ? 's' : ''}`;
+  document.getElementById('pc').innerHTML = list.map((p, i) => mockCard(p.code, i === 0)).join('');
+}
+idx.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) pick(li.dataset.a); });
+pick(order[0]);
+</script>
+</body>
+</html>

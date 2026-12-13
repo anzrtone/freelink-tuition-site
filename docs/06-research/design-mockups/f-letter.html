@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup F: The letter</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:system-ui,'Segoe UI',sans-serif;--c-head:Georgia,serif;--c-fee-font:Georgia,serif;--c-bg:#fff;--c-border:1px solid var(--card-line);--c-bar:1px;--c-bar-color:var(--card-line);--c-radius:0;--c-chip-radius:0;--c-pill-radius:0;--c-btn-radius:0;--c-tag-radius:0;--c-rule:1px solid var(--card-line)}
+/* F. THE LETTER: the home page is a short letter from the students who run FreeLink.
+   One column, a book serif, text links. Feels written, not designed. Nothing decorative. */
+body{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.65}
+.col{max-width:660px;margin:0 auto;padding:0 20px}
+.hd{padding:22px 0 10px}
+.hd .col{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd .fl-logo{--h:40px}
+.hd nav{font:15px system-ui,'Segoe UI',sans-serif;display:flex;gap:14px;flex-wrap:wrap}
+.hd nav a{color:var(--ink-soft)}
+.hd nav a.b{color:var(--brand);font-weight:700}
+.date{margin-top:36px;font:14px system-ui,sans-serif;color:var(--ink-faint)}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin-top:8px;font-weight:700;letter-spacing:-.01em}
+.letter p{margin-top:18px}
+.letter a{color:var(--brand)}
+.letter .eg{margin:26px 0 8px;font:14px system-ui,sans-serif;color:var(--ink-faint)}
+.sign{margin-top:28px}
+.sign .names{font-style:italic}
+.sign small{display:block;font:14px system-ui,sans-serif;color:var(--ink-faint);margin-top:4px}
+.cta{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:16px}
+.cta .btn{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:6px}
+.cta a:not(.btn){color:var(--brand)}
+/* feature: plain price table */
+.prices{margin:56px auto 72px}
+.prices h2{font-size:24px}
+.prices table{width:100%;border-collapse:collapse;margin-top:12px;font-size:17px}
+.prices th,.prices td{text-align:left;padding:12px 0;border-top:1px solid var(--card-line);vertical-align:top}
+.prices td{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700}
+.prices th small{display:block;font:14px system-ui,sans-serif;color:var(--ink-soft);font-weight:400}
+.prices tr:last-child th,.prices tr:last-child td{border-bottom:1px solid var(--card-line)}
+.prices .zero{color:var(--stamp-red)}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup F · The letter · not the live site · <a href="index.html">all directions</a></div>
+<header class="hd">
+  <div class="col">
+    <a href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+    <nav aria-label="Main"><a href="#">Posts</a><a href="#">Match</a><a href="#">Studio</a><a href="#">Headhunting</a><a class="b" href="#">Post a tuition</a></nav>
+  </div>
+</header>
+<main class="col">
+  <article class="letter">
+    <p class="date">Dhaka, December 2026 · <span style="color:var(--stamp-red)">sample wording: the real letter must be the founders’ own story</span></p>
+    <h1>We started FreeLink because tuition media took half our first month’s pay.</h1>
+    <p>Most of us paid for university by teaching. Every new tuition came through a media, and every media wanted 40 to 70 percent of the first month, sometimes before the first salary had even arrived.</p>
+    <p>So we built a board that doesn’t do that. Parents post what they need for free. Tutors see every post and apply for free. When they agree, the tutor keeps the whole salary. We don’t take a cut, not in the first month and not later.</p>
+    <p class="eg">This is what a post looks like. It went up this morning:</p>
+    <div class="tickets" data-cards="FL-0150"></div>
+    <p>We pay for this in other ways: parents who want us to phone tutors and shortlist three pay <a href="#">Tk 300 for Match</a>, and businesses hire us for <a href="#">Studio</a> and <a href="#">Headhunting</a>. You can read exactly <a href="#">how we earn</a>.</p>
+    <div class="sign">
+      <p class="names">[Founder names to fill]</p>
+      <small>Students at [universities to fill]. Write to us on WhatsApp; one of us answers.</small>
+    </div>
+    <div class="cta"><a class="btn" href="#">Post a tuition</a><a href="#">See all open posts</a></div>
+  </article>
+  <section class="prices">
+    <h2>What it costs</h2>
+    <table>
+      <tr><th>Tutors<small>Apply to any post, keep the whole salary</small></th><td class="zero">Tk 0</td></tr>
+      <tr><th>Parents, posting<small>A person checks it and puts it on the board</small></th><td class="zero">Tk 0</td></tr>
+      <tr><th>Parents, FreeLink Match<small>We phone tutors and send three checked names in 24 hours</small></th><td>Tk 300 once</td></tr>
+      <tr><th>Businesses, Studio and Headhunting<small>Studio is quoted per project; Headhunting is paid only when the hire starts</small></th><td>Call us</td></tr>
+    </table>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+</body>
+</html>

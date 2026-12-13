@@ -30,7 +30,7 @@
 .two-col .card{padding:18px 20px}
 .two-col ol{margin-top:4px}
 
-.table-wrap{overflow-x:auto;border:1.5px solid var(--ink);background:var(--paper-dark);border-radius:var(--radius-lg);box-shadow:var(--card-shadow)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--paper-dark);border-radius:var(--radius-lg);box-shadow:var(--card-shadow)}
 .prose table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 .prose th,.prose td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--card-line)}
 .prose thead th{background:var(--brand);color:var(--white);font-weight:600;font-size:.82rem;letter-spacing:.02em}
@@ -41,7 +41,7 @@
 
 .policy-list{list-style:none !important;padding-left:0 !important;display:grid;gap:10px}
 .policy-list li{margin:0}
-.policy-list a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1.5px solid var(--ink);border-left:6px solid var(--brand);border-radius:var(--radius-lg);background:var(--card-bg);box-shadow:var(--card-shadow);text-decoration:none !important;color:var(--ink) !important;font-weight:400 !important}
+.policy-list a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:var(--radius-lg);background:var(--card-bg);box-shadow:var(--card-shadow);text-decoration:none !important;color:var(--ink) !important;font-weight:400 !important}
 .policy-list a b{font-family:var(--font-head);color:var(--brand);font-size:1.02rem}
 .policy-list a span{font-size:.9rem;color:var(--ink-soft)}
 .policy-list a:hover{border-color:var(--accent);border-left-color:var(--accent)}

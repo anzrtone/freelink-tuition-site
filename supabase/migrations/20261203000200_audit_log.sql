@@ -2,7 +2,7 @@
 -- 20261203000200_audit_log.sql
 -- Purpose:     Append-only log of every admin action (ADR-0008, threat T15).
 -- Depends on:  20261203000100_profiles_roles.sql
--- Status:      *** NOT APPLIED *** (written 2026-12-03)
+-- Status:      APPLIED 2026-12-08 by the owner (apply-step1.sql, with 0100). Check: table and RLS made, 0 rows.
 -- Replaces:    docs/04-database/planned-sql/0002_audit_log.sql (removed)
 -- RLS summary: admins select; nobody inserts/updates/deletes through the API.
 --              Rows are written only by log_admin_action() (security definer),

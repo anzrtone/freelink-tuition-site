@@ -1,0 +1,13 @@
+# Vercel demo upload: the static site only (owner 2026-12-05). Internal notes, database files,
+# scripts and local tools stay off it.
+node_modules
+docs
+supabase
+scripts
+prompts
+.claude
+.git
+README.md
+package.json
+.env*
+.vercel

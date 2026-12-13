@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · Post a tuition</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.layout{display:grid;gap:32px}
+.layout > *{min-width:0}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 360px;gap:56px}}
+.more{margin-top:24px;display:grid;border-top:1px solid var(--line)}
+.more label{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+@media (min-width:760px){.more label{grid-template-columns:200px 1fr;gap:24px;align-items:center}}
+.more label span{font-weight:600}
+.more label i{font-style:normal;color:var(--ink-faint);border-bottom:1.5px solid var(--line);padding:6px 0}
+.check{margin-top:18px;display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.check b{flex:none;width:20px;height:20px;border:2px solid var(--ink);border-radius:4px;margin-top:1px}
+.consent{margin-top:8px;font-size:.84rem;color:var(--ink-soft)}
+.consent a{color:var(--brand)}
+.preview h2{font-size:.85rem;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
+.preview p{font-size:.88rem;color:var(--ink-soft);margin-top:10px}
+.preview .alt{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:.95rem}
+.preview .alt a{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body data-page="">
+<main>
+  <section class="ask">
+    <div class="wrap layout">
+      <div>
+        <div class="seg"><span class="on"><span data-i="home"></span>I need a tutor</span><span><span data-i="cap"></span>I want to teach</span></div>
+        <h1 class="q">Tell us what your child needs. It’s free.</h1>
+        <p class="sentence">My child is in <u><span data-i="school"></span>Class 9 ▾</u>, studying <u>English Medium ▾</u>, and needs help with <u><span data-i="book"></span>Maths</u> in <u><span data-i="pin"></span>Mirpur 10</u>, <u><span data-i="cal"></span>3</u> days a week. We can pay up to <u>Tk 6,000</u> a month.</p>
+        <div class="more">
+          <label><span><span data-i="user"></span> Your name</span><i>Shown only to FreeLink</i></label>
+          <label><span><span data-i="phone"></span> Phone number</span><i>01X… (we send tutors’ details here)</i></label>
+          <label><span><span data-i="school"></span> School</span><i>Optional</i></label>
+          <label><span><span data-i="cal"></span> Start date</span><i>e.g. next week</i></label>
+          <label><span><span data-i="pen"></span> Anything else</span><i>e.g. prefer a female tutor, evenings</i></label>
+        </div>
+        <p class="check"><b></b>I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</p>
+        <p class="consent">By sending this you agree that FreeLink may store these details and contact you about tuition. <a href="#">Privacy notice</a></p>
+        <div class="go"><a class="btn" href="#">Post it</a><small>A person checks it and puts it on the board, usually the same day. Your name and number are never shown.</small></div>
+      </div>
+      <aside class="preview">
+        <h2>Your post will look like this on the board</h2>
+        <div class="tickets" id="pv"></div>
+        <p>Tutors near you tap “I’m interested”. We send you their details and you call the ones you like.</p>
+        <p class="alt"><span data-i="target"></span> Rather not sort replies? <a href="e-match.html">FreeLink Match</a> sends 3 checked tutors in 24 hours, from Tk 300.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+<script>
+// live preview of the post being written: same card as the board
+MOCK_POSTS.push({ code: 'FL-0151', grade: 'Class 9', subject: 'Maths', curriculum: 'English Medium', area: 'Mirpur 10', days: 3, fee: 6000, mode: 'Home tuition', gender: 'Any', status: 'available', n: 0, h: 0 });
+document.getElementById('pv').innerHTML = mockCard('FL-0151', true).replace('<span class="int-age">0h</span>', '<span class="int-age">just now</span>').replace('<dd>0h ago</dd>', '<dd>just now</dd>');
+</script>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

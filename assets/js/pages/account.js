@@ -1,3 +1,4 @@
+import { guardStart } from '../lib/page-guard.js';
 import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
@@ -6,17 +7,38 @@ import { $, $$, esc, ago } from '../lib/format.js';
 import { toast } from '../lib/toast.js';
 import { WHATSAPP_LOCAL } from '../config.js';
 import * as acc from '../lib/accounts.js';
+import { keepDraft, clearDraft } from '../lib/form-draft.js';
 
 let s; // session
 
-const STATUS = {
+// Bangla page: lines mixed with the person's own data are written here (GLOSSARY.md); fixed lines come from
+// assets/i18n/bn/account.json. What people typed (names, subjects, areas, codes) sits in .notranslate.
+const BN = document.documentElement.getAttribute('data-lang') === 'bn';
+const L = (en, bn) => (BN ? bn : en);
+const NT = (v) => `<span class="notranslate">${esc(v)}</span>`;
+function agoL(t) {
+  if (!BN) return ago(t);
+  const m = Math.max(1, Math.round((Date.now() - t) / 60000));
+  if (m < 60) return m + ' মিনিট আগে';
+  const h = Math.round(m / 60);
+  return h < 24 ? h + ' ঘণ্টা আগে' : Math.round(h / 24) + ' দিন আগে';
+}
+
+const STATUS = BN ? {
+  pending: ['অনুমোদনের অপেক্ষায়', 'pending'],
+  available: ['বোর্ডে খালি আছে', 'available'],
+  matched: ['ম্যাচ হয়েছে', 'matched'],
+  unavailable: ['বন্ধ', 'unavailable'],
+} : {
   pending: ['Waiting for approval', 'pending'],
   available: ['Open on the board', 'available'],
   matched: ['Matched', 'matched'],
   unavailable: ['Closed', 'unavailable'],
 };
-const AUD_LABEL = { guardian: 'Guardian', tutor: 'Tutor', student: 'Student', business: 'Business' };
-const ROLE_LABEL = { guardian: 'Guardian', tutor: 'Tutor', student: 'Student', admin: 'Admin', studio_client: 'Studio client', employer: 'Employer', candidate: 'Job candidate' };
+const AUD_LABEL = BN ? { guardian: 'অভিভাবক', tutor: 'টিউটর', student: 'শিক্ষার্থী', business: 'ব্যবসা' }
+  : { guardian: 'Guardian', tutor: 'Tutor', student: 'Student', business: 'Business' };
+const ROLE_LABEL = BN ? { guardian: 'অভিভাবক', tutor: 'টিউটর', student: 'শিক্ষার্থী', admin: 'অ্যাডমিন', studio_client: 'Studio ক্লায়েন্ট', employer: 'নিয়োগকর্তা', candidate: 'চাকরিপ্রার্থী' }
+  : { guardian: 'Guardian', tutor: 'Tutor', student: 'Student', admin: 'Admin', studio_client: 'Studio client', employer: 'Employer', candidate: 'Job candidate' };
 const icon = (path) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
 const I = {
   arrow: icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
@@ -33,9 +55,9 @@ function renderHead() {
   const p = s.profile;
   $('#hiName').textContent = acc.firstName(s) + '.';
   $('#email').textContent = s.user.email;
-  $('#audLabel').textContent = audience() ? 'My account · ' + AUD_LABEL[audience()] : 'My account';
+  $('#audLabel').textContent = L('My account', 'আমার অ্যাকাউন্ট') + (audience() ? ' · ' + AUD_LABEL[audience()] : '');
   $('#badges').innerHTML = s.roles.map((r) => `<span class="role-chip role-${r}">${esc(ROLE_LABEL[r] || r)}</span>`).join('')
-    + (s.tutor?.checked_at ? `<span class="role-chip role-checked">${I.check}Checked tutor</span>` : '');
+    + (s.tutor?.checked_at ? `<span class="role-chip role-checked">${I.check}${L('Checked tutor', 'যাচাই করা টিউটর')}</span>` : '');
 
   const parts = [];
   if (p.status === 'suspended') parts.push(`<div class="banner banner-err"><b>This account is suspended.</b> You can look around, but you can’t post or apply. If this is a mistake, message FreeLink on WhatsApp ${WHATSAPP_LOCAL}.</div>`);
@@ -57,12 +79,12 @@ async function guardianSection() {
   const items = posts.map((x) => `
     <li class="req">
       <div class="req-top">
-        <span class="req-code">${x.code ? esc(x.code) : 'New request'}</span>${pill(x.status)}
+        <span class="req-code">${x.code ? NT(x.code) : L('New request', 'নতুন অনুরোধ')}</span>${pill(x.status)}
       </div>
-      <h3>${esc([x.grade, x.subject].filter(Boolean).join(' · ') || 'Tuition request')}</h3>
-      <p class="req-meta">${esc([x.area, x.budget].filter(Boolean).join(' · '))}${x.area || x.budget ? ' · ' : ''}sent ${ago(Date.parse(x.created_at))}</p>
+      <h3 class="notranslate">${esc([x.grade, x.subject].filter(Boolean).join(' · ') || L('Tuition request', 'টিউশনের অনুরোধ'))}</h3>
+      <p class="req-meta notranslate">${esc([x.area, x.budget].filter(Boolean).join(' · '))}${x.area || x.budget ? ' · ' : ''}${L('sent ' + ago(Date.parse(x.created_at)), agoL(Date.parse(x.created_at)) + ' পাঠানো')}</p>
       <div class="req-foot">
-        <span class="req-count">${I.users}<b>${x.interest_count}</b> tutor${x.interest_count === 1 ? '' : 's'} interested</span>
+        <span class="req-count">${I.users}${BN ? `<b>${x.interest_count}</b> জন টিউটর আগ্রহী` : `<b>${x.interest_count}</b> tutor${x.interest_count === 1 ? '' : 's'} interested`}</span>
         ${['pending', 'available'].includes(x.status) ? `<button class="linkish" type="button" data-close="${esc(x.id)}">Close request</button>` : ''}
         ${x.code && x.status !== 'pending' ? `<a class="linkish" href="${withMode('/posts/?id=' + encodeURIComponent(x.code))}">View on board</a>` : ''}
       </div>
@@ -76,7 +98,7 @@ async function guardianSection() {
     </div>
     <div id="reqFormBox"></div>
     ${posts.length ? `<ul class="req-list">${items}</ul>` : `<div class="empty"><p><b>No requests yet.</b> Tell us what your child needs and we post it for free. Tutors apply, and FreeLink sends you their details.</p></div>`}
-    <p class="fine">When tutors apply, FreeLink passes their details to you and you contact the ones you like.</p>
+    <p class="fine">When tutors apply, FreeLink passes their details to you and you contact the ones you like. Before you meet one, see <a href="${withMode('/safety/')}">how to meet a tutor safely</a>.</p>
   </section>
   <section class="acc-card upsell">
     <div class="eyebrow">Short on time?</div>
@@ -100,7 +122,7 @@ function requestForm() {
     </div>
     <div class="row2">
       <div class="field"><label for="rBudget">Budget</label><input id="rBudget" placeholder="e.g. Tk 5,000 / month"></div>
-      <div class="field"><label for="rDays">Days per week</label><select id="rDays"><option value="">Choose…</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option>${n}</option>`).join('')}</select></div>
+      <div class="field"><label for="rDays">Days per week</label><select id="rDays" required><option value="">Choose…</option>${[1, 2, 3, 4, 5, 6, 7].map((n) => `<option>${n}</option>`).join('')}</select></div>
     </div>
     <div class="row2">
       <div class="field"><label for="rGender">Tutor</label><select id="rGender"><option value="Any">Any</option><option>Female</option><option>Male</option></select></div>
@@ -109,7 +131,8 @@ function requestForm() {
     <div class="field"><label for="rNotes">Notes</label><textarea id="rNotes" rows="2" placeholder="Anything else that helps (no child’s name, please)"></textarea></div>
     <div class="form-error" id="rErr" role="alert" hidden></div>
     <div class="btn-row"><button class="btn btn-primary" type="submit">Send request</button><button class="btn btn-ghost" type="button" data-cancel-request>Cancel</button></div>
-    <p class="fine">We use the name and phone on your account (${esc(s.profile.phone || 'add a phone number first')}). No home address needed.</p>
+    <p class="fine">${BN ? `আপনার অ্যাকাউন্টের নাম ও ফোন নম্বর ব্যবহার করব (${s.profile.phone ? NT(s.profile.phone) : 'আগে একটি ফোন নম্বর যোগ করুন'})। বাসার ঠিকানা লাগবে না।`
+      : `We use the name and phone on your account (${esc(s.profile.phone || 'add a phone number first')}). No home address needed.`}</p>
   </form>`;
 }
 
@@ -130,21 +153,21 @@ async function tutorSection() {
   const applied = new Set(mine.map((m) => m.post_id));
   const fits = open.filter((x) => !applied.has(x.id)).map((x) => ({ x, n: scorePost(x, t) }))
     .filter((r) => r.n > 0).sort((a, b) => b.n - a.n || Date.parse(b.x.created_at) - Date.parse(a.x.created_at)).slice(0, 5);
-  const chips = (arr) => (arr || []).length ? arr.map((v) => `<span class="chip">${esc(v)}</span>`).join('') : '<span class="muted">Not added yet</span>';
+  const chips = (arr) => (arr || []).length ? arr.map((v) => `<span class="chip notranslate">${esc(v)}</span>`).join('') : `<span class="muted">${L('Not added yet', 'এখনো যোগ করা হয়নি')}</span>`;
   return `
   <section class="acc-card" id="fits">
     <div class="acc-card-head"><div><div class="eyebrow">For tutors</div><h2>Tuitions that fit you</h2></div>
       <a class="linkish" href="${withMode('/posts/')}">All open tuitions</a></div>
     ${fits.length ? `<ul class="fit-list">${fits.map(({ x }) => `
-      <li><div><b>${esc([x.grade, x.subject].filter(Boolean).join(' · '))}</b>
-        <span class="req-meta">${esc([x.area, x.mode, x.budget].filter(Boolean).join(' · '))}</span></div>
+      <li><div><b class="notranslate">${esc([x.grade, x.subject].filter(Boolean).join(' · '))}</b>
+        <span class="req-meta notranslate">${esc([x.area, BN && /home/i.test(x.mode || '') ? 'হোম টিউশন' : BN && /online/i.test(x.mode || '') ? 'অনলাইন' : x.mode, x.budget].filter(Boolean).join(' · '))}</span></div>
         <a class="btn btn-primary btn-sm" href="${withMode('/posts/?id=' + encodeURIComponent(x.code || x.id) + '&apply=1')}">I’m interested</a></li>`).join('')}</ul>`
       : `<div class="empty"><p><b>Nothing matches your subjects and areas right now.</b> New tuitions are posted every day. Add more subjects or areas to see more.</p></div>`}
   </section>
   <section class="acc-card" id="apps">
     <div class="acc-card-head"><div><div class="eyebrow">History</div><h2>My applications</h2></div></div>
     ${mine.length ? `<ul class="app-list">${mine.map((m) => `
-      <li><span class="req-code">${esc(m.code || '')}</span><span class="app-what">${esc([m.grade, m.subject].filter(Boolean).join(' · '))}</span>${pill(m.status)}<span class="req-meta">${ago(Date.parse(m.created_at))}</span></li>`).join('')}</ul>`
+      <li><span class="req-code notranslate">${esc(m.code || '')}</span><span class="app-what notranslate">${esc([m.grade, m.subject].filter(Boolean).join(' · '))}</span>${pill(m.status)}<span class="req-meta">${agoL(Date.parse(m.created_at))}</span></li>`).join('')}</ul>`
       : `<div class="empty"><p>You haven’t applied to anything yet. When you tap “I’m interested” while logged in, it shows up here.</p></div>`}
     <p class="fine">If a guardian picks you, they contact you directly. You never pay FreeLink.</p>
   </section>
@@ -152,11 +175,11 @@ async function tutorSection() {
     <div class="acc-card-head"><div><div class="eyebrow">Shown to FreeLink, not public</div><h2>My tutor profile</h2></div>
       <button class="btn btn-ghost btn-sm" type="button" data-edit-tutor>Edit</button></div>
     <dl class="prof">
-      <div><dt>University</dt><dd>${esc(t.university || '') || '<span class="muted">Not added yet</span>'}</dd></div>
+      <div><dt>University</dt><dd>${t.university ? NT(t.university) : `<span class="muted">${L('Not added yet', 'এখনো যোগ করা হয়নি')}</span>`}</dd></div>
       <div><dt>Subjects</dt><dd>${chips(t.subjects)}</dd></div>
       <div><dt>Areas</dt><dd>${chips(t.areas)}</dd></div>
       <div><dt>Curricula</dt><dd>${chips(t.curricula)}</dd></div>
-      <div><dt>Status</dt><dd>${t.available === false ? 'Not taking new students' : 'Taking new students'} · ${t.checked_at ? 'Checked by FreeLink' : 'Not checked yet'}</dd></div>
+      <div><dt>Status</dt><dd>${t.available === false ? L('Not taking new students', 'নতুন শিক্ষার্থী নিচ্ছেন না') : L('Taking new students', 'নতুন শিক্ষার্থী নিচ্ছেন')} · ${t.checked_at ? L('Checked by FreeLink', 'FreeLink যাচাই করেছে') : L('Not checked yet', 'এখনো যাচাই হয়নি')}</dd></div>
     </dl>
     <div id="tutorFormBox"></div>
   </section>`;
@@ -192,15 +215,17 @@ function studentSection() {
   return `
     <section class="acc-card upsell">
       <div class="eyebrow">For students</div>
-      <h2>Need help with ${subj ? esc(subj) : 'a subject'}? <span class="hand">Let’s get you a tutor.</span></h2>
+      <h2>${BN ? `${subj ? NT(subj) + '-এ' : 'কোনো বিষয়ে'} সাহায্য দরকার? <span class="hand">চলুন একজন টিউটর খুঁজে দিই।</span>`
+        : `Need help with ${subj ? esc(subj) : 'a subject'}? <span class="hand">Let’s get you a tutor.</span>`}</h2>
       <p>Tutors on FreeLink are university students who did well in the same exams you’re sitting. A parent posts a free request, tutors apply, and your parent picks. Or they can use FreeLink Match and we shortlist 3 checked tutors for them.</p>
       <ol class="kid-steps">
         <li><b>Look around.</b> See what tutors near you charge on the board.</li>
-        <li><b>Send it to a parent.</b> One tap. The message already says what you need${what ? ' (' + esc(what) + ')' : ''}.</li>
+        <li>${BN ? `<b>মা-বাবাকে পাঠান।</b> এক চাপেই। মেসেজে আপনার কী দরকার তা লেখা আছে${what ? ' (' + NT(what) + ')' : ''}।`
+          : `<b>Send it to a parent.</b> One tap. The message already says what you need${what ? ' (' + esc(what) + ')' : ''}.`}</li>
         <li><b>Start learning.</b> Your parent picks a tutor and you’re set.</li>
       </ol>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener"><img class="brand-ico" src="/assets/img/brand/whatsapp.svg" alt="" width="20" height="20">Send this to a parent</a>
+        <a class="btn btn-primary" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener"><span data-i="wa"></span>Send this to a parent</a>
         <a class="btn btn-ghost" href="${withMode('/posts/')}">See open tuitions</a>
       </div>
       <p class="muted small">Under 18? We only keep your class and subjects. Never your school, address or phone unless you add it.</p>
@@ -225,7 +250,7 @@ function businessSection() {
       <ul class="ticks"><li>${I.check}A shortlist of checked candidates, not a pile of CVs</li><li>${I.check}Teachers, developers and more</li><li>${I.check}No hire, no fee</li></ul>
       <a class="btn btn-primary" href="${withMode('/headhunting/#brief')}">Send a hiring brief ${I.arrow}</a>
     </section>`;
-  const org = o.org_name ? `<p class="biz-org">For <b>${esc(o.org_name)}</b></p>` : '';
+  const org = o.org_name ? `<p class="biz-org">${BN ? `<b class="notranslate">${esc(o.org_name)}</b>-এর জন্য` : `For <b>${esc(o.org_name)}</b>`}</p>` : '';
   return org + (needs[0] === 'hiring' ? hiring + (needs.includes('studio') ? studio : '') : studio + (needs.includes('hiring') ? hiring : ''));
 }
 
@@ -275,16 +300,16 @@ const errIn = (id, m) => { const e = $(id); e.textContent = m; e.hidden = false;
 document.addEventListener('click', async (e) => {
   const t = e.target.closest('button, a');
   if (!t) return;
-  if (t.matches('[data-new-request]')) { $('#reqFormBox').innerHTML = requestForm(); $('#rSubj').focus(); }
+  if (t.matches('[data-new-request]')) { $('#reqFormBox').innerHTML = requestForm(); keepDraft($('#reqForm'), { key: 'account-request' }); $('#rSubj').focus(); }
   if (t.matches('[data-cancel-request]')) $('#reqFormBox').innerHTML = '';
   if (t.matches('[data-close]')) {
-    if (!confirm('Close this request? Tutors will no longer be able to apply.')) return;
-    try { await acc.closeMyPost(t.dataset.close); toast('Request closed'); render(); } catch (ex) { toast(ex.message); }
+    if (!confirm(L('Close this request? Tutors will no longer be able to apply.', 'অনুরোধটি বন্ধ করবেন? টিউটররা আর আগ্রহ জানাতে পারবেন না।'))) return;
+    try { await acc.closeMyPost(t.dataset.close); toast(L('Request closed', 'অনুরোধ বন্ধ হয়েছে')); render(); } catch (ex) { toast(ex.message); }
   }
   if (t.matches('[data-edit-tutor], [data-become-tutor]')) { $('#tutorFormBox').innerHTML = tutorForm(s.tutor || {}); $('#tfSubj').focus(); }
   if (t.matches('[data-cancel-tutor]')) $('#tutorFormBox').innerHTML = '';
   if (t.matches('[data-add-role]')) {
-    try { s = await acc.addRole(t.dataset.addRole); toast('Added: ' + ROLE_LABEL[t.dataset.addRole]); render(); } catch (ex) { toast(ex.message); }
+    try { s = await acc.addRole(t.dataset.addRole); toast(L('Added: ', 'যোগ হয়েছে: ') + ROLE_LABEL[t.dataset.addRole]); render(); } catch (ex) { toast(ex.message); }
   }
   if (t.matches('[data-export]')) {
     const data = await acc.exportMyData();
@@ -303,11 +328,13 @@ document.addEventListener('submit', async (e) => {
   const f = e.target;
   if (f.id === 'reqForm') {
     if (!$('#rSubj').value.trim()) return errIn('#rErr', 'Add the subject(s) you need.');
+    if (!$('#rDays').value) return errIn('#rErr', 'Choose how many days a week.');
     try {
       await acc.submitPostRequest({
         subject: $('#rSubj').value, grade: $('#rGrade').value, curriculum: $('#rCurr').value, area: $('#rArea').value,
         budget: $('#rBudget').value, days_per_week: $('#rDays').value, tutor_gender: $('#rGender').value, mode: $('#rMode').value, notes: $('#rNotes').value,
       });
+      clearDraft('account-request');
       toast('Request sent. FreeLink will check it and put it on the board.');
       render();
     } catch (ex) { errIn('#rErr', ex.message); }
@@ -354,4 +381,4 @@ async function start() {
   $('#app').hidden = false;
   await render();
 }
-start();
+guardStart(start);

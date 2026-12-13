@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeLink Tuition — Tutor matching in Bangladesh. Tutors pay nothing.</title>
 <meta name="description" content="FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. Tutors pay no media fee and no commission. Guardians post for free.">
@@ -11,7 +12,6 @@
 <link rel="stylesheet" href="/assets/css/components.css">
 <link rel="stylesheet" href="/assets/css/pages/home.css">
 <script>document.documentElement.classList.add('js')</script>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -19,118 +19,62 @@
 
 <main id="main">
 
-<section id="home" class="hero ruled margined">
+<!-- Parent mode (owner 2026-12-05): a parent's home is the request itself, not the tutors' job board.
+     The board and the tutor numbers live on /posts/ ("I want to teach"). -->
+<section class="ask" id="join">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">By students, for students</div>
-        <h1 class="headline">
-          <span class="strike">Tuition agencies take a cut</span>
-          <span class="corrected">we don't</span><br>
-          Find your tutor, directly.
-        </h1>
-        <p class="lede">FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. Tutors pay no media fee and no commission, so they keep every taka. Guardians post for free, or let a FreeLink matcher shortlist tutors for a one-time fee.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/join/guardian/">Find a tutor</a>
-          <a class="btn btn-ghost" href="/join/tutor/">Become a tutor</a>
-        </div>
-        <div class="hero-note"><span class="check">✓</span> Free to join. Free to browse. Tutors never pay.</div>
-      </div>
+    <div class="seg" role="group" aria-label="Who are you?"><a class="on" href="/" aria-current="page"><span data-i="home"></span>I need a tutor</a><a href="/posts/"><span data-i="cap"></span>I want to teach</a></div>
+    <h1 class="q">Find a tutor for your child.</h1>
+    <p class="lede">Fill in the blanks. Tutors who teach that subject near you get in touch, and you choose who to meet. It’s free.</p>
+    <form class="ask-form" action="/join/guardian/" method="get" novalidate>
+      <p class="sentence">My child is in
+        <label class="blank"><span data-i="school"></span><span class="sr-only">Class</span><select name="Grade" required><option value="">which class?</option><option>Play group</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>SSC candidate</option><option>HSC 1st year</option><option>HSC 2nd year</option><option>O Level</option><option>AS Level</option><option>A2 Level</option><option>Admission prep</option></select></label>,
+        studying
+        <label class="blank"><span class="sr-only">Curriculum</span><select name="Curriculum"><option value="">which medium?</option><option>Bangla medium</option><option>English medium</option><option>English version</option><option>Madrasah</option><option>Other</option></select></label>,
+        and needs help with
+        <label class="blank"><span data-i="book"></span><span class="sr-only">Subjects</span><input name="Subjects needed" placeholder="which subjects?" size="12" required></label>
+        in
+        <label class="blank"><span data-i="pin"></span><span class="sr-only">Area</span><input name="Area" placeholder="which area?" size="10" required></label>,
+        <label class="blank"><span data-i="cal"></span><span class="sr-only">Days per week</span><select name="Days per week" required><option value="">how many?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+        days a week. We can pay up to
+        <label class="blank"><span class="sr-only">Budget per month</span><input name="Budget" placeholder="how much?" size="8"></label>
+        a month.</p>
+      <p class="form-error" id="askErr" role="alert" hidden></p>
+      <div class="go"><button class="btn btn-primary" type="submit">Next: your name and number</button></div>
+      <ul class="ask-facts">
+        <li><span data-i="check"></span>Free to post. You pay the tutor directly.</li>
+        <li><span data-i="check"></span>Your name and number are never shown on the board.</li>
+        <li><span data-i="check"></span>A person at FreeLink reads every request, usually the same day.</li>
+      </ul>
+    </form>
+  </div>
+</section>
 
-      <div class="stamp-panel">
-        <div class="stamp">
-          <div class="big">0%</div>
-          <div class="small">Taken from tutors, ever</div>
-        </div>
-        <div class="grade-row">
-          <div class="grade"><div class="num">500+</div><div class="label">Active tutors</div></div>
-          <div class="grade"><div class="num">100+</div><div class="label">Students helped</div></div>
-          <div class="grade"><div class="num">15+</div><div class="label">Subjects covered</div></div>
-          <div class="grade"><div class="num">20+</div><div class="label">Areas served</div></div>
-        </div>
-      </div>
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>What happens after you post?</h2>
+    <ol class="steps">
+      <li><div><b><span data-i="pen"></span>We check your request</b><span>A person at FreeLink reads it and puts it on the board without your name or number.</span></div><small>Same day</small></li>
+      <li><div><b><span data-i="board"></span>Tutors who fit say they’re interested</b><span>Tutors who teach that subject in your area tap “I’m interested”. We send you their details.</span></div><small>Usually 1–2 days</small></li>
+      <li><div><b><span data-i="phone"></span>You call and choose</b><span>Talk to the ones you like and meet them first. Agree the fee and days directly with the tutor. <a href="/safety/">How to meet a tutor safely</a></span></div><small>You decide</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>What does it cost you?</h2>
+    <div class="answers">
+      <div><b><span data-i="home"></span>Posting a request</b><p>Free. You pay your tutor directly, the fee you agree with them. FreeLink takes nothing from it.</p></div>
+      <div><b><span data-i="cap"></span>Why tutors don’t charge more</b><p>Tutors don’t pay FreeLink a media fee either, so there’s no commission for them to make back from you.</p></div>
+      <div><b><span data-i="target"></span>If you’d rather not choose yourself</b><p>FreeLink Match is optional: a person phones tutors, sees their ID and sends you 3 that fit, within 24 hours, for a one-time Tk 300–500. <a href="/match/">How Match works</a></p></div>
     </div>
   </div>
 </section>
 
-<section id="how">
+<section class="sec">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">The exercise</div>
-      <h2>Three steps, no shortcuts skipped</h2>
-      <p>Getting matched on FreeLink Tuition works the same simple way whether you're a guardian looking for help or a student ready to teach.</p>
-    </div>
-    <div class="exercises">
-      <div class="exercise reveal">
-        <div class="qnum">Q1.</div>
-        <h3>Tell us what you need</h3>
-        <p>Guardians register the class, subjects, area and budget. Tutors register what they teach and where.</p>
-      </div>
-      <div class="exercise reveal">
-        <div class="qnum">Q2.</div>
-        <h3>Post and apply</h3>
-        <p>FreeLink posts each request on the board. Tutors filter by area, subject and pay, then tap “I'm interested”.</p>
-      </div>
-      <div class="exercise reveal">
-        <div class="qnum">Q3.</div>
-        <h3>Match and start</h3>
-        <p>FreeLink sends the guardian the interested tutors’ details, and they talk directly. Want it done for you? <a href="/match/">FreeLink Match</a> calls, checks and shortlists. FreeLink never takes a cut of the tutor’s pay.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="why" class="chalkboard">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">On the board</div>
-      <h2>Why guardians and tutors choose FreeLink</h2>
-      <p>Every point here exists because of one decision: we never take a cut of a tutor&#39;s pay.</p>
-    </div>
-    <div class="checklist">
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>Zero media fee</h3><p>Student tutors keep 100 percent of what they earn. No commission from tutors, no hidden cut.</p></div></div>
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>Free to join</h3><p>Creating a profile and browsing is free for guardians and tutors. <a href="/match/">FreeLink Match</a> is an optional paid extra for guardians, from Tk 300.</p></div></div>
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>Flexible scheduling</h3><p>Find a tutor who matches your family's routine, not the other way around.</p></div></div>
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>Wide area coverage</h3><p>Available across Dhaka, Chittagong, Sylhet, and more areas as we grow.</p></div></div>
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>Quality tutors</h3><p>Connect with capable students from leading universities across Bangladesh.</p></div></div>
-      <div class="check-item reveal"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.7 3.7L17.5 8.5"/></svg></span><div><h3>No hidden costs</h3><p>What you agree with your tutor or student is exactly what changes hands.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="posts">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">The noticeboard</div>
-      <h2>Open tuition posts</h2>
-      <p>Every request a guardian submits shows up here. Tutors can browse and mark interest, and FreeLink passes their details to the guardian.</p>
-      <p><a class="btn btn-primary posts-cta" href="/posts/">See the open posts</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="join">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Turn the page</div>
-      <h2>Ready to get started</h2>
-      <p>Join the guardians and student tutors already connected through FreeLink Tuition.</p>
-    </div>
-    <div class="join-grid">
-      <div class="card join-card reveal">
-        <div class="tab-label">For guardians</div>
-        <h3>Find a tutor</h3>
-        <p>Tell us what you need and we post it for free. Want us to shortlist for you? Try <a href="/match/">FreeLink Match</a>.</p>
-        <a class="btn btn-primary" href="/join/guardian/">Register as a guardian</a>
-      </div>
-      <div class="card join-card reveal">
-        <div class="tab-label">For tutors</div>
-        <h3>Become a tutor</h3>
-        <p>List what you teach and where. Keep every taka you earn from your students.</p>
-        <a class="btn btn-primary" href="/join/tutor/">Register as a tutor</a>
-      </div>
-    </div>
-    <p class="match-line reveal">Rather have someone do the sorting for you? <a href="/match/">Try FreeLink Match</a>.</p>
+    <p class="note">Questions? <a href="https://wa.me/8801963774455">WhatsApp a person at FreeLink</a> or call 01963774455. Are you a tutor? <a href="/posts/">See open tuitions</a>.</p>
   </div>
 </section>
 

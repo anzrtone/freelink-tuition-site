@@ -5,6 +5,7 @@
 // Pages are not secret; data is. Hiding things here is cosmetic, RLS is the real lock.
 import { isMock, withMode } from '../mode.js';
 import { ACCOUNTS_LIVE } from '../config.js';
+import { homeFor } from './side.js';
 
 export const accountsEnabled = isMock || ACCOUNTS_LIVE;
 
@@ -42,9 +43,14 @@ export function safeNext(fallback = '/account/') {
   return n.startsWith('/') && !n.startsWith('//') ? n : fallback;
 }
 export const loginUrl = (next = location.pathname + location.search) => withMode('/login/?next=' + encodeURIComponent(next));
-export function afterLogin(s, next = safeNext()) {
-  if (!isOnboarded(s)) return withMode('/welcome/?next=' + encodeURIComponent(next));
-  return withMode(next);
+// With no particular page to go back to (none, home or the account page), people land on their own
+// side: parents and students on "find a tutor", tutors on the board, businesses on /business/ (side.js).
+// Admins keep the account page.
+export const ownLanding = (s, next) =>
+  (!next || next === '/' || next === '/account/') ? (isAdmin(s) ? '/account/' : homeFor(s)) : next;
+export function afterLogin(s, next = safeNext('')) {
+  if (!isOnboarded(s)) return withMode('/welcome/' + (next ? '?next=' + encodeURIComponent(next) : ''));
+  return withMode(ownLanding(s, next));
 }
 
 /** On pages that need a user: returns the session, or sends them to log in / onboarding. */

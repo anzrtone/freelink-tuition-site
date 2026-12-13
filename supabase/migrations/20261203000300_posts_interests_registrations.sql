@@ -11,10 +11,18 @@
 --                                  their own row, tutors read their own history
 --                registrations   reads closed to the public; linked to a profile by email
 -- Depends on:  20261203000100, 20261203000200, and the live tables (baseline).
--- Status:      *** NOT APPLIED *** (written 2026-12-03 from the owner's schema export)
+-- Status:      APPLIED 2026-12-08 by the owner (apply-step2.sql). Check: old rule gone, board 2 posts, visitors read-only, spam brake on, 31 interests and 2 posts kept. Checked from outside: board newest first, live counts 19 + 12.
 -- Replaces:    docs/04-database/planned-sql/0003_posts_hardening.sql (removed)
 --
--- BEFORE APPLYING ON LIVE (runbook supabase-first-setup), save today's state and read it:
+-- Live state is known (snapshot 2026-12-08, docs/04-database/live-snapshot/): RLS on for all
+-- three tables; posts has no policies; post_interests has "Anyone can express interest"
+-- (anon insert, check true), which this file DROPS: permissive policies are OR'ed, so
+-- leaving it would cancel every check below. registrations keeps its two live policies
+-- (signed-in users insert/read rows with their own email). A trigger keeps
+-- posts.interest_count; it stays. No FL codes were ever used: post_code_seq starts at 1.
+-- The Apps Script does not write posts or registrations with the anon key.
+--
+-- Original pre-access notes (kept for the record): save today's state and read it:
 --   select tablename, policyname, cmd, roles, qual, with_check from pg_policies
 --     where schemaname = 'public';
 --   select relname, relrowsecurity from pg_class
@@ -39,17 +47,20 @@
 --
 -- Rollback (in this order):
 --   drop view if exists public.posts_public;
---   create view public.posts_public as <definition saved above>;
+--   create view public.posts_public as select id, created_at, status, subject, curriculum, grade, institution_name, budget, start_date, notes, interest_count from public.posts order by created_at desc;
+--   revoke all on public.posts_public from anon, authenticated;
 --   grant select on public.posts_public to anon, authenticated;
 --   drop policy if exists posts_owner_select on public.posts;
---   drop policy if exists posts_admin_all on public.posts;
+--   drop policy if exists posts_admin_select on public.posts;
 --   drop policy if exists interests_anon_insert on public.post_interests;
 --   drop policy if exists interests_user_insert on public.post_interests;
 --   drop policy if exists interests_tutor_select_own on public.post_interests;
---   drop policy if exists interests_admin_all on public.post_interests;
+--   drop policy if exists interests_admin_select on public.post_interests;
+--   drop trigger if exists post_interests_limits on public.post_interests;
+--   drop function if exists public.check_interest_limits();
+--   create policy "Anyone can express interest" on public.post_interests for insert to anon with check (true);
 --   drop policy if exists registrations_admin_select on public.registrations;
 --   drop policy if exists registrations_select_own on public.registrations;
---   (re-create the policies saved above; set RLS back to what relrowsecurity showed)
 --   drop trigger if exists link_registrations_on_profile on public.profiles;
 --   drop function if exists public.link_registrations();
 --   drop function if exists public.post_is_open(uuid);
@@ -113,8 +124,10 @@ alter table public.posts enable row level security;
 create policy posts_owner_select on public.posts
   for select to authenticated using (owner_profile_id = auth.uid());
 
-create policy posts_admin_all on public.posts
-  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- Admins READ the table directly; every admin change goes through the audited RPCs
+-- (0500). No admin write policy, so nobody can change posts without an audit row.
+create policy posts_admin_select on public.posts
+  for select to authenticated using (public.is_admin());
 
 -- Only if step 1 above shows the Apps Script inserts posts with the anon key:
 -- create policy posts_anon_insert_pending on public.posts for insert to anon
@@ -132,8 +145,14 @@ create view public.posts_public as
          p.area, p.days_per_week, p.fee_tk, p.tutor_gender, p.mode,
          (select count(*) from public.post_interests i where i.post_id = p.id)::int as interest_count
   from public.posts p
-  where p.status <> 'pending' and p.deleted_at is null;
+  where p.status <> 'pending' and p.deleted_at is null
+  order by p.created_at desc;   -- the live site (origin/main) asks without sorting and relies on this
 grant select on public.posts_public to anon, authenticated;
+-- Supabase's default privileges give anon and authenticated ALL on a new view, and a
+-- one-table view owned by postgres can be written through without RLS. Read only, always
+-- (security check 2026-12-08, hotfix 0050).
+revoke insert, update, delete, truncate, references, trigger
+  on public.posts_public from anon, authenticated;
 
 -- ---------- post_interests ----------
 alter table public.post_interests
@@ -152,6 +171,10 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 revoke all on function public.post_is_open(uuid) from public, anon, authenticated;
 grant execute on function public.post_is_open(uuid) to anon, authenticated;
+
+-- Live's old "Anyone can express interest" (check true) must go: permissive policies are
+-- OR'ed, so with it in place none of the checks below would apply.
+drop policy if exists "Anyone can express interest" on public.post_interests;
 
 -- Today's path (browser, anon key). The site sends the phone as typed, so the check
 -- allows spaces and dashes (the browser already validates 11 digits).
@@ -178,8 +201,33 @@ create policy interests_user_insert on public.post_interests
 create policy interests_tutor_select_own on public.post_interests
   for select to authenticated using (tutor_profile_id = auth.uid());
 
-create policy interests_admin_all on public.post_interests
-  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy interests_admin_select on public.post_interests
+  for select to authenticated using (public.is_admin());
+
+-- Spam brake on "I'm interested" (anon or signed in). Counts need every row, which the
+-- inserting user cannot see, so this is a security definer trigger. Phones are compared
+-- by their last 11 digits, so "+88 01812-345678" and "01812345678" are the same number.
+--   one interest per phone per post · 15 per phone per 24 hours · 200 per post
+create or replace function public.check_interest_limits()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare ph text := right(regexp_replace(coalesce(new.tutor_phone, ''), '[^0-9]', '', 'g'), 11);
+begin
+  if exists (select 1 from public.post_interests i where i.post_id = new.post_id
+             and right(regexp_replace(coalesce(i.tutor_phone, ''), '[^0-9]', '', 'g'), 11) = ph) then
+    raise exception 'this phone number is already interested in this tuition' using errcode = '23505';
+  end if;
+  if (select count(*) from public.post_interests i where i.created_at > now() - interval '24 hours'
+      and right(regexp_replace(coalesce(i.tutor_phone, ''), '[^0-9]', '', 'g'), 11) = ph) >= 15 then
+    raise exception 'too many interests from this phone today, try again tomorrow' using errcode = '54000';
+  end if;
+  if (select count(*) from public.post_interests i where i.post_id = new.post_id) >= 200 then
+    raise exception 'this tuition has enough interested tutors' using errcode = '54000';
+  end if;
+  return new;
+end $$;
+revoke all on function public.check_interest_limits() from public, anon, authenticated;
+create trigger post_interests_limits before insert on public.post_interests
+  for each row execute function public.check_interest_limits();
 
 grant insert on public.post_interests to anon, authenticated;
 grant select on public.post_interests to authenticated;

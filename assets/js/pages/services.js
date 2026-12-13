@@ -8,6 +8,17 @@ import '../components/site-header.js';
 import '../components/site-footer.js';
 import { initReveal } from '../lib/reveal.js';
 import { WHATSAPP_INTL } from '../config.js';
+import { keepDraft } from '../lib/form-draft.js';
+import { FACTS, isPlaceholder } from '../business-facts.js';
+
+// Prices, times and promises come from one file (business-facts.js). Placeholders still in
+// [brackets] are highlighted in mock mode so the owner can find them.
+for (const el of document.querySelectorAll('[data-fact]')) {
+  const v = FACTS[el.dataset.fact];
+  if (v === undefined) { console.warn('[facts] unknown key', el.dataset.fact); continue; }
+  if (el.textContent !== v) { if (isMock) console.warn('[facts] HTML fallback differs for', el.dataset.fact); el.textContent = v; }
+  if (isMock && isPlaceholder(v)) { el.classList.add('fact-tbd'); el.title = 'Placeholder: set it in assets/js/business-facts.js'; }
+}
 
 initReveal();
 
@@ -29,10 +40,12 @@ function composeMessage(form) {
 
 for (const form of document.querySelectorAll('form[data-wa]')) {
   const status = form.querySelector('.wa-status');
+  const draft = keepDraft(form);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const text = composeMessage(form);
+    draft.clear();   // the message is in WhatsApp now
     const url = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(text)}`;
     if (isMock) {
       console.info('[mock] WhatsApp message not opened:\n' + text);

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup C: Plain and real (people first, restraint)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* C. PLAIN & REAL: no decoration at all. The "vibe" comes from the cream, the navy, one red
+   accent, real photos of real tutors, and live numbers from the board. Uneven, content-led grid. */
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.hd .fl-logo{--h:40px}
+
+.aud{display:none;gap:4px;margin-left:24px}
+.aud a{text-decoration:none;font:600 .92rem var(--body);padding:8px 12px;border-radius:4px}
+.aud a[aria-current]{background:var(--brand);color:var(--paper)}
+.aud a:hover{background:var(--paper-dark)}
+.right{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.9rem}
+.right .wa{display:none;font-weight:600;color:var(--brand)}
+.right .login{display:none}
+.right .menu{font:600 .9rem var(--body);background:var(--paper-dark);border:0;padding:10px 14px;border-radius:4px}
+@media (min-width:980px){.aud{display:flex}.right .wa,.right .login{display:inline}.right .menu{display:none}}
+
+/* hero: big plain sentence + one real photograph */
+.hero{padding:28px 0 0}
+.hero .wrap{display:grid;gap:28px}
+@media (min-width:900px){.hero .wrap{grid-template-columns:7fr 5fr;gap:56px;align-items:end}.hero{padding:72px 0 0}}
+h1{font:700 clamp(2.3rem,6.6vw,4.6rem)/.98 var(--head);letter-spacing:-.035em;color:var(--brand)}
+h1 em{font-style:normal;color:var(--stamp-red)}
+.lede{margin-top:22px;font-size:1.1rem;max-width:44ch;color:var(--ink-soft)}
+.ctas{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:700 1rem var(--body);background:var(--brand);color:var(--paper);text-decoration:none;padding:15px 22px;border-radius:4px}
+.btn.alt{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+.photo{position:relative;aspect-ratio:4/5;background:
+   repeating-linear-gradient(135deg,var(--paper-dark) 0 14px,#E6EAF0 14px 28px);border-radius:4px;overflow:hidden;
+   display:flex;align-items:flex-end}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font:600 .9rem var(--body);color:var(--ink-faint)}
+.photo figcaption{position:relative;background:var(--paper);margin:0 12px 12px;padding:10px 12px;font-size:.84rem;border-radius:3px}
+.photo figcaption b{color:var(--brand)}
+@media (max-width:899px){.photo{aspect-ratio:3/2}}
+
+/* live strip from the board: real counts, not 500+ */
+.live{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.live .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:14px;padding-bottom:14px;font-size:.92rem}
+.live b{font:700 1rem var(--head);color:var(--brand)}
+.live .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stamp-red);margin-right:6px;vertical-align:1px}
+.live a{margin-left:auto;font-weight:600;color:var(--brand)}
+
+/* feature: FreeLink Match, asymmetric: price and promise on the left, a real shortlist on the right */
+.match{padding:64px 0 80px}
+.match .wrap{display:grid;gap:36px}
+@media (min-width:900px){.match .wrap{grid-template-columns:4fr 6fr;gap:72px}}
+.k{font:700 .8rem var(--body);color:var(--stamp-red)}
+.match h2{font:700 clamp(1.8rem,3.6vw,2.6rem)/1.05 var(--head);letter-spacing:-.025em;margin-top:8px;color:var(--brand)}
+.match p{margin-top:14px;color:var(--ink-soft);max-width:42ch}
+.price{margin-top:24px;display:flex;align-items:baseline;gap:10px}
+.price b{font:700 3rem/1 var(--head);color:var(--ink);letter-spacing:-.03em}
+.price span{color:var(--ink-soft);font-size:.9rem}
+.facts{margin-top:18px;font-size:.92rem}
+.facts li{padding:9px 0;border-top:1px solid var(--card-line)}
+.list{background:#fff;border:1px solid var(--card-line);border-radius:4px;padding:6px 0;align-self:start}
+.list h3{font:700 .8rem var(--body);color:var(--ink-faint);padding:12px 20px 10px;display:flex;justify-content:space-between}
+.t{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--paper-dark)}
+.t .face{width:56px;height:56px;border-radius:4px;background:repeating-linear-gradient(135deg,var(--paper-dark) 0 6px,#E6EAF0 6px 12px)}
+.t b{display:block;font:700 1rem var(--head)}
+.t small{display:block;color:var(--ink-soft);font-size:.84rem;line-height:1.35}
+.t .ck{font-size:.78rem;color:#1D5434;font-weight:600;text-align:right;line-height:1.5}
+.list .why{max-width:none;margin-top:0;padding:14px 20px 16px;border-top:1px solid var(--paper-dark);font-size:.86rem;color:var(--ink-soft)}
+.list .why b{color:var(--ink)}
+@media (max-width:520px){.t{grid-template-columns:48px 1fr}.t .face{width:48px;height:48px}.t .ck{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup C · Plain and real · not the live site · <a href="index.html">all directions</a></div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+    <nav class="aud" aria-label="Main">
+      <a href="#" aria-current="page">Parents</a>
+      <a href="#">Tutors</a>
+      <a href="#">Tuition posts</a>
+      <a href="#">Businesses</a>
+    </nav>
+    <div class="right">
+      <a class="wa" href="#"><img class="wa-ico" src="../../../assets/img/brand/whatsapp.svg" alt="">WhatsApp us</a>
+      <a class="login" href="#">Log in</a>
+      <button class="menu" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tutors keep every taka. Parents post <em>free</em>.</h1>
+      <p class="lede">FreeLink is a tuition board run by university students in Dhaka. No media fee, no commission, no cut of the monthly pay.</p>
+      <div class="ctas">
+        <a class="btn" href="#">Post a tuition</a>
+        <a class="btn alt" href="#">Find tuition to teach</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <div class="ph">Real photo here, shot on a phone: a FreeLink tutor at a student’s dining table, books open, daylight. No stock models.</div>
+      <figcaption><b>Nafisa, DU Physics, 3rd year</b> · teaching Class 9 in Mirpur since March <span style="color:var(--ink-faint)">(sample caption)</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="live">
+    <div class="wrap">
+      <span><span class="dot"></span><b>7</b> open posts right now</span>
+      <span>Newest: <b>AS Economics, Dhanmondi 4</b>, 5 h ago</span>
+      <span>Highest pay this week: <b>Tk 12,000</b></span>
+      <a href="#">See them →</a>
+    </div>
+  </div>
+</section>
+
+<section class="match">
+  <div class="wrap">
+    <div>
+      <p class="k">FreeLink Match · for parents</p>
+      <h2>Three checked tutors by tomorrow.</h2>
+      <p>We phone every applicant, look at their results, and send you the three who fit. You talk to them directly.</p>
+      <div class="price"><b>Tk 300</b><span>once, not monthly</span></div>
+      <ul class="facts">
+        <li>Within 24 hours of paying</li>
+        <li>None of them right? A new shortlist, free</li>
+        <li>The tutor still pays nothing</li>
+      </ul>
+    </div>
+    <div class="list" aria-label="Example shortlist">
+      <h3><span>Shortlist for FL-0150 · AS Economics</span><span>Sent 18 h after payment</span></h3>
+      <div class="t"><span class="face"></span><div><b>Tanvir A.</b><small>NSU Economics, final year · A* in A Level Economics · 2 km away</small></div><div class="ck">Results seen<br>Phoned</div></div>
+      <div class="t"><span class="face"></span><div><b>Sadia R.</b><small>IBA BBA, 2nd year · taught AS for 2 years · free Tue, Thu, Sat</small></div><div class="ck">Results seen<br>Phoned</div></div>
+      <div class="t"><span class="face"></span><div><b>Mehedi H.</b><small>DU Economics, 3rd year · lives in Dhanmondi 7</small></div><div class="ck">Results seen<br>Phoned</div></div>
+      <p class="why"><b>Why these three:</b> all have sat Cambridge Economics themselves and can reach Dhanmondi 4 in under 20 minutes. (Sample shortlist.)</p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -55,7 +55,7 @@ export async function initStore() {
   return state;
 }
 
-export const codeFor = (n) => 'FL-' + String(n).padStart(4, '0');
+export const codeFor = (n) => 'FLT-' + String(n).padStart(3, '0');
 
 const withCount = (s, p) => ({ ...p, interest_count: s.interests.filter((i) => i.post_id === p.id).length });
 /** What posts_public shows: not pending, not deleted. */

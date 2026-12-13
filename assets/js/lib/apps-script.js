@@ -8,7 +8,7 @@
 // thanks after the request actually left the browser, and shows an error otherwise.
 // TODO(owner): if the script is changed to answer with CORS headers and JSON, switch to
 // mode 'cors' and check response.ok to also catch script-side errors.
-import { APPS_SCRIPT_URL } from '../config.js';
+import { APPS_SCRIPT_URL, IS_STAGING } from '../config.js';
 import { isMock } from '../mode.js';
 
 const TIMEOUT_MS = 15000;
@@ -17,8 +17,8 @@ const TIMEOUT_MS = 15000;
 export async function sendToAppsScript(fields) {
   const body = fields instanceof URLSearchParams ? fields : new URLSearchParams(fields);
 
-  if (isMock) {
-    console.info('[mock] Apps Script POST NOT sent', {
+  if (isMock || IS_STAGING) {   // staging must never write to the real Sheet
+    console.info(IS_STAGING ? '[staging] Apps Script POST NOT sent' : '[mock] Apps Script POST NOT sent', {
       url: APPS_SCRIPT_URL,
       encoding: 'application/x-www-form-urlencoded',
       fields: Array.from(body.entries()),

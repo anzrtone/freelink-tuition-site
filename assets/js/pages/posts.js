@@ -7,8 +7,16 @@ import { submitInterest } from '../lib/interests.js';
 import { getSession, hasRole, loginUrl, accountsEnabled } from '../lib/accounts.js';
 import { whatsappLink } from '../lib/registration-form.js';
 import { toast } from '../lib/toast.js';
+import { keepDraft } from '../lib/form-draft.js';
 import { WHATSAPP_LOCAL } from '../config.js';
+import { cardHtml as renderCard } from '../board/card.js';
 import { readFilters, writeFilters, applyFilters, optionsFor, matchOption, activeCount } from '../board/filters.js';
+
+// Bangla page: lines built here with numbers, codes or names are written in Bangla directly (GLOSSARY.md);
+// plain fixed lines are translated from assets/i18n/bn/posts.json. Areas and codes stay as typed (.notranslate).
+const BN = document.documentElement.getAttribute('data-lang') === 'bn';
+const L = (en, bn) => (BN ? bn : en);
+const money = (n) => (BN ? '৳' + Number(n).toLocaleString('en-IN') : tk(n));
 
 let posts = [];          // everything loaded so far (pages + a single-post fetch)
 let offset = 0;          // how many rows the paged query has returned
@@ -18,9 +26,7 @@ const open = new Set();  // ids of cards expanded in place
 const filters = readFilters();
 const dlg = $('#applyDlg');
 
-const STATUS_LABEL = { available: 'Available', matched: 'Matched', unavailable: 'Unavailable' };
 const VIEW_KEY = 'freelink-board-view';
-const BANNER_EVERY = 6;  // one FreeLink Match banner above the grid, then one after every 6th card
 
 /* ---------- compact / detailed view ---------- */
 function storedView() {
@@ -41,7 +47,7 @@ function setView(v, save) {
 function fillSelect(boxId, selectId, options, current, allLabel) {
   const box = $(boxId), sel = $(selectId);
   box.hidden = options.length === 0;                     // hide filters the data can't support
-  sel.innerHTML = `<option value="">${allLabel}</option>` + options.map((o) => `<option value="${esc(slug(o))}">${esc(o)}</option>`).join('');
+  sel.innerHTML = `<option value="">${allLabel}</option>` + options.map((o) => `<option class="notranslate" value="${esc(slug(o))}">${esc(o)}</option>`).join('');
   sel.value = matchOption(options, current);
 }
 
@@ -109,6 +115,35 @@ function clearFilters() {
 }
 
 /* ---------- render ---------- */
+// "Areas with open posts": the commonest areas on the board, as one-tap filters.
+function renderAreaSugg() {
+  const box = $('#areaSugg');
+  if (!box || box.dataset.done) return;
+  const counts = new Map();
+  posts.filter((p) => p.status === 'available' && p.area).forEach((p) => {
+    const parts = p.area.split('(')[0].split(',');   // "Sector 7, Uttara" -> Uttara; "Gulshan 2" -> Gulshan
+    const a = parts[parts.length - 1].replace(/\s+\d+$/, '').trim();
+    counts.set(a, (counts.get(a) || 0) + 1);
+  });
+  const top = [...counts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6);
+  if (!top.length) return;
+  box.dataset.done = '1';
+  box.insertAdjacentHTML('beforeend', top.map(([a]) => `<a class="notranslate" href="?area=${encodeURIComponent(slug(a))}" data-area="${esc(a)}">${esc(a)}</a>`).join(''));
+  box.hidden = false;
+  box.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-area]');
+    if (!link) return;
+    e.preventDefault();
+    filters.area = slug(link.dataset.area);
+    filters.id = ''; target = null;
+    writeFilters(filters);
+    refreshFilterOptions();
+    syncControls();
+    render();
+    $('#boardGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
 function renderStats() {
   const openN = posts.filter((p) => p.status === 'available').length;
   const matched = posts.filter((p) => p.status === 'matched');
@@ -116,69 +151,23 @@ function renderStats() {
   $('#sMatched').textContent = matched.length;
   const withFee = matched.filter((p) => p.fee !== null);
   $('#sSavedBox').hidden = withFee.length === 0;
-  $('#sSaved').textContent = tk(withFee.reduce((s, p) => s + Math.round(p.fee * 0.5), 0));
+  $('#sSaved').textContent = money(withFee.reduce((s, p) => s + Math.round(p.fee * 0.5), 0));
   $('#stats').hidden = false;
 }
 
-const shortMode = (m) => (/home/i.test(m) ? 'Home' : m);
-const safeImage = (u) => (/^https:\/\//i.test(u) ? u : '');   // only https images are rendered
 const postKey = (p) => p.code || String(p.id);
 const domId = (p) => 'post-' + slug(postKey(p));
+const cardHtml = (p) => renderCard(p, { isOpen: open.has(String(p.id)), highlight: !!(target && String(target.id) === String(p.id)) });
 
-function cardHtml(p) {
-  const subjectText = p.subject || 'Tuition needed';
-  const title = p.grade ? p.grade + ' · ' + subjectText : subjectText;
-  const where = [p.area, p.days ? p.days + ' days' : '', shortMode(p.mode)];
-  if (p.gender && !/^any/i.test(p.gender)) where.push(p.gender);
-  const pay = p.fee !== null ? `${tk(p.fee)}<small>/mo</small>` : (p.budget ? esc(p.budget) : '');
-  const n = p.interestCount;
-  // The matched tutor's name is never shown publicly (it would tie a named tutor to a child's class and area).
-  const interestText = p.status === 'matched' ? '' : n ? n + ' interested' : 'Be the first';   // the pill already says Matched
-  const meta = [];
-  if (p.area) meta.push(['Area', p.area]);
-  if (p.institution) meta.push(['Institution', p.institution]);
-  if (p.days) meta.push(['Days', p.days + ' days/week']);
-  if (p.gender) meta.push(['Tutor', p.gender]);
-  if (p.budget && p.fee === null) meta.push(['Budget', p.budget]);
-  if (p.startDate) meta.push(['Start', p.startDate]);
-  if (p.createdAt) meta.push(['Posted', ago(p.createdAt)]);
-  const img = safeImage(p.imageUrl);
-  const id = String(p.id);
-  const isOpen = open.has(id);
-  const did = 'd-' + slug(postKey(p));
-  const hl = target && String(target.id) === id ? ' highlight' : '';
-  return `<article class="ticket ${esc(p.status)}${isOpen ? ' open' : ''}${hl}" id="${esc(domId(p))}" data-id="${esc(id)}">
-    <button class="t-sum" type="button" aria-expanded="${isOpen}" aria-controls="${esc(did)}">
-      <span class="t-l1">${p.code ? `<span class="code">${esc(p.code)}</span>` : ''}<span class="t-title">${esc(title)}</span>${LOGO}</span>
-      <span class="t-l2"><span class="t-where">${esc(where.filter(Boolean).join(' · '))}</span>${pay ? `<span class="t-fee">${pay}</span>` : ''}</span>
-    </button>
-    <div class="t-l3"><span class="pill ${esc(p.status)}">${STATUS_LABEL[p.status] || esc(p.status)}</span><span class="interest">${interestText ? `<span class="int-n">${interestText}</span>` : ''}${p.createdAt ? `<time class="int-age" datetime="${new Date(p.createdAt).toISOString()}" title="Posted ${ago(p.createdAt)}"><span class="sr-only">, posted </span>${agoShort(p.createdAt)}</time>` : ''}</span>
-      ${p.status === 'available' ? `<button class="btn btn-primary btn-sm" type="button" data-apply="${esc(id)}">I’m interested</button>` : ''}</div>
-    <div class="t-detail" id="${esc(did)}">
-      ${p.curriculum || p.mode ? `<div class="cur">${esc([p.curriculum, p.mode].filter(Boolean).join(' · '))}</div>` : ''}
-      ${p.subjects.length ? `<div class="chips">${p.subjects.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
-      ${meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-      ${img ? `<img class="post-image" src="${esc(img)}" alt="${esc(subjectText)}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-      ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ''}
-      ${p.status === 'matched' ? '<div class="stamp-m" aria-hidden="true">MATCHED<small>0% FROM TUTOR</small></div>' : ''}
-      <div class="t-brand"><span class="t-site"><b>freelinktuition.com</b><span>Tutors pay nothing</span></span><button class="t-share" type="button" data-share="${esc(postKey(p))}">Share link</button></div>
-    </div>
-  </article>`;
-}
-
-// FreeLink wordmark on every card (top right), so a screenshot of any single card shows it's ours.
-// Decorative for screen readers (alt=""): the page and header already say FreeLink.
-// Made by scripts/make-card-logo.mjs from the main logo; 181x48 at 2x.
-const LOGO = '<img class="t-logo" src="/assets/img/freelink-wordmark.png" alt="" width="68" height="18" decoding="async">';
-
-const bannerHtml = () => '<a class="match-banner" href="/match/">Don’t want to sort through replies? <b>Let a FreeLink matcher do it.</b></a>';
+const bannerHtml = () => '<a class="match-banner" href="/match/"><span data-i="target"></span>Parents: don’t want to sort through replies? <b>Let a FreeLink matcher do it.</b></a>';
 
 function render() {
   renderStats();
+  renderAreaSugg();
   let list = sortPosts(applyFilters(posts, filters), filters.sort);
   if (target) list = [target, ...list.filter((p) => String(p.id) !== String(target.id))];   // a linked post always shows, first
   const openN = list.filter((p) => p.status === 'available').length;
-  $('#count').textContent = `Showing ${list.length} tuition${list.length === 1 ? '' : 's'} · ${openN} open`;
+  $('#count').textContent = L(`Showing ${list.length} tuition${list.length === 1 ? '' : 's'} · ${openN} open`, `${list.length}টি টিউশন দেখানো হচ্ছে · ${openN}টি খালি`);
   const grid = $('#boardGrid');
   grid.setAttribute('aria-busy', 'false');
   grid.classList.toggle('is-detailed', view === 'detailed');
@@ -192,12 +181,8 @@ function render() {
     $('#clearF').onclick = clearFilters;
     return;
   }
-  const parts = [bannerHtml()];
-  list.forEach((p, i) => {
-    parts.push(cardHtml(p));
-    if ((i + 1) % BANNER_EVERY === 0 && i + 1 < list.length) parts.push(bannerHtml());
-  });
-  grid.innerHTML = parts.join('');
+  // One Match note, above the cards (guardian walk-through, 2026-12-05: it used to repeat every 6 cards).
+  grid.innerHTML = bannerHtml() + list.map((p) => cardHtml(p)).join('');
 }
 
 const skeletons = () => '<div class="skel" aria-hidden="true"></div>'.repeat(4) + '<p class="sr-only">Loading open posts...</p>';
@@ -227,21 +212,21 @@ document.addEventListener('click', async (e) => {
   if (sh) {
     const url = location.origin + '/posts/?id=' + encodeURIComponent(sh.dataset.share);
     const p = posts.find((x) => postKey(x) === sh.dataset.share);
-    const text = p ? `${p.code ? p.code + ': ' : ''}${p.grade ? p.grade + ' · ' : ''}${p.subject || 'Tuition'} on FreeLink. Tutors pay nothing.` : 'Tuition on FreeLink';
+    const text = p ? `${p.code ? p.code + ': ' : ''}${p.grade ? p.grade + ' · ' : ''}${p.subject || L('Tuition', 'টিউশন')}${L(' on FreeLink. Tutors pay nothing.', ', FreeLink-এ। টিউটরদের কোনো ফি নেই।')}` : L('Tuition on FreeLink', 'FreeLink-এ টিউশন');
     try {
       if (navigator.share) { await navigator.share({ title: 'FreeLink tuition', text, url }); return; }
       await navigator.clipboard.writeText(url);
-      toast('Link copied');
+      toast(L('Link copied', 'লিংক কপি হয়েছে'));
     } catch (err) {
       if (err && err.name === 'AbortError') return;      // share sheet closed
-      window.prompt('Copy this link:', url);
+      window.prompt(L('Copy this link:', 'লিংকটি কপি করুন:'), url);
     }
   }
 });
 
 $('#loadMore').addEventListener('click', async () => {
   const btn = $('#loadMore');
-  btn.disabled = true; btn.textContent = 'Loading...';
+  btn.disabled = true; btn.textContent = L('Loading...', 'লোড হচ্ছে...');
   try {
     const page = await loadPage(offset);
     offset += page.posts.length;
@@ -254,9 +239,9 @@ $('#loadMore').addEventListener('click', async () => {
     render();
   } catch (err) {
     console.warn('posts fetch failed', err);
-    toast('Couldn’t load more. Try again.');
+    toast(L('Couldn’t load more. Try again.', 'আর লোড করা গেল না। আবার চেষ্টা করুন।'));
   }
-  btn.disabled = false; btn.textContent = 'Load more tuitions';
+  btn.disabled = false; btn.textContent = L('Load more tuitions', 'আরও টিউশন দেখুন');
 });
 
 /* ---------- "I'm interested" dialog ---------- */
@@ -266,23 +251,25 @@ async function openApply(id) {
   // Logged in: prefill from the account, and link the interest to it (shows in "My applications").
   const s = await getSession();
   const me = s && s.profile.status === 'active' ? s : null;
-  const subjectText = p.subject || 'Tuition needed';
+  const subjectText = p.subject || L('Tuition needed', 'টিউশন দরকার');
   $('#applyBody').innerHTML = `
-    <button class="dlg-x" type="button" aria-label="Close" id="dlgX">×</button>
-    <div class="eyebrow">Apply${p.code ? ' · ' + esc(p.code) : ''}</div>
-    <h2 id="applyTitle">${esc(p.grade ? p.grade + ' · ' + subjectText : subjectText)}</h2>
-    <div class="sumline">${esc([p.area, p.days ? p.days + ' days/week' : '', p.fee !== null ? tk(p.fee) + '/month' : p.budget].filter(Boolean).join(' · '))}</div>
+    <button class="dlg-x" type="button" aria-label="${L('Close', 'বন্ধ')}" id="dlgX">×</button>
+    <div class="eyebrow">${L('Apply', 'আবেদন')}<span class="notranslate">${p.code ? ' · ' + esc(p.code) : ''}</span></div>
+    <h2 id="applyTitle" class="notranslate">${esc(p.grade ? p.grade + ' · ' + subjectText : subjectText)}</h2>
+    <div class="sumline notranslate">${esc([p.area, p.days ? L(p.days + ' days/week', 'সপ্তাহে ' + p.days + ' দিন') : '', p.fee !== null ? money(p.fee) + L('/month', '/মাস') : p.budget].filter(Boolean).join(' · '))}</div>
     <form class="form" id="applyForm" novalidate>
-      ${me ? `<p class="acct-line">Applying as <b>${esc(me.profile.display_name)}</b>. It will show in <a href="/account/">your account</a>.</p>`
+      ${me ? (BN ? `<p class="acct-line"><b class="notranslate">${esc(me.profile.display_name)}</b> হিসেবে আবেদন করছেন। এটি <a href="/account/">আপনার অ্যাকাউন্টে</a> দেখা যাবে।</p>`
+          : `<p class="acct-line">Applying as <b>${esc(me.profile.display_name)}</b>. It will show in <a href="/account/">your account</a>.</p>`)
         : accountsEnabled ? `<p class="acct-line"><a href="${loginUrl(location.pathname + '?id=' + encodeURIComponent(p.code || p.id) + '&apply=1')}">Log in</a> to apply in one tap next time. Or just fill this in.</p>` : ''}
       <div class="field"><label for="aName">Your name</label><input id="aName" autocomplete="name" required value="${me ? esc(me.profile.display_name) : ''}"></div>
       <div class="field"><label for="aPhone">Phone</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required value="${me ? esc(me.profile.phone || '') : ''}"></div>
       <label class="consent age-ok"><input type="checkbox" id="aAge"> I’m 13 or older. If I’m under 18, a parent or guardian knows and agrees.</label>
-      <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed. By sending this you agree FreeLink may store your name and phone to contact you. <a href="/policies/privacy/">Privacy notice</a>.</div>
+      <div class="fine">No NID, no address, no fee. FreeLink only asks for documents once a match is confirmed. By sending this you agree FreeLink may store your name and phone to contact you. <a href="/policies/privacy/">Privacy policy</a>.</div>
       <div class="form-error" id="aErr" role="alert" hidden></div>
       <button class="btn btn-primary" type="submit" id="aSend">Send my interest</button>
     </form>`;
   $('#dlgX').onclick = () => dlg.close();
+  const draft = keepDraft($('#applyForm'), { key: 'apply' });
   $('#applyForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const name = $('#aName').value.trim();
@@ -292,17 +279,25 @@ async function openApply(id) {
     if (!name) return showErr('Please add your name.');
     if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ''))) return showErr('Please enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.');
     if (!$('#aAge').checked) return showErr('Please confirm you’re 13 or older (and, if under 18, that a parent or guardian agrees).');
-    const btn = $('#aSend'); btn.disabled = true; btn.textContent = 'Sending...';
+    const btn = $('#aSend'); btn.disabled = true; btn.textContent = L('Sending...', 'পাঠানো হচ্ছে...');
     try {
       await submitInterest({ postId: p.id, subjectText, name, phone, tutorProfileId: me && hasRole(me, 'tutor') ? me.user.id : null });
     } catch (e) {
       console.warn('Interest submit failed', e);
+      btn.disabled = false; btn.textContent = L('Send my interest', 'আগ্রহ পাঠান');
+      // The database's own answers (migration 0300): one per phone per post, 15 a day, closed posts.
+      const msg = String(e?.message || '');
+      if (e?.code === '23505' || /already interested/.test(msg)) return showErr(L('This number has already sent interest for this tuition. FreeLink has it.', 'এই নম্বর থেকে এই টিউশনে আগেই আগ্রহ পাঠানো হয়েছে। FreeLink সেটি পেয়েছে।'));
+      if (/too many/.test(msg)) return showErr(L('You’ve sent a lot of interests today. Please try again tomorrow.', 'আজ আপনি অনেকগুলো আগ্রহ পাঠিয়েছেন। কাল আবার চেষ্টা করুন।'));
+      if (/enough interested/.test(msg)) return showErr(L('This tuition already has enough interested tutors.', 'এই টিউশনে ইতিমধ্যে যথেষ্ট টিউটর আগ্রহী।'));
+      if (e?.code === '42501' || /row-level security/.test(msg)) return showErr(L('This tuition is no longer open.', 'এই টিউশনটি আর খালি নেই।'));
       showErr('Something went wrong. Please try again, or message us on <a href="' + whatsappLink('Hi FreeLink, I am interested in a tuition post' + (p.code ? ' (' + p.code + ')' : '') + '.') + '" target="_blank" rel="noopener">WhatsApp ' + WHATSAPP_LOCAL + '</a>.');
-      btn.disabled = false; btn.textContent = 'Send my interest';
+      btn.disabled = false; btn.textContent = L('Send my interest', 'আগ্রহ পাঠান');
       return;
     }
+    draft.clear();
     p.interestCount += 1;
-    $('#applyBody').innerHTML = `<div class="success"><div class="big">you’re in!</div><h2 style="margin-top:8px">Interest sent${p.code ? ' for ' + esc(p.code) : ''}</h2>
+    $('#applyBody').innerHTML = `<div class="success"><div class="big">You’re in.</div><h2 style="margin-top:8px">${BN ? (p.code ? `<span class="notranslate">${esc(p.code)}</span>-এর জন্য আগ্রহ পাঠানো হয়েছে` : 'আগ্রহ পাঠানো হয়েছে') : 'Interest sent' + (p.code ? ' for ' + esc(p.code) : '')}</h2>
       <p class="sumline" style="margin:8px 0 16px">FreeLink will pass your details to the guardian. If they choose you, they’ll contact you directly. No fee now, no fee later. You keep every taka.</p>
       <button class="btn btn-primary" type="button" id="dlgOk">Back to the board</button></div>`;
     $('#dlgOk').onclick = () => dlg.close();

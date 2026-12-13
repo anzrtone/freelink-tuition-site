@@ -1,0 +1,60 @@
+{
+  "_about": "Home page (parents). The sentence form is split into pieces around the blanks, so each piece is written to read correctly in this order: আমার সন্তানের ক্লাস [ ], মিডিয়াম [ ], সাহায্য দরকার [ ] বিষয়ে, এলাকা [ ], [ ] দিন প্রতি সপ্তাহে। মাসে সর্বোচ্চ [ ] টাকা দিতে পারব।",
+
+  "FreeLink Tuition — Tutor matching in Bangladesh. Tutors pay nothing.": "FreeLink Tuition — আপনার সন্তানের জন্য টিউটর খুঁজুন। টিউটরদের কোনো ফি নেই।",
+  "FreeLink Tuition connects guardians with qualified student tutors across Bangladesh. Tutors pay no media fee and no commission. Guardians post for free.": "FreeLink Tuition সারা বাংলাদেশে অভিভাবকদের সঙ্গে যোগ্য শিক্ষার্থী টিউটরদের যোগাযোগ করিয়ে দেয়। টিউটরদের কোনো মিডিয়া ফি বা কমিশন নেই। অভিভাবকেরা ফ্রিতে পোস্ট করেন।",
+
+  "Find a tutor for your child.": "আপনার সন্তানের জন্য টিউটর খুঁজুন।",
+  "Fill in the blanks. Tutors who teach that subject near you get in touch, and you choose who to meet. It’s free.": "ফাঁকা জায়গাগুলো পূরণ করুন। আপনার এলাকায় ওই বিষয় পড়ান এমন টিউটররা যোগাযোগ করবেন, আর কার সঙ্গে দেখা করবেন তা আপনিই ঠিক করবেন। এটি ফ্রি।",
+
+  "My child is in": "আমার সন্তানের ক্লাস",
+  ", studying": ", মিডিয়াম",
+  ", and needs help with": ", সাহায্য দরকার",
+  "in": "বিষয়ে, এলাকা",
+  "days a week. We can pay up to": "দিন প্রতি সপ্তাহে। মাসে সর্বোচ্চ",
+  "a month.": "টাকা দিতে পারব।",
+
+  "Class": "ক্লাস",
+  "Curriculum": "মিডিয়াম",
+  "Subjects": "বিষয়",
+  "Area": "এলাকা",
+  "Days per week": "সপ্তাহে কত দিন",
+  "Budget per month": "মাসিক বাজেট",
+  "which class?": "কোন ক্লাস?",
+  "which medium?": "কোন মিডিয়াম?",
+  "which subjects?": "কোন বিষয়?",
+  "which area?": "কোন এলাকা?",
+  "how many?": "কত?",
+  "how much?": "কত?",
+  "Class: which class?": "ক্লাস: কোন ক্লাস?",
+  "Curriculum: which medium?": "মিডিয়াম: কোন মিডিয়াম?",
+  "Days per week: how many?": "সপ্তাহে কত দিন: কত?",
+
+  "Next: your name and number": "এরপর: আপনার নাম ও নম্বর",
+  "{0}Free to post. You pay the tutor directly.": "{0}পোস্ট করা ফ্রি। টিউটরের বেতন আপনি সরাসরি টিউটরকে দেন।",
+  "{0}Your name and number are never shown on the board.": "{0}আপনার নাম ও নম্বর কখনো বোর্ডে দেখানো হয় না।",
+  "{0}A person at FreeLink reads every request, usually the same day.": "{0}FreeLink-এর একজন মানুষ প্রতিটি অনুরোধ পড়েন, সাধারণত সেদিনই।",
+
+  "What happens after you post?": "পোস্ট করার পর কী হয়?",
+  "{0}We check your request": "{0}আমরা আপনার অনুরোধ দেখি",
+  "A person at FreeLink reads it and puts it on the board without your name or number.": "FreeLink-এর একজন মানুষ এটি পড়েন এবং আপনার নাম ও নম্বর ছাড়া বোর্ডে দেন।",
+  "Same day": "সেদিনই",
+  "{0}Tutors who fit say they’re interested": "{0}মানানসই টিউটররা আগ্রহ জানান",
+  "Tutors who teach that subject in your area tap “I’m interested”. We send you their details.": "আপনার এলাকায় ওই বিষয় পড়ান এমন টিউটররা “আমি আগ্রহী” চাপেন। আমরা তাঁদের তথ্য আপনাকে পাঠাই।",
+  "Usually 1–2 days": "সাধারণত 1–2 দিন",
+  "{0}You call and choose": "{0}আপনি ফোন করে বেছে নেন",
+  "Talk to the ones you like and meet them first. Agree the fee and days directly with the tutor. <a>How to meet a tutor safely</a>": "যাঁদের পছন্দ হয় তাঁদের সঙ্গে কথা বলুন, আগে দেখা করুন। বেতন ও দিন সরাসরি টিউটরের সঙ্গে ঠিক করুন। <a>নিরাপদে টিউটরের সঙ্গে দেখা করার উপায়</a>",
+  "You decide": "আপনিই ঠিক করবেন",
+
+  "What does it cost you?": "আপনার খরচ কত?",
+  "{0}Posting a request": "{0}অনুরোধ পোস্ট করা",
+  "Free. You pay your tutor directly, the fee you agree with them. FreeLink takes nothing from it.": "ফ্রি। টিউটরের সঙ্গে যে বেতন ঠিক করবেন, তা সরাসরি তাঁকেই দেবেন। FreeLink এখান থেকে কিছুই নেয় না।",
+  "{0}Why tutors don’t charge more": "{0}টিউটররা কেন বেশি চান না",
+  "Tutors don’t pay FreeLink a media fee either, so there’s no commission for them to make back from you.": "টিউটররাও FreeLink-কে কোনো মিডিয়া ফি দেন না, তাই আপনার কাছ থেকে কমিশনের টাকা তোলার দরকার পড়ে না।",
+  "{0}If you’d rather not choose yourself": "{0}নিজে বাছতে না চাইলে",
+  "FreeLink Match is optional: a person phones tutors, sees their ID and sends you 3 that fit, within 24 hours, for a one-time Tk 300–500. <a>How Match works</a>": "FreeLink Match ঐচ্ছিক: একজন মানুষ টিউটরদের ফোন করেন, তাঁদের আইডি দেখেন এবং 24 ঘণ্টার মধ্যে আপনাকে মানানসই 3 জন পাঠান, এককালীন ৳300–500-এ। <a>Match কীভাবে কাজ করে</a>",
+
+  "Questions? <a>WhatsApp a person at FreeLink</a> or call 01963774455. Are you a tutor? <a>See open tuitions</a>.": "কোনো প্রশ্ন? <a>FreeLink-এর একজন মানুষকে WhatsApp করুন</a> অথবা 01963774455-এ কল করুন। আপনি কি টিউটর? <a>খালি টিউশনগুলো দেখুন</a>।",
+
+  "Please add {a}.": "{a} যোগ করুন।"
+}

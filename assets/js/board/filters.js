@@ -1,5 +1,5 @@
 // Board filters. State lives in the URL query, e.g. /posts/?area=gulshan&curriculum=edexcel&sort=pay
-// ?id=FL-0150 opens one post (single-post link); it is dropped as soon as the filters change.
+// ?id=FLT-150 opens one post (single-post link); it is dropped as soon as the filters change.
 // Matching is case-insensitive and "contains" on a slug, so ?area=gulshan finds "Gulshan 2".
 import { slug } from '../lib/format.js';
 import { mockViaUrl } from '../mode.js';

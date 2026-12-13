@@ -1,10 +1,11 @@
+import { guardStart } from '../lib/page-guard.js';
 import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
 import { withMode } from '../mode.js';
 import { $, $$ } from '../lib/format.js';
 import { TERMS_VERSION } from '../config.js';
-import { accountsEnabled, requireSession, isOnboarded, completeOnboarding, safeNext } from '../lib/accounts.js';
+import { accountsEnabled, requireSession, isOnboarded, completeOnboarding, safeNext, ownLanding } from '../lib/accounts.js';
 
 const form = $('#onb');
 const err = $('#onbErr');
@@ -108,14 +109,17 @@ form.addEventListener('submit', async (e) => {
   if (step < 3) return go(step + 1);
   const btn = $('#nextBtn');
   btn.disabled = true; btn.textContent = 'Saving...';
+  const d = payload();
   try {
-    await completeOnboarding(payload());
+    await completeOnboarding(d);
   } catch (ex) {
     btn.disabled = false; btn.textContent = 'Finish';
     return showErr(ex.message || 'Something went wrong. Please try again.');
   }
-  const next = safeNext('/account/');
-  location.replace(withMode(next === '/account/' ? '/account/?welcome=1' : next));
+  // Finish on their own page with a short welcome (side.js), unless they were on their way somewhere.
+  const next = safeNext('');
+  const dest = ownLanding({ roles: [], profile: { primary_audience: d.primary_audience } }, next);
+  location.replace(withMode(dest + (dest === next ? '' : (dest.includes('?') ? '&' : '?') + 'welcome=1')));
 });
 $('#backBtn').addEventListener('click', () => go(step - 1));
 
@@ -123,7 +127,7 @@ async function start() {
   if (!accountsEnabled) { $('#soon').hidden = false; return; }
   session = await requireSession({ onboarded: false });
   if (!session) return;
-  if (isOnboarded(session)) { location.replace(withMode(safeNext('/account/'))); return; }
+  if (isOnboarded(session)) { location.replace(withMode(ownLanding(session, safeNext('')))); return; }
   const p = session.profile;
   // Prefill what we already know (Google gives a name; an email code gives only the email).
   if (p.display_name && !p.display_name.includes('@') && p.display_name !== p.email.split('@')[0]) $('#name').value = p.display_name;
@@ -132,4 +136,4 @@ async function start() {
   form.hidden = false;
   go(1);
 }
-start();
+guardStart(start);

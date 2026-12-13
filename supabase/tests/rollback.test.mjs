@@ -27,23 +27,15 @@ await db.exec(`
   insert into public.registrations (role, user_email) values ('tutor','t@x.test');
 `);
 
-const baselineView = readFileSync(join(mig, '20261203000000_baseline_live_schema.sql'), 'utf8')
-  .match(/create or replace view public\.posts_public[\s\S]*?;/)[0];
 const files = readdirSync(mig).filter(f => f.endsWith('.sql') && !f.includes('000000_')).sort().reverse();
 for (const f of files) {
   const steps = rollbackSteps(readFileSync(join(mig, f), 'utf8'));
   for (const s of steps) {
     try { await db.exec(s); }
     catch (e) { console.log('FAILED', f, '\n  ', s.split('\n')[0], '\n  ', e.message); process.exit(1); }
-    if (/^drop view if exists public\.posts_public/.test(s)) {   // stand-in for the saved definition
-      await db.exec(baselineView + ' grant select on public.posts_public to anon, authenticated;');
-    }
   }
   console.log('rolled back', f, `(${steps.length} steps)`);
 }
-await db.exec(`alter table public.posts disable row level security;
-  alter table public.post_interests disable row level security;
-  alter table public.registrations disable row level security;`); // "set RLS back to what relrowsecurity showed"
 
 const shape = `
   select 'col ' || table_name || '.' || column_name || ' ' || data_type as x from information_schema.columns where table_schema='public'
@@ -54,6 +46,9 @@ const shape = `
   union all select 'pol ' || tablename || '.' || policyname from pg_policies where schemaname='public'
   union all select 'trg ' || tgname from pg_trigger where not tgisinternal
   union all select 'view ' || pg_get_viewdef('public.posts_public'::regclass, true)
+  union all select 'rls ' || relname || ' ' || relrowsecurity from pg_class where relnamespace='public'::regnamespace and relkind='r'
+  union all select 'grant ' || grantee || ' ' || table_name || ' ' || privilege_type from information_schema.role_table_grants
+    where table_schema='public' and grantee in ('anon','authenticated')
   order by 1`;
 const after = (await db.query(shape)).rows.map(r => r.x);
 const base = await freshDb({ upTo: '20261203000000' });

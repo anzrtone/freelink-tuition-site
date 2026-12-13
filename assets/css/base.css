@@ -1,4 +1,4 @@
-/* Reset, element defaults, layout helpers. */
+/* Reset, element defaults, layout helpers, and the "search first" page language (ADR-0014). */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
@@ -7,7 +7,7 @@ body{
   overflow-x:hidden;
 }
 h1,h2,h3,.display{font-family:var(--font-head);font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
-.hand{font-family:var(--font-hand);font-weight:700}
+.hand{font:inherit;color:inherit}             /* retired handwriting accent: old markup reads as plain text */
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 ul{list-style:none}
@@ -20,50 +20,190 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s-3) var(--s-4);z-index:100}
 .skip-link:focus{left:var(--s-2);top:var(--s-2)}
 
-/* ruled-paper texture + red margin line (hero, board) */
-.ruled{
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(76,111,165,0.28) 36px);
-  position:relative;
-}
-.ruled.margined{padding-left:34px}
-.ruled.margined::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:2px;background:rgba(178,58,46,0.55)}
-@media (min-width:721px){
-  .ruled.margined{padding-left:56px}
-  .ruled.margined::before{left:40px}
-}
-.ruled.margined > .wrap{padding-left:0}
+/* retired notebook helpers: kept as no-ops so pages not rebuilt yet (account, admin, policies) still lay out */
+.ruled{position:relative}
+.ruled.margined{padding-left:0}
+.ruled.margined::before{content:none}
 
-section{padding:var(--s-8) 0}
-@media (max-width:720px){section{padding:var(--s-7) 0}}
+section{padding:var(--s-7) 0}
+@media (max-width:720px){section{padding:40px 0}}
 
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
-  color:var(--rule-blue-strong);margin-bottom:var(--s-4);
+/* small blue line above a page title, e.g. "FreeLink Match · for parents" */
+.eyebrow,.kick{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700;color:var(--brand);margin-bottom:10px}
+.section-head{max-width:62ch;margin-bottom:var(--s-5)}
+.section-head h2{font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.2}
+.section-head p{margin-top:8px;color:var(--ink-soft)}
+
+/* ---------- the page language ---------- */
+/* 1. one plain question opens the page */
+.ask{padding:32px 0 20px}
+@media (min-width:900px){.ask{padding:56px 0 28px}}
+.q{margin-top:14px;font-size:clamp(1.65rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;max-width:24ch}
+.ask .lede{margin-top:12px;font-size:1.05rem;color:var(--ink-soft);max-width:60ch}
+.ask-side{display:grid;gap:28px}
+.ask-side > *{min-width:0}
+@media (min-width:900px){.ask-side{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+
+/* parent / tutor switch */
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:var(--radius);overflow:hidden;font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.seg a,.seg span{padding:0 14px;min-height:40px;display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none}
+.seg .on,.seg [aria-current]{background:var(--ink);color:#fff}
+
+/* the blue search box: a real form */
+.qbox{margin-top:16px;display:flex;border:2px solid var(--brand);border-radius:var(--radius);overflow:hidden;max-width:760px;background:#fff}
+.qbox .in{flex:1;display:flex;align-items:center;gap:10px;padding:0 0 0 16px;min-width:0}
+.qbox .in > .i{color:var(--ink-faint)}
+.qbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:1.1rem;min-height:56px;padding:0 10px 0 0}
+.qbox input::placeholder{color:var(--placeholder)}
+.qbox button,.qbox .go-btn{border:0;background:var(--brand);color:#fff;font-weight:700;font-size:1rem;padding:0 22px;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.qbox button:hover,.qbox .go-btn:hover{background:var(--brand-hover)}
+.qbox:focus-within{box-shadow:0 0 0 4px var(--focus-ring)}
+.qbox .in{min-height:60px}
+/* a call to action in the box style (Match): roomier, the words are the message to send */
+.qbox.cta .in{min-height:76px;padding:12px 16px 12px 20px;font-size:1.15rem;gap:12px;line-height:1.35}
+.qbox.cta .in > .i{width:1.3em;height:1.3em;color:var(--brand)}
+.nw{white-space:nowrap}
+.qbox.cta .in b{color:var(--brand);letter-spacing:.02em}
+.qbox.cta .go-btn{padding:0 28px;font-size:1.05rem}
+.qbox .go-btn .i,.btn-primary .i{color:#fff}
+@media (max-width:480px){.qbox.cta{flex-direction:column}.qbox.cta .go-btn{min-height:52px;justify-content:center}}
+.qlab{margin-top:22px;font-weight:700;font-size:.95rem}
+.qlab + .qbox{margin-top:8px}
+.sugg{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.88rem;align-items:center}
+.sugg > span{color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px}
+.sugg a{color:var(--brand);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+
+/* 2. the answer under it */
+.res{padding:8px 0 44px}
+.res-h{font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--line);display:flow-root}
+.res-h b{color:var(--ink)}
+.two{display:grid;gap:12px;align-items:start}
+.two > *{min-width:0;display:grid;gap:12px}
+@media (min-width:800px){.two{grid-template-columns:1fr 1fr}}
+
+/* 3. pale-blue band with a fill-in-the-blanks sentence (a real form) */
+.band{background:var(--brand-tint);padding:40px 0 52px}
+.band h2{font-size:1rem;font-weight:700;color:var(--brand)}
+.sentence{margin-top:12px;font-size:clamp(1.2rem,2.8vw,1.75rem);line-height:2.1;max-width:940px;font-weight:500}
+.blank{display:inline-flex;align-items:center;gap:4px;border-bottom:2px solid var(--brand);color:var(--brand);font-weight:700;padding:0 4px;vertical-align:baseline;white-space:nowrap;max-width:100%}
+.blank .i{width:.85em;height:.85em;stroke-width:2.2;flex:none}
+.blank input,.blank select{border:0;outline:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;padding:0;min-width:3ch;max-width:100%;line-height:1.3}
+.blank select{cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:1.1em;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right .55em top 55%/.32em .32em no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right .23em top 55%/.32em .32em no-repeat}
+.blank input::placeholder{color:var(--placeholder);font-weight:400;font-style:italic}
+/* Empty blanks must look empty (owner audit 2026-12-05: blue hints read as answers). */
+.blank:has(input:placeholder-shown),.blank:has(.dd-btn.is-empty),.blank:has(select:invalid){border-bottom-style:dashed;border-bottom-color:var(--line-strong,#B8C0CC)}
+.blank:focus-within{background:rgba(2,103,243,.08);border-radius:4px 4px 0 0}
+.go{margin-top:20px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+.go small{color:var(--ink-soft);font-size:.88rem;max-width:56ch}
+
+/* label rows under a sentence form */
+.rows{margin-top:24px;display:grid;border-top:1px solid var(--line);max-width:940px}
+.rows .row{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.rows .row{grid-template-columns:240px 1fr;gap:24px;align-items:center}}
+.rows .row > label,.rows .row > span{font-weight:600;display:flex;align-items:center;gap:8px}
+.rows .row > label .i,.rows .row > span .i{color:var(--brand)}
+.rows input,.rows select,.rows textarea{width:100%;min-height:var(--tap);border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:6px 0;outline:0;font-size:1rem}
+.rows textarea{resize:vertical;min-height:72px}
+.rows input:focus,.rows select:focus,.rows textarea:focus{border-bottom-color:var(--brand)}
+.rows input::placeholder,.rows textarea::placeholder{color:var(--placeholder)}
+.rows h3{font-size:.85rem;color:var(--ink-soft);padding:16px 0 4px;font-weight:600;display:flex;gap:6px;align-items:center}
+
+/* plain sections with question headings */
+.sec{padding:44px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.01em;line-height:1.2;max-width:36ch}
+.sec .sub{margin-top:8px;color:var(--ink-soft);max-width:62ch}
+.answers{margin-top:20px;display:grid;border-top:1px solid var(--line)}
+.answers > div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (min-width:800px){.answers > div{grid-template-columns:280px 1fr;gap:24px}}
+.answers b{display:flex;align-items:center;font-size:1rem}
+.answers b .i{color:var(--brand);margin-right:8px}
+.answers p{color:var(--ink-soft)}
+
+/* numbered steps (only where order matters) */
+.steps{margin-top:18px;counter-reset:s;display:grid;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li::before{content:counter(s);font-weight:700;color:var(--brand)}
+.steps li b{display:flex;align-items:center}
+.steps li b .i{color:var(--brand);margin-right:8px}
+.steps li span{color:var(--ink-soft);font-size:.95rem;display:block}
+.steps li small{color:var(--ink-faint);font-size:.82rem;white-space:nowrap}
+@media (max-width:560px){.steps li{grid-template-columns:28px 1fr}.steps li small{grid-column:2}}
+
+/* tags (who it's for) */
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:.86rem}
+.tags span.star{border-color:var(--brand);color:var(--brand);font-weight:700}
+
+/* FAQ */
+.faq{margin-top:12px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;min-height:24px}
+.faq details p{margin-top:8px;color:var(--ink-soft);max-width:66ch}
+.note{font-size:.85rem;color:var(--ink-faint);margin-top:12px;display:flex;gap:6px;align-items:flex-start}
+.note .i{color:var(--brand);margin-top:.15em}
+.note a{color:var(--brand);text-decoration:underline}
+
+/* ---------- tables, and the comparison table ---------- */
+.table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem}
+.table th,.table td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.table thead th{font-size:.82rem;color:var(--ink-soft);font-weight:600;border-bottom:2px solid var(--ink)}
+/* comparison: the do-it-yourself column has red crosses on grey text; FreeLink's column is a pale-blue band with ticks.
+   Icons hang in the left padding so wrapped lines start under the text. */
+.vs{border-collapse:separate;border-spacing:0}
+.vs td{position:relative}
+.vs td.them{color:var(--ink-soft);padding-left:calc(1.15em + 8px)}
+.vs td.them .i{color:var(--stamp-red)}
+.vs th.us,.vs td.us{background:var(--brand-tint);padding-left:14px;padding-right:14px}
+.vs td.us{padding-left:calc(14px + 1.15em + 8px);border-bottom-color:#D3E2FB;font-weight:600}
+.vs thead th.us{background:var(--brand);color:#fff;border-bottom-color:var(--brand);border-radius:8px 8px 0 0;font-size:.9rem}
+.vs td.us .i{color:var(--brand);stroke-width:2.4}
+.vs tr:last-child td.us{border-radius:0 0 8px 8px;border-bottom:0}
+.vs td > .i:first-child{position:absolute;top:calc(12px + .2em);left:0;margin:0}
+.vs td.us > .i:first-child{left:14px}
+.vs tbody tr > th:has(> .i){position:relative;padding-left:calc(1.15em + 8px)}
+.vs tr > th > .i:first-child{position:absolute;top:calc(12px + .2em);left:0;color:var(--brand)}
+@media (min-width:561px){.vs tbody tr > th{white-space:nowrap}}
+@media (max-width:560px){
+  .vs,.vs thead,.vs tbody{display:block}
+  .vs tr{display:grid;grid-template-columns:1fr 1.35fr}
+  .vs thead th:first-child{display:none}
+  .vs tbody tr > th{grid-column:1 / -1;border-bottom:0;padding-bottom:2px;padding-top:16px}
+  .vs tr > th > .i:first-child{top:calc(16px + .2em)}
+  .vs td.us{border-radius:0}
+  .vs tr:last-child td.us{border-radius:0 0 8px 8px}
 }
-.eyebrow::before{content:"—";color:var(--stamp-red)}
-.section-head{max-width:60ch;margin-bottom:var(--s-7)}
-.section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-top:8px}
-.section-head p{margin-top:14px;color:var(--ink-soft);font-size:1.02rem}
 
-/* reveal on scroll (assets/js/lib/reveal.js). Uses the separate `translate` property in a keyframe
-   animation, so it never fights an element's own transform (tilted cards, hover lifts). Hidden only
-   once the script has added html.reveal-on, so content is never lost without JavaScript. */
+/* ---------- icons (assets/js/lib/icons.js): inline with the word they name, never in circles ---------- */
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none;display:inline-block}
+.tok{display:inline-flex;align-items:center;gap:6px;background:var(--brand-tint);color:var(--ink);border-radius:6px;padding:3px 10px 3px 8px}
+.tok .i{color:var(--brand)}
+
+/* reveal on scroll (assets/js/lib/reveal.js) */
 .reveal-on .reveal:not(.visible){opacity:0}
-.reveal-on .reveal.visible{animation:reveal-rise .75s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms) backwards}
-@keyframes reveal-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.reveal-on .reveal.visible{animation:reveal-rise .6s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms) backwards}
+@keyframes reveal-rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 
-/* scrollbar: slim navy thumb on paper, red on hover */
-html{scrollbar-width:thin;scrollbar-color:var(--brand) var(--paper-dark)}
-::-webkit-scrollbar{width:12px;height:12px}
-::-webkit-scrollbar-track{background:var(--paper-dark);border-left:1px solid var(--card-line)}
-::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:3px solid var(--paper-dark)}
-::-webkit-scrollbar-thumb:hover{background:var(--stamp-red)}
-::-webkit-scrollbar-thumb:active{background:var(--brand-dark)}
-::-webkit-scrollbar-corner{background:var(--paper-dark)}
-
-:focus-visible{outline:3px solid var(--rule-blue-strong);outline-offset:2px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}
 }
+/* blanks grow with what's typed or picked (Chrome/Edge 123+; others fall back to the size attribute) */
+@supports (field-sizing:content){.blank input,.blank select{field-sizing:content;min-width:4ch}}
+.answers b .i.no{color:var(--stamp-red)}
+.vs td.them .i.ok{color:var(--ok)}
+/* plain tables stack on phones: row name on its own line, each cell labelled from data-l */
+@media (max-width:560px){
+  .table.stack thead{display:none}
+  .table.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .table.stack th,.table.stack td{display:block;border:0;padding:2px 0}
+  .table.stack th{font-size:1.02rem;margin-bottom:4px}
+  .table.stack td[data-l]::before{content:attr(data-l) " · ";color:var(--ink-faint);font-size:.85rem}
+}
+
+/* Bangla pages: a Bangla face first (the phone's own: Noto Sans Bengali on Android, Nirmala UI on
+   Windows, Kohinoor Bangla on Apple), more line height for the taller script, no tight tracking. */
+html[lang="bn"]{--font-head:'Noto Sans Bengali','Hind Siliguri','Nirmala UI','Kohinoor Bangla','Bangla Sangam MN',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-body:var(--font-head)}
+html[lang="bn"] body{line-height:1.7}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3{letter-spacing:0;line-height:1.35}

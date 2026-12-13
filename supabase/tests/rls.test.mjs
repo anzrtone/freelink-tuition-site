@@ -78,12 +78,19 @@ await t('anon interest, today\'s payload', 'anon', `insert into post_interests (
 await t('anon interest, phone with spaces/dash', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'Tutor B','018 1234-5679')`, noErr(), [P.open]);
 await t('anon interest, bad phone rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'Tutor C','12345')`, isErr(/row-level security/), [P.open]);
 await t('anon interest on closed post rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'Tutor D','01812345678')`, isErr(/row-level security/), [P.closed]);
-await t('anon interest claiming a profile rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Tutor E','01812345678',$2)`, isErr(/row-level security/), [P.open, U.tutor]);
+await t('anon interest claiming a profile rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Tutor E','01812345601',$2)`, isErr(/row-level security/), [P.open, U.tutor]);
 await t('anon cannot call admin_stats', 'anon', `select admin_stats()`, isErr());
 await t('anon cannot call next_post_code', 'anon', `select next_post_code()`, isErr(/permission denied/));
 await t('anon cannot call log_admin_action', 'anon', `select log_admin_action('x','posts',null,'{}')`, isErr(/permission denied/));
 await t('anon cannot call complete_onboarding', 'anon', `select complete_onboarding('{}')`, isErr(/permission denied/));
 await t('anon cannot update posts', 'anon', `update posts set status='matched' returning id`, (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)]);
+const noChange = (r, e) => [!!e && /permission denied/.test(e.message), e?.message ?? 'went through: ' + JSON.stringify(r)];
+await t('anon cannot update posts through posts_public', 'anon', `update posts_public set status='matched' returning id`, noChange);
+await t('anon cannot delete posts through posts_public', 'anon', `delete from posts_public returning id`, noChange);
+await t('anon cannot add posts through posts_public', 'anon', `insert into posts_public (subject) values ('Fake') returning id`, noChange);
+await t('signed-in user cannot update posts through posts_public', 'stranger', `update posts_public set status='matched' returning id`, noChange);
+await t('anon cannot truncate posts', 'anon', `truncate posts cascade`, noChange);
+await t('anon cannot delete interests', 'anon', `delete from post_interests returning id`, noChange);
 await t('interest_count counted live in view', 'anon', `select interest_count from posts_public where id=$1`, val('interest_count', 2), [P.open]);
 
 console.log('\n== guardian onboarding + requests ==');
@@ -119,7 +126,7 @@ await t('user cannot self-grant admin', 'stranger', `insert into profile_roles (
 await t('user cannot self-grant studio_client', 'stranger', `insert into profile_roles (profile_id, role) values (auth.uid(),'studio_client')`, isErr(/row-level security/));
 await t('user can self-add tutor', 'stranger', `insert into profile_roles (profile_id, role) values (auth.uid(),'tutor')`, noErr());
 await t('user cannot add role to someone else', 'stranger', `insert into profile_roles (profile_id, role) values ($1,'tutor')`, isErr(/row-level security/), [U.guardian]);
-await t('suspended user cannot un-suspend self', 'susp', `update profiles set status='active' where id=auth.uid() returning status`, noErr(r => r[0]?.status === 'suspended'));
+await t('suspended user cannot un-suspend self', 'susp', `update profiles set status='active' where id=auth.uid() returning status`, (r, e) => [!!e || r.length === 0 || r[0].status === 'suspended', e?.message ?? JSON.stringify(r)]);
 await t('user cannot change own email', 'stranger', `update profiles set email='new@x.test' where id=auth.uid() returning email`, val('email', 'x@freelink.test'));
 await t('user cannot update another profile', 'stranger', `update profiles set display_name='pwned' where id=$1 returning id`, nRows(0), [U.guardian]);
 await t('user reads only own profile', 'stranger', `select id from profiles`, nRows(1));
@@ -130,17 +137,23 @@ await t('user cannot call log_admin_action', 'stranger', `select log_admin_actio
 await t('suspended admin is not admin', 'susp', `select is_admin() as a`, val('a', false));
 await t('suspended admin cannot read audit_log', 'susp', `select * from audit_log`, nRows(0));
 await t('suspended admin cannot approve', 'susp', `select admin_approve_post($1)`, isErr(/admin only/), [myPost]);
-await t('suspended user cannot apply', 'susp', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01812345678')`, isErr(/row-level security/), [P.open]);
+await t('suspended user cannot apply', 'susp', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01812345602')`, isErr(/row-level security/), [P.open]);
+
+await t('suspended user cannot edit own profile', 'susp', `update profiles set display_name='new' where id=auth.uid() returning id`, (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)]);
+await t('suspended user cannot drop own roles', 'susp', `delete from profile_roles where profile_id=auth.uid() returning role`, (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)]);
+await t('suspended user cannot add tutor details', 'susp', `insert into tutor_details (profile_id) values (auth.uid())`, isErr(/row-level security/));
 
 console.log('\n== tutor ==');
 await t('tutor onboarding with details', 'tutor', `select complete_onboarding($1)`, noErr(),
   [JSON.stringify({ display_name: 'Nafisa', phone: '01899999999', primary_audience: 'tutor', age_band: '13-17', guardian_consent: true, tutor: { university: 'DU', subjects: ['Maths', 'Physics'], areas: ['Dhanmondi'], curricula: ['English medium'] }, terms_version: 'x' })]);
 await t('13-17 tutor saved with consent time', 'tutor', `select age_band, guardian_consent_at is not null as c from profiles where id=auth.uid()`, noErr(r => r[0].age_band === '13-17' && r[0].c));
 await t('minor cannot edit own age to 18+', 'tutor', `update profiles set age_band='18+' where id=auth.uid() returning age_band`, val('age_band', '13-17'));
+await t('13-17 cannot re-onboard as an 18+ guardian', 'tutor', `select complete_onboarding('{"primary_audience":"guardian","age_band":"18+"}')`, isErr(/adults/));
+await t('age stays 13-17 after that try', 'tutor', `select age_band, primary_audience from profiles where id=auth.uid()`, noErr(r => r[0].age_band === '13-17' && r[0].primary_audience === 'tutor'));
 await t('tutor_details saved', 'tutor', `select subjects from tutor_details where profile_id=auth.uid()`, val('subjects', ['Maths', 'Physics']));
 await t('tutor cannot mark self checked', 'tutor', `update tutor_details set checked_at=now() where profile_id=auth.uid() returning checked_at`, val('checked_at', null));
 await t('tutor applies with profile id', 'tutor', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Nafisa','01899999999',auth.uid())`, noErr(), [P.open2]);
-await t('tutor duplicate application rejected', 'tutor', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Nafisa','01899999999',auth.uid())`, isErr(/duplicate|unique/), [P.open2]);
+await t('tutor duplicate application rejected', 'tutor', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'Nafisa','01899999999',auth.uid())`, isErr(/duplicate|unique|already interested/), [P.open2]);
 await t('tutor cannot apply as someone else', 'tutor', `insert into post_interests (post_id,tutor_name,tutor_phone,tutor_profile_id) values ($1,'X','01899999999',$2)`, isErr(/row-level security/), [P.open, U.stranger]);
 await t('my_interests shows the application', 'tutor', `select subject, status from my_interests()`, noErr(r => r.length === 1 && r[0].subject === 'Physics'));
 await t('tutor sees only own interest rows', 'tutor', `select * from post_interests`, nRows(1));
@@ -151,22 +164,31 @@ await t('admin reads all posts', 'admin', `select count(*)::int as n from posts`
 await t('admin reads all profiles', 'admin', `select count(*)::int as n from profiles`, val('n', 7));
 await t('admin reads all registrations', 'admin', `select count(*)::int as n from registrations`, val('n', 2));
 await t('admin reads all interests', 'admin', `select count(*)::int as n from post_interests`, val('n', 3));
-await t('approve gives FL-0001', 'admin', `select admin_approve_post($1) as c`, val('c', 'FL-0001'), [myPost]);
-await t('approved post now on posts_public', 'anon', `select code, status from posts_public where id=$1`, noErr(r => r[0]?.code === 'FL-0001' && r[0].status === 'available'), [myPost]);
+await t('approve gives FLT-058', 'admin', `select admin_approve_post($1) as c`, val('c', 'FLT-058'), [myPost]);
+await t('approved post now on posts_public', 'anon', `select code, status from posts_public where id=$1`, noErr(r => r[0]?.code === 'FLT-058' && r[0].status === 'available'), [myPost]);
 await t('approving twice rejected', 'admin', `select admin_approve_post($1)`, isErr(/not a pending post/), [myPost]);
 let created;
-await t('admin_create_post -> FL-0002', 'admin', `select admin_create_post($1) as id`, noErr(r => (created = r[0].id)),
+await t('admin_create_post -> FLT-059', 'admin', `select admin_create_post($1) as id`, noErr(r => (created = r[0].id)),
   [JSON.stringify({ subject: 'ICT', area: 'Mirpur', fee_tk: '6000', days_per_week: '4', guardian_phone: '01700000000' })]);
-await t('created post has code FL-0002', 'super', `select code from posts where id=$1`, val('code', 'FL-0002'), [created]);
+await t('created post has code FLT-059', 'super', `select code from posts where id=$1`, val('code', 'FLT-059'), [created]);
 await t('admin_update_post', 'admin', `select admin_update_post($1, '{"subject":"ICT (HSC)","fee_tk":"7000"}')`, noErr(), [created]);
 await t('update saved, other fields kept', 'super', `select subject, fee_tk, area from posts where id=$1`, noErr(r => r[0].subject === 'ICT (HSC)' && r[0].fee_tk === 7000 && r[0].area === 'Mirpur'), [created]);
 await t('mark matched', 'admin', `select admin_set_post_status($1,'matched','Nafisa')`, noErr(), [P.open2]);
 await t('matched_with not in posts_public', 'anon', `select matched_with from posts_public`, isErr(/does not exist/));
 await t('bad status rejected', 'admin', `select admin_set_post_status($1,'pending')`, isErr(/bad status/), [P.open2]);
 await t('delete needs a reason', 'admin', `select admin_delete_post($1,'')`, isErr(/reason/), [P.open]);
-await t('soft delete', 'admin', `select admin_delete_post($1,'Duplicate of FL-0002')`, noErr(), [P.open]);
+// Tuition IDs (0600): FLT-### on every post that is not pending, whatever made it.
+await t('board posts got an ID, FLT format', 'anon', `select count(*)::int n from posts_public where code !~ '^FLT-[0-9]{3,}$' or code is null`, val('n', 0));
+await t('open fixture post has FLT-054..057 (after Instagram FLT-053)', 'super', `select code from posts where id=$1`, noErr(r => /^FLT-05[4-7]$/.test(r[0]?.code)), [P.open]);
+await t('dashboard-style insert gets an ID', 'super', `insert into posts (status, subject) values ('available','Biology') returning code`, noErr(r => /^FLT-\d{3,}$/.test(r[0]?.code)));
+await t('pending insert has no ID yet', 'super', `insert into posts (status, subject) values ('pending','Biology') returning code`, val('code', null));
+await t('(clean up the extra posts)', 'super', `delete from posts where subject = 'Biology'`, noErr());
+await t('old FL-0001 format refused', 'super', `insert into posts (status, subject, code) values ('available','Art','FL-0001')`, isErr(/posts_code_check/));
+await t('cannot clear the ID of a board post', 'super', `update posts set code = null where id=$1`, noErr(), [P.open]);
+await t('...it is given a new one instead', 'super', `select code from posts where id=$1`, noErr(r => /^FLT-\d{3,}$/.test(r[0]?.code)), [P.open]);
+await t('soft delete', 'admin', `select admin_delete_post($1,'Duplicate of FLT-059')`, noErr(), [P.open]);
 await t('deleted post gone from posts_public', 'anon', `select * from posts_public where id=$1`, nRows(0), [P.open]);
-await t('interests on deleted post rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'T','01812345678')`, isErr(/row-level security/), [P.open]);
+await t('interests on deleted post rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'T','01812345603')`, isErr(/row-level security/), [P.open]);
 await t('restore', 'admin', `select admin_restore_post($1)`, noErr(), [P.open]);
 await t('stale close needs >= 7 days', 'admin', `select admin_close_stale_posts(3)`, isErr(/7 days/));
 await t('close posts older than 30 days closes 1', 'admin', `select admin_close_stale_posts(30) as n`, val('n', 1));
@@ -179,10 +201,34 @@ await t('admin grants studio_client', 'admin', `select admin_set_role($1,'studio
 await t('unknown role rejected', 'admin', `select admin_set_role($1,'god',true)`, isErr(/unknown role/), [U.stranger]);
 await t('admin suspends stranger', 'admin', `select admin_set_user_status($1,'suspended')`, noErr(), [U.stranger]);
 await t('suspended stranger cannot onboard', 'stranger', `select complete_onboarding('{"primary_audience":"guardian","age_band":"18+"}')`, isErr(/suspended/));
-await t('admin sets checked on tutor', 'admin', `update tutor_details set checked_at=now(), checked_by=auth.uid() where profile_id=$1 returning checked_at is not null as c`, val('c', true), [U.tutor]);
-await t('audit_log has every admin action, actor set', 'admin', `select count(*)::int as n, bool_and(actor_id is not null) as a from audit_log`, noErr(r => r[0].n === 10 && r[0].a));
+const refused = (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)];
+await t('admin cannot mark tutor checked directly', 'admin', `update tutor_details set checked_at=now() where profile_id=$1 returning checked_at`, refused, [U.tutor]);
+await t('admin marks tutor checked via RPC', 'admin', `select admin_set_tutor_checked($1, true)`, noErr(), [U.tutor]);
+await t('tutor is checked, by the admin', 'super', `select checked_at is not null as c, checked_by from tutor_details where profile_id=$1`, noErr(r => r[0].c && r[0].checked_by === U.admin), [U.tutor]);
+await t('check RPC on a non-tutor rejected', 'admin', `select admin_set_tutor_checked($1, true)`, isErr(/no tutor details/), [U.guardian]);
+await t('tutor cannot call the check RPC', 'tutor', `select admin_set_tutor_checked(auth.uid(), true)`, isErr(/admin only/));
+await t('audit_log has every admin action, actor set', 'admin', `select count(*)::int as n, bool_and(actor_id is not null) as a from audit_log`, noErr(r => r[0].n === 11 && r[0].a));
+await t('admin cannot update posts directly (no audit)', 'admin', `update posts set status='matched' returning id`, refused);
+await t('admin cannot delete posts directly (no audit)', 'admin', `delete from posts returning id`, refused);
+await t('admin cannot insert posts directly (no audit)', 'admin', `insert into posts (subject, status) values ('x','available') returning id`, refused);
+await t('admin cannot suspend directly (no audit)', 'admin', `update profiles set status='suspended' where id=$1 returning id`, refused, [U.guardian]);
+await t('admin cannot grant roles directly (no audit)', 'admin', `insert into profile_roles (profile_id, role) values ($1,'employer') returning profile_id`, refused, [U.guardian]);
+await t('admin cannot delete interests directly (no audit)', 'admin', `delete from post_interests returning id`, refused);
+await t('admin2 removes admin from admin', 'admin2', `select admin_set_role($1,'admin',false)`, noErr(), [U.admin]);
+await t('last active admin cannot be removed (suspended admins do not count)', 'super', `select count(*)::int as n from profile_roles r join profiles p on p.id=r.profile_id where role='admin' and p.status='active'`, val('n', 1));
+await t('admin2 is now the only active admin and cannot drop it', 'admin2', `select admin_set_role(auth.uid(),'admin',false)`, isErr(/own admin|at least one admin/));
 await t('audit_log cannot be edited by admin', 'admin', `update audit_log set action='x' returning id`, (r, e) => [!!e || r.length === 0, e?.message ?? JSON.stringify(r)]);
 await t('admin cannot forge audit rows directly', 'admin', `insert into audit_log (action,target_table) values ('fake','x')`, isErr());
+
+console.log('\n== spam brake on interests ==');
+await db.exec(`insert into posts (subject, status) select 'Spam test ' || lpad(g::text, 2, '0'), 'available' from generate_series(1, 17) g`);
+const spamPosts = (await db.query(`select id from posts where subject like 'Spam test %' order by subject`)).rows.map(r => r.id);
+await t('first interest from a phone is fine', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01955555555')`, noErr(), [spamPosts[0]]);
+await t('same phone, other spelling, same post rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','+88 019-5555-5555')`, isErr(/already interested/), [spamPosts[0]]);
+for (let i = 1; i < 15; i++) await as('anon', () => q(`insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01955555555')`, [spamPosts[i]]));
+await t('16th interest from one phone in a day rejected', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01955555555')`, isErr(/too many/), [spamPosts[15]]);
+await t('a different phone still works', 'anon', `insert into post_interests (post_id,tutor_name,tutor_phone) values ($1,'S','01966666666')`, noErr(), [spamPosts[15]]);
+await t('interest count only counts the real ones', 'anon', `select interest_count from posts_public where id=$1`, val('interest_count', 1), [spamPosts[0]]);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) { console.log('Failures:\n - ' + failures.join('\n - ')); process.exit(1); }

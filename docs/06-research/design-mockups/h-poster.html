@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn-BD">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup H: Bangla poster (experimental)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:Bahnschrift,'Arial Narrow',sans-serif;--c-head:Bahnschrift,'Arial Narrow',sans-serif;--c-head-tt:uppercase;--c-head-ls:.02em;--c-title-size:1.08rem;--c-fee-size:1.1rem;--c-btn-tt:uppercase;--c-btn-ls:.04em;--c-bg:#fff;--c-border:2px solid var(--ink);--c-bar:8px;--c-radius:0;--c-chip-radius:0;--c-pill-radius:0;--c-btn-radius:0;--c-tag-radius:0;--c-rule:2px solid var(--ink)}
+/* H. BANGLA POSTER (experimental): bilingual, Bangla first and huge, like a printed wall poster
+   or a political/cinema hoarding: full-bleed blue, giant numerals, condensed type, thin rules.
+   Fonts are Windows system stand-ins: Bahnschrift (condensed) and Nirmala UI (Bangla). */
+body{font-family:Bahnschrift,'Arial Narrow',system-ui,sans-serif}
+.bn{font-family:var(--bn)}
+.hd{border-bottom:3px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.hd .fl-logo{--h:40px}
+.hd nav{margin-left:auto;display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:flex-end;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em}
+.hd nav a{text-decoration:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.hd nav a span{font:600 .82rem var(--bn);text-transform:none;letter-spacing:0;color:var(--ink-soft)}
+.hd nav .hide{display:none}
+@media (min-width:860px){.hd nav .hide{display:flex}}
+
+.blue{background:var(--brand);color:#fff}
+.hero{padding:28px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:10px}
+@media (min-width:960px){.hero .wrap{grid-template-columns:auto 1fr;gap:40px;align-items:end}}
+.zero{font:700 clamp(8rem,26vw,17rem)/.9 var(--bn);letter-spacing:-.04em}
+.lines{padding-bottom:30px}
+.lines h1{font:700 clamp(2.2rem,6.4vw,4.4rem)/1.12 var(--bn)}
+.lines p{margin-top:12px;font-size:clamp(1.2rem,2.6vw,1.8rem);text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.lines .act{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.lines .act a{background:#fff;color:var(--brand);text-decoration:none;font-size:1.05rem;padding:12px 18px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.lines .act a span{font:700 .95rem var(--bn);text-transform:none;letter-spacing:0;margin-right:8px}
+.lines .act a.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.strip{margin-top:18px;border-top:1px solid rgba(255,255,255,.5);display:grid;grid-template-columns:repeat(3,1fr)}
+.strip div{padding:14px 12px 16px;border-right:1px solid rgba(255,255,255,.5)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1}
+.strip span{font:500 .85rem var(--bn)}
+.strip small{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+
+/* feature: posts as a horizontal row of real cards under a giant bilingual heading */
+.posts{padding:40px 0 56px}
+.posts .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.posts h2{font:700 clamp(2rem,5.4vw,3.6rem)/1 var(--bn)}
+.posts h2 small{display:block;font:400 clamp(1rem,2vw,1.4rem) Bahnschrift,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin-top:6px}
+.posts .head a{color:var(--brand);font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(86vw,360px);gap:14px;overflow-x:auto;padding:18px 0 6px;scroll-snap-type:x mandatory;align-items:start}
+.row .ticket{scroll-snap-align:start}
+.note{margin-top:10px;font-size:.85rem;color:var(--stamp-red)}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup H · Bangla poster (experimental) · not the live site · Bangla needs a native check · <a href="index.html">all directions</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+    <nav aria-label="Main">
+      <a href="#">Posts<span>টিউশন</span></a>
+      <a class="hide" href="#">Parents<span>অভিভাবক</span></a>
+      <a class="hide" href="#">Business<span>ব্যবসা</span></a>
+      <a href="#">Post<span>পোস্ট করুন</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="blue hero">
+    <div class="wrap">
+      <div class="zero" aria-hidden="true">০%</div>
+      <div class="lines">
+        <h1>টিউটরের বেতন থেকে আমরা এক টাকাও নিই না।</h1>
+        <p lang="en">We take nothing from a tutor’s salary. Not the first month. Not ever.</p>
+        <div class="act"><a href="#"><span>টিউটর খুঁজছেন?</span>Post free</a><a class="o" href="#"><span>পড়াতে চান?</span>See posts</a></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="strip">
+      <div><b>০ টাকা</b><span>মিডিয়া ফি</span><small lang="en">Media fee</small></div>
+      <div><b>৭</b><span>খোলা পোস্ট</span><small lang="en">Open posts</small></div>
+      <div><b>৳৩০০</b><span>ম্যাচ, একবার</span><small lang="en">Match, once</small></div>
+    </div></div>
+  </section>
+  <section class="posts">
+    <div class="wrap">
+      <div class="head"><h2>আজকের টিউশন<small lang="en">Today’s tuitions</small></h2><a href="#">All posts →</a></div>
+      <div class="row tickets" data-cards="FL-0150 FL-0149 FL-0148 FL-0146 FL-0143" lang="en"></div>
+      <p class="note">Same card structure as the board, styled for the poster. Swipe sideways on a phone.</p>
+    </div>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+</body>
+</html>

@@ -1,9 +1,13 @@
+import { guardStart } from '../lib/page-guard.js';
 import '../mode.js';
 import '../components/site-header.js';
 import '../components/site-footer.js';
 import { isMock } from '../mode.js';
+import { GOOGLE_LOGIN } from '../config.js';
 import { $ } from '../lib/format.js';
 import { accountsEnabled, getSession, sendCode, verifyCode, signInWithGoogle, afterLogin, safeNext } from '../lib/accounts.js';
+
+if (!GOOGLE_LOGIN && !isMock) { $('#googleBtn').hidden = true; $('#googleOr').hidden = true; }
 
 const emailForm = $('#emailForm');
 const codeForm = $('#codeForm');
@@ -16,11 +20,25 @@ const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent
 
 async function start() {
   if (!accountsEnabled) { $('#soon').hidden = false; return; }
+  // Back from the email link: supabase-js reads the tokens in the address. A used or expired
+  // link comes back with #error=... instead.
+  const linkError = new URLSearchParams(location.hash.slice(1)).get('error_description');
   const s = await getSession();
   if (s) { location.replace(afterLogin(s)); return; }
   emailForm.hidden = false;
+  if (linkError) {
+    history.replaceState(null, '', location.pathname + location.search);
+    show($('#emailErr'), 'That login link has expired or was already used. Enter your email to get a new one.');
+  }
   $('#email').focus();
 }
+
+// If the link is opened in another tab of this browser, log this tab in too.
+window.addEventListener('storage', async (e) => {
+  if (codeForm.hidden || !e.key || !e.key.includes('auth-token') || !e.newValue) return;
+  const s = await getSession();
+  if (s) location.replace(afterLogin(s));
+});
 
 function startResendCountdown() {
   const btn = $('#resendBtn');
@@ -28,7 +46,7 @@ function startResendCountdown() {
   btn.disabled = true;
   clearInterval(resendTimer);
   const tick = () => {
-    btn.textContent = left > 0 ? `Send a new code (${left}s)` : 'Send a new code';
+    btn.textContent = left > 0 ? `Send again (${left}s)` : 'Send again';
     btn.disabled = left > 0;
     if (left-- <= 0) clearInterval(resendTimer);
   };
@@ -37,7 +55,7 @@ function startResendCountdown() {
 }
 
 async function requestCode() {
-  const res = await sendCode(email);
+  const res = await sendCode(email, safeNext());
   $('#sentTo').textContent = email;
   const box = $('#mockCode');
   if (isMock && res.mockCode) show(box, `<b>Mock mode:</b> no email was sent. Your code is <code>${res.mockCode}</code>`);
@@ -56,10 +74,10 @@ emailForm.addEventListener('submit', async (e) => {
     await requestCode();
   } catch (ex) {
     console.warn(ex);
-    busy(btn, false, 'Send me a code');
+    busy(btn, false, 'Email me a login link');
     return show(err, 'We couldn’t send a code just now. Wait a minute and try again.');
   }
-  busy(btn, false, 'Send me a code');
+  busy(btn, false, 'Email me a login link');
   emailForm.hidden = true;
   codeForm.hidden = false;
   $('#code').value = '';
@@ -107,4 +125,4 @@ $('#googleBtn').addEventListener('click', async () => {
   }
 });
 
-start();
+guardStart(start);

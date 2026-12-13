@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · FreeLink Match</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.short{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(17,20,24,.08);background:#fff;overflow:hidden}
+.short .h{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:.85rem;color:var(--ink-soft);border-bottom:1px solid #EEF1F5}
+.short .h b{color:var(--ink)}
+.tu{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;border-bottom:1px solid #EEF1F5}
+.tu:last-child{border-bottom:0}
+.tu b{font-size:1.05rem}
+.tu .fee{font-weight:700;text-align:right}
+.tu .fee small{font-weight:400;color:var(--ink-soft)}
+.tu span:not(.fee){grid-column:1 / -1;font-size:.9rem;color:var(--ink-soft)}
+.tu .res2{color:#1D5434;font-weight:600}
+.prices{display:grid;gap:12px;margin-top:18px}
+@media (min-width:760px){.prices{grid-template-columns:repeat(3,1fr)}}
+.prices div{border-top:2px solid var(--ink);padding-top:10px}
+.prices b{display:block;font-size:2rem;letter-spacing:-.02em}
+.prices span{display:block;font-weight:700}
+.prices small{color:var(--ink-soft)}
+.side{display:grid;gap:28px}
+@media (min-width:900px){.side{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+</style>
+</head>
+<body data-page="match">
+<main>
+  <section class="ask">
+    <div class="wrap side">
+      <div>
+        <p class="kick">FreeLink Match · for parents</p>
+        <h1 class="q">Rather not sort through replies? Get 3 checked tutors in 24 hours.</h1>
+        <p class="lede">Tell us what you need once. A real person at FreeLink phones the tutors, sees their ID and sends you three who fit. One-time Tk 300–500.</p>
+        <div class="qbox"><div class="in"><span data-i="chat"></span><i>WhatsApp</i> MATCH <i>to</i> 01963774455</div><a href="#">Send</a></div>
+        <p class="sugg"><span>Or</span><a href="e-post-tuition.html">post free on the board</a><span>and sort replies yourself.</span></p>
+      </div>
+      <div class="short" aria-label="Example shortlist">
+        <div class="h"><span><b>Your shortlist · M-0007</b> · example</span><span><span data-i="phone" class="ok"></span> Phone-screened · <span data-i="id" class="ok"></span> ID seen</span></div>
+        <div class="tu"><b>Rafi</b><span class="fee">Tk 9,000 <small>/mo</small></span><span>BUET · Electrical Engineering, 3rd year · Physics 9702, Maths 9709 · Sun, Tue, Thu</span><span class="res2"><span data-i="cap"></span> 4A* · Cambridge A Level</span></div>
+        <div class="tu"><b>Nusrat</b><span class="fee">Tk 8,500 <small>/mo</small></span><span>University of Dhaka · Chemistry, 4th year · Physics, Chemistry (Edexcel) · Sat, Mon, Wed</span><span class="res2"><span data-i="cap"></span> 3A* · Edexcel A Level</span></div>
+        <div class="tu"><b>Tanvir</b><span class="fee">Tk 8,000 <small>/mo</small></span><span>IBA, University of Dhaka · BBA, 2nd year · Maths D, Further Maths · Weekends</span><span class="res2"><span data-i="cap"></span> 8A* · Cambridge O Level</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What does it cost?</h2>
+      <p class="sub">One price by class, paid once. Up to 3 subjects for one student. A second student in the same home is Tk 100 more.</p>
+      <div class="prices">
+        <div><span><span data-i="school"></span> Junior</span><b>Tk 300</b><small>Play group to Class 5</small></div>
+        <div><span><span data-i="book"></span> Secondary</span><b>Tk 400</b><small>Class 6–10, SSC, O Level</small></div>
+        <div><span><span data-i="cap"></span> Senior</span><b>Tk 500</b><small>HSC, A Level, admission tests, IELTS and SAT prep</small></div>
+      </div>
+      <p class="note"><span data-i="refresh"></span> Full refund if we can’t send 3 tutors within 24 hours, to the same bKash or Nagad number, within 7 days. <a href="#">Refund policy</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>How is it different from the free board?</h2>
+      <table class="table vs">
+        <thead><tr><th></th><th class="them">On your own</th><th class="us">With Match</th></tr></thead>
+        <tr><th>Finding tutors</th><td class="them"><span data-i="x"></span>Post in groups, wait for replies</td><td class="us"><span data-i="check"></span>We pick tutors for your class, subjects and area</td></tr>
+        <tr><th>Checking them</th><td class="them"><span data-i="x"></span>Hard to know who’s coming to your home</td><td class="us"><span data-i="check"></span>Phoned, student or university ID seen</td></tr>
+        <tr><th>Days and fee</th><td class="them"><span data-i="x"></span>Often found out late</td><td class="us"><span data-i="check"></span>Confirmed before we send them</td></tr>
+        <tr><th>If it doesn’t work</th><td class="them"><span data-i="x"></span>Start again</td><td class="us"><span data-i="check"></span>A free new shortlist within 7 days</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>How does it work?</h2>
+      <ol class="steps">
+        <li><div><b><span data-i="chat"></span>Send MATCH on WhatsApp</b><span>To 01963774455.</span></div><small>1 minute</small></li>
+        <li><div><b><span data-i="book"></span>Tell us what you need</b><span>Class, subjects, area, days and budget. We tell you the price.</span></div><small>5 minutes</small></li>
+        <li><div><b><span data-i="users"></span>Get 3 checked tutors</b><span>Within 24 hours of payment. Pick one and agree terms directly.</span></div><small>24 hours</small></li>
+      </ol>
+      <div class="faq">
+        <details open><summary>What does “checked” mean?</summary><p>We speak to each tutor by phone, see their student or university ID, and confirm subjects, days and expected fee. It is not a police check, so please meet the tutor first.</p></details>
+        <details><summary>Is this a monthly subscription?</summary><p>No. You pay once per request, and you pay your tutor directly.</p></details>
+        <details><summary>Do tutors pay anything?</summary><p>No. No media fee, no commission, no share of their salary.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

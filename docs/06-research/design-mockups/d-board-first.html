@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup D: Board first (no hero)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:system-ui,'Segoe UI',sans-serif;--c-head:system-ui,'Segoe UI',sans-serif;--c-bg:#fff;--c-border:1px solid #DDE1E7;--c-bar:3px;--c-radius:8px;--c-chip-radius:4px;--c-pill-radius:4px;--c-btn-radius:6px;--c-rule:1px solid #EEF1F5}
+/* D. BOARD FIRST: there is no hero. The home page IS the board, like a classifieds site.
+   One sentence of explanation, real filters, then the posts. System UI font: it's a tool. */
+body{font-family:system-ui,'Segoe UI',sans-serif}
+.hd{border-bottom:1px solid var(--card-line);position:sticky;top:0;background:#fff;z-index:5}
+.hd .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.hd .fl-logo{--h:38px}
+.search{flex:1;max-width:460px;display:none;align-items:center;gap:8px;border:1.5px solid #C5CDD8;border-radius:6px;padding:0 12px;min-height:42px;color:var(--ink-faint);font-size:.92rem}
+.search svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.hd nav{display:none;gap:18px;font-size:.92rem;margin-left:auto}
+.hd nav a{text-decoration:none}
+.post{margin-left:auto;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 16px;border-radius:6px;white-space:nowrap}
+@media (min-width:900px){.search{display:flex}.hd nav{display:flex}.post{margin-left:0}}
+
+.intro{padding:22px 0 8px}
+.intro p{font-size:1.05rem;max-width:62ch}
+.intro b{color:var(--brand)}
+.intro .who{margin-top:6px;font-size:.88rem;color:var(--ink-soft)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-bottom:1px solid var(--card-line)}
+.filters span{flex:none;border:1.5px solid #C5CDD8;border-radius:6px;padding:8px 12px;font-size:.88rem;font-weight:600;background:#fff}
+.filters span.on{border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
+.count{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:.88rem;color:var(--ink-soft)}
+.count b{color:var(--ink)}
+.grid{display:grid;gap:12px;align-items:start}
+.grid > *{min-width:0}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.grid .note{border:1.5px dashed var(--brand);border-radius:10px;padding:16px;font-size:.92rem;background:#fff}
+.grid .note b{display:block;font-size:1rem;margin-bottom:4px}
+.grid .note a{color:var(--brand);font-weight:700}
+
+/* feature: a plain three-line strip for parents, not a section with a heading formula */
+.parents{margin-top:48px;border-top:2px solid var(--ink);padding:24px 0 56px}
+.parents .wrap{display:grid;gap:18px}
+@media (min-width:900px){.parents .wrap{grid-template-columns:220px 1fr 1fr 1fr;gap:32px}}
+.parents h2{font-size:1.1rem}
+.parents p{font-size:.95rem;color:var(--ink-soft)}
+.parents p b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+.parents a{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup D · Board first · not the live site · <a href="index.html">all directions</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search: subject, class or area</div>
+    <nav aria-label="Main"><a href="#">For parents</a><a href="#">Match</a><a href="#">Studio</a><a href="#">Headhunting</a></nav>
+    <a class="post" href="#">Post a tuition</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p>Tuition posts from parents in Bangladesh. <b>Tutors apply free and keep their whole salary.</b></p>
+    <p class="who">Run by university students in Dhaka. Every post is checked by a person before it goes up.</p>
+  </section>
+  <div class="filters"><span class="on">All areas</span><span>Dhanmondi</span><span>Uttara</span><span>Gulshan</span><span>Mirpur</span><span>Class ▾</span><span>Pay ▾</span><span>Online</span></div>
+  <div class="count"><span><b>7 open</b> · 3 matched this week</span><span>Newest first ▾</span></div>
+  <div class="grid">
+    <div class="tickets" data-cards="FL-0150:open FL-0146"></div>
+    <div class="tickets" data-cards="FL-0149 FL-0148 FL-0143"></div>
+    <div class="tickets"><div class="tickets" data-cards="FL-0144 FL-0141"></div><div class="note"><b>Don’t want to sort replies?</b>A FreeLink matcher phones the tutors and sends you three checked names in 24 hours. Tk 300, once. <a href="#">FreeLink Match →</a></div></div>
+  </div>
+</main>
+
+<section class="parents">
+  <div class="wrap">
+    <h2>For parents</h2>
+    <p><b>Post free.</b>Class, subject, area, pay. Two minutes on your phone; it’s up the same day.</p>
+    <p><b>Tutors come to you.</b>The ones who live close enough and teach the subject tap “I’m interested”.</p>
+    <p><b>You call them.</b>We send you their details. No cut of the monthly pay, ever. <a href="#">Post a tuition →</a></p>
+  </div>
+</section>
+<script src="mock-cards.js"></script>
+</body>
+</html>

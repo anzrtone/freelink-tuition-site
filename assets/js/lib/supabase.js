@@ -27,12 +27,12 @@ export async function fetchPosts({ offset = 0, limit = POSTS_PAGE_SIZE } = {}) {
 }
 
 /**
- * One post by its FL code (if the view has a code column) or by id. Returns null when not found.
- * Used by single-post links (/posts/?id=FL-0150) when the post is not on the first page.
+ * One post by its Tuition ID (FLT-052) (if the view has a code column) or by id. Returns null when not found.
+ * Used by single-post links (/posts/?id=FLT-150) when the post is not on the first page.
  */
 export async function fetchPost(key) {
   const sb = await getClient();
-  const isCode = /^FL-\d+$/i.test(key);
+  const isCode = /^FLT-\d+$/i.test(key);
   const { data, error } = await sb.from(POSTS_VIEW).select('*')
     .eq(isCode ? 'code' : 'id', isCode ? key.toUpperCase() : key).limit(1);
   if (error) {

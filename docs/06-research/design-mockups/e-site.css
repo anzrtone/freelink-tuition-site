@@ -1,0 +1,165 @@
+/* Direction E ("search first"), the owner's pick (2026-12-05), as a whole site.
+   Shared by the e-*.html page mockups. Loaded after mock.css. Not used by the live site.
+   Language of the design: every page opens with one plain question and answers it with real
+   content; forms are fill-in-the-blanks sentences; system font; white, logo blue, black. */
+:root{
+  --c-body:system-ui,'Segoe UI',sans-serif;--c-head:system-ui,'Segoe UI',sans-serif;--c-bg:#fff;
+  --c-border:1px solid #DDE1E7;--c-bar:1px;--c-bar-color:#DDE1E7;--c-radius:10px;
+  --c-shadow:0 1px 3px rgba(17,20,24,.08);--c-chip-radius:4px;--c-pill-radius:4px;--c-btn-radius:8px;--c-rule:1px solid #EEF1F5;
+  --line:#DDE1E7;
+}
+body{font-family:system-ui,'Segoe UI',sans-serif}
+
+/* header */
+.e-hd{border-bottom:1px solid transparent;background:#fff}
+.e-hd .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.e-hd .fl-logo{--h:40px}
+.e-hd nav{margin-left:auto;display:none;gap:20px;font-size:.92rem;align-items:center}
+.e-hd nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.e-hd nav a[aria-current]{border-bottom-color:var(--ink);font-weight:600}
+.e-hd .post{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+.e-hd .menu{margin-left:auto;display:flex;gap:14px;align-items:center}
+.e-hd .menu button{font:600 .9rem system-ui;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px}
+@media (min-width:980px){.e-hd nav{display:flex}.e-hd .menu{display:none}}
+
+/* the opening question */
+.ask{padding:32px 0 20px}
+@media (min-width:900px){.ask{padding:64px 0 28px}}
+.kick{font-size:.9rem;font-weight:700;color:var(--brand)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.seg span{padding:8px 14px}
+.seg .on{background:var(--ink);color:#fff}
+.q{margin-top:14px;font-size:clamp(1.65rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;max-width:24ch}
+.ask .lede{margin-top:12px;font-size:1.05rem;color:var(--ink-soft);max-width:60ch}
+.qbox{margin-top:16px;display:flex;border:2px solid var(--brand);border-radius:8px;overflow:hidden;max-width:760px;background:#fff}
+.qbox .in{flex:1;padding:16px 18px;font-size:1.12rem;color:var(--ink);min-width:0}
+.qbox .in i{font-style:normal;color:var(--ink-faint)}
+.qbox button,.qbox a{border:0;background:var(--brand);color:#fff;font:700 1rem system-ui;padding:0 22px;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.sugg{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.88rem}
+.sugg span{color:var(--ink-soft)}
+.sugg a{color:var(--brand);text-underline-offset:3px}
+
+/* the answer */
+.res{padding:8px 0 44px}
+.res-h{font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--line)}
+.res-h b{color:var(--ink)}
+.two{display:grid;gap:12px;align-items:start}
+.two > *{min-width:0}
+@media (min-width:800px){.two{grid-template-columns:1fr 1fr}}
+
+/* tinted band with a fill-in-the-blanks sentence (a real form) */
+.band{background:var(--brand-tint);padding:40px 0 52px}
+.band h2{font-size:1rem;font-weight:700;color:var(--brand)}
+.sentence{margin-top:12px;font-size:clamp(1.2rem,2.8vw,1.75rem);line-height:1.95;max-width:920px;font-weight:500}
+.sentence u{text-decoration:none;border-bottom:2px solid var(--brand);color:var(--brand);font-weight:700;padding:0 4px;white-space:nowrap}
+.sentence u.empty{color:var(--ink-faint);font-weight:500}
+.go{margin-top:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:8px;display:inline-block;border:0;font-size:1rem}
+.btn.line{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+.go small{color:var(--ink-soft);font-size:.88rem;max-width:52ch}
+
+/* plain sections */
+.sec{padding:44px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.01em;line-height:1.2;max-width:36ch}
+.sec .sub{margin-top:8px;color:var(--ink-soft);max-width:62ch}
+.answers{margin-top:20px;display:grid;gap:0;border-top:1px solid var(--line)}
+.answers > div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (min-width:800px){.answers > div{grid-template-columns:280px 1fr;gap:24px}}
+.answers b{font-size:1rem}
+.answers p{color:var(--ink-soft)}
+.steps{margin-top:18px;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li::before{content:counter(s);font-weight:700;color:var(--brand)}
+.steps li b{display:block}
+.steps li span{color:var(--ink-soft);font-size:.95rem}
+.steps li small{color:var(--ink-faint);font-size:.82rem;white-space:nowrap}
+@media (max-width:560px){.steps li{grid-template-columns:28px 1fr}.steps li small{grid-column:2}}
+.table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem}
+.table th,.table td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.table thead th{font-size:.82rem;color:var(--ink-soft);font-weight:600;border-bottom:2px solid var(--ink)}
+.table td.us{color:var(--ink);font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin-top:8px;color:var(--ink-soft);max-width:66ch}
+.faq{margin-top:12px;border-top:1px solid var(--line)}
+.note{font-size:.85rem;color:var(--ink-faint);margin-top:12px}
+.note a,.sec a.t,.res a.t{color:var(--brand)}
+
+/* footer: two plain lines, not a four-column template */
+.e-ft{border-top:2px solid var(--ink);padding:24px 0 36px;font-size:.9rem}
+.e-ft .wrap{display:grid;gap:14px}
+.e-ft .l1{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.e-ft .l1 b{font-size:1rem}
+.e-ft a{color:var(--ink);text-underline-offset:3px}
+.e-ft .l2{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-soft)}
+.e-ft .l2 a{color:var(--ink-soft)}
+
+/* icons: FreeLink's own line icons, inline with the words they explain. Never in circles, never
+   decorating a heading on their own: each one names a thing (area, class, subject, pay, phone). */
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.i.ok{color:#1D5434}
+.i.no{color:var(--ink-faint)}
+.seg span{display:inline-flex;align-items:center;gap:7px}
+.qbox .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qbox .in > .i:first-child{color:var(--ink-faint)}
+.tok{display:inline-flex;align-items:center;gap:6px;background:var(--brand-tint);color:var(--ink);border-radius:6px;padding:3px 10px 3px 8px;font-size:1rem}
+.tok .i{color:var(--brand)}
+.sugg a{display:inline-flex;align-items:center;gap:4px}
+.sentence u .i{color:var(--brand);width:.85em;height:.85em;vertical-align:-.05em;margin-right:4px;stroke-width:2.2}
+.sentence u.empty .i{color:var(--ink-faint)}
+.steps li b .i,.answers b .i{color:var(--brand);margin-right:8px}
+.answers b{display:flex;align-items:center}
+.kick{display:flex;align-items:center;gap:7px}
+.table td .i{margin-right:6px}
+.e-ft .i{margin-right:5px;color:var(--ink-soft)}
+.e-hd nav a{display:inline-flex;align-items:center;gap:6px}
+.who span{display:inline-flex;align-items:center;gap:7px}
+.box .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.box .in > .i:first-child{color:var(--ink-faint)}
+.e-hd .post .i{margin-right:5px}
+.e-hd .menu button{display:inline-flex;align-items:center;gap:5px}
+.filters .lab{border:0 !important;background:none !important;padding:7px 2px !important;color:var(--ink-soft)}
+.matchline .i,.alt .i,.note .i{color:var(--brand)}
+.res2 .i,.prices span .i,.more label span .i,.more h3 .i{color:var(--brand);margin-right:2px}
+.short .h .i{margin-right:2px}
+.cand .ok span{display:inline-flex;align-items:center;gap:4px}
+.reel .big{width:42px;height:42px;color:var(--ink-faint);margin-bottom:8px}
+.lede .i{color:var(--brand)}
+/* post cards on E pages: icons on the place line and the detail list */
+.ticket .t-where .i{color:var(--ink-faint);margin-right:4px}
+.ticket .meta dt .i{color:var(--brand);margin-right:6px}
+.ticket .int-n .i{margin-right:4px}
+.sugg > span .i{color:var(--ink-faint)}
+
+/* comparison: the board column in muted red crosses, the Match column in a blue band with ticks */
+.vs{border-collapse:separate;border-spacing:0}
+.vs td.them{color:var(--ink-soft)}
+.vs td.them .i{color:var(--stamp-red)}
+.vs th.us,.vs td.us{background:var(--brand-tint);padding-left:14px;padding-right:14px}
+.vs thead th.us{background:var(--brand);color:#fff;border-bottom-color:var(--brand);border-radius:8px 8px 0 0;font-size:.9rem}
+.vs td.us{border-bottom-color:#D3E2FB}
+.vs td.us .i{color:var(--brand);stroke-width:2.4}
+.vs tr:last-child td.us{border-radius:0 0 8px 8px;border-bottom:0}
+.vs tbody th .i,.vs tr > th .i{color:var(--brand);margin-right:8px}
+.vs tr > th{white-space:nowrap}
+@media (max-width:560px){.vs tr > th{white-space:normal}}
+/* comparison cells: hanging indent, so wrapped lines start under the text, not under the tick/cross */
+.vs td{position:relative}
+.vs td.them{padding-left:calc(1.15em + 8px)}
+.vs td.us{padding-left:calc(14px + 1.15em + 8px)}
+.vs td > .i:first-child{position:absolute;top:calc(12px + .2em);left:0;margin:0}
+.vs td.us > .i:first-child{left:14px}
+.vs tbody tr > th:has(> .i){position:relative;padding-left:calc(1.15em + 8px)}
+.vs tr > th > .i:first-child{position:absolute;top:calc(12px + .2em);left:0;margin:0}
+/* phones: the row label goes on its own line, the two answers sit side by side under it */
+@media (max-width:560px){
+  .vs,.vs thead,.vs tbody{display:block}
+  .vs tr{display:grid;grid-template-columns:1fr 1.35fr}
+  .vs thead th:first-child{display:none}
+  .vs tbody tr > th,.vs tr > th:not(.them):not(.us){grid-column:1 / -1;border-bottom:0;padding-bottom:2px;padding-top:16px}
+  .vs tbody tr > th:has(> .i){padding-left:calc(1.15em + 8px)}
+  .vs tr > th > .i:first-child{top:calc(16px + .2em)}
+  .vs td.us{border-radius:0}
+  .vs tr:last-child td.us{border-radius:0 0 8px 8px}
+}

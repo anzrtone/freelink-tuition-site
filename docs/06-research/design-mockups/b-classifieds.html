@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup B: Classifieds (the newspaper noticeboard)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-head:Georgia,serif;--c-fee-font:Georgia,serif;--c-bg:#fff;--c-border:1px solid var(--ink);--c-bar:1px;--c-bar-color:var(--ink);--c-radius:0;--c-chip-radius:0;--c-pill-radius:0;--c-btn-radius:0;--c-tag-radius:0;--c-rule:1px solid var(--card-line)}
+/* B. CLASSIFIEDS: the newspaper front page: masthead, serif headlines, hairline rules.
+   Posts in the side column use the board's own listing card (mock.css .ticket), never a new format. */
+body{background:var(--paper)}
+.mast{border-bottom:3px double var(--ink)}
+.strip{display:flex;justify-content:space-between;gap:12px;font-size:.74rem;color:var(--ink-soft);padding:8px 0;border-bottom:1px solid var(--ink)}
+.strip .bn{font-family:var(--bn)}
+.strip .hide-s{display:none}
+@media (min-width:720px){.strip .hide-s{display:inline}}
+.title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0 10px}
+.wordmark .fl-logo{--h:44px}
+@media (min-width:720px){.wordmark .fl-logo{--h:64px}}
+.wordmark{font:700 clamp(1.7rem,4.6vw,2.6rem)/1 var(--serif);color:var(--brand);text-decoration:none;letter-spacing:-.01em}
+.wordmark i{font-style:italic;font-weight:400;color:var(--ink)}
+.price{font:600 .8rem var(--body);text-align:right;color:var(--ink-soft);white-space:nowrap}
+.price b{display:block;font:700 1.1rem var(--serif);color:var(--stamp-red)}
+.navbar{display:flex;gap:0;overflow-x:auto;border-top:1px solid var(--ink);font:700 .74rem var(--body);letter-spacing:.1em;text-transform:uppercase;scrollbar-width:none}
+.navbar a{text-decoration:none;padding:11px 14px;white-space:nowrap;border-right:1px solid var(--card-line)}
+.navbar a:first-child{padding-left:0}
+.navbar a[aria-current]{color:var(--stamp-red)}
+
+/* hero = front page: lead story + classified column */
+.front{padding:34px 0 48px}
+.front .wrap{display:grid;gap:34px}
+.front .wrap > *{min-width:0}
+@media (min-width:900px){.front .wrap{grid-template-columns:1fr 400px;gap:0}.lead{padding-right:40px;border-right:1px solid var(--ink)}.ads{padding-left:28px}}
+.slug{font:700 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--stamp-red)}
+h1{font:700 clamp(2.2rem,6vw,4.1rem)/1.02 var(--serif);letter-spacing:-.02em;margin-top:10px}
+.deck{font:400 clamp(1.1rem,2vw,1.3rem)/1.45 var(--serif);font-style:italic;color:var(--ink-soft);margin-top:16px;max-width:40ch}
+.byline{margin-top:18px;padding-top:12px;border-top:1px solid var(--card-line);font-size:.8rem;color:var(--ink-faint)}
+.body2{margin-top:18px;columns:1;column-gap:32px;font-size:.98rem;color:var(--ink)}
+@media (min-width:640px){.body2{columns:2}}
+.body2 p+p{margin-top:10px}
+.body2 p:first-child::first-letter{float:left;font:700 3.4rem/.85 var(--serif);color:var(--brand);margin:6px 8px 0 0}
+.actions{margin-top:22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{font:700 .92rem var(--body);background:var(--brand);color:var(--paper);text-decoration:none;padding:13px 20px}
+.lnk{font:600 .92rem var(--body);color:var(--brand);text-underline-offset:4px}
+
+.ads .tickets{margin-top:14px}
+.ads h2{font:700 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:6px;display:flex;justify-content:space-between}
+.ads h2 span{font:600 .9rem var(--bn);letter-spacing:0;text-transform:none}
+.ads .more{display:block;margin-top:12px;font:600 .88rem var(--body);color:var(--brand)}
+
+/* feature: why, as an editorial spread with a pull quote and a ledger instead of icon cards */
+.why{background:var(--brand);color:var(--chalk-text);padding:56px 0 64px}
+.why .wrap{display:grid;gap:36px}
+@media (min-width:900px){.why .wrap{grid-template-columns:1fr 1fr;gap:64px}}
+.why .slug{color:var(--highlight)}
+.why h2{font:700 clamp(1.7rem,3.6vw,2.6rem)/1.08 var(--serif);margin-top:10px;color:#fff}
+.pull{margin-top:24px;font:400 1.25rem/1.4 var(--serif);font-style:italic;color:var(--chalk-text);border-left:3px solid var(--highlight);padding-left:18px}
+.pull cite{display:block;margin-top:10px;font:600 .8rem var(--body);font-style:normal;color:var(--chalk-muted)}
+.ledger{border-top:2px solid var(--chalk-text)}
+.ledger caption{text-align:left;font:700 .74rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-muted);padding-bottom:8px}
+.ledger{width:100%;border-collapse:collapse;font-size:.95rem}
+.ledger th,.ledger td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35);text-align:left;vertical-align:top}
+.ledger th{font-weight:400;color:var(--chalk-muted);width:52%}
+.ledger td{font:700 1.05rem var(--serif);text-align:right}
+.ledger tr.total td,.ledger tr.total th{border-bottom:3px double var(--chalk-text);color:#fff;font-weight:700}
+.ledger td.hi{text-decoration:underline;text-underline-offset:4px}
+.note{margin-top:10px;font-size:.78rem;color:var(--chalk-muted)}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup B · Classifieds · not the live site · <a href="index.html">all directions</a></div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="strip"><span>Saturday 5 December 2026 <span class="bn">· ৫ ডিসেম্বর</span></span><span class="hide-s">Dhaka · Chattogram · Sylhet</span><span class="hide-s"><img class="wa-ico" src="../../../assets/img/brand/whatsapp.svg" alt="">WhatsApp 01X-XXXX-XXXX</span></div>
+    <div class="title">
+      <a class="wordmark" href="#" aria-label="FreeLink Tuition, home"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></a>
+      <div class="price">Media fee to tutors<b>Tk 0</b></div>
+    </div>
+    <nav class="navbar" aria-label="Main">
+      <a href="#" aria-current="page">Tuition posts</a>
+      <a href="#">Tutors</a>
+      <a href="#">Parents · Match</a>
+      <a href="#">Studio</a>
+      <a href="#">Headhunting</a>
+      <a href="#">About</a>
+      <a href="#">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="front">
+  <div class="wrap">
+    <article class="lead">
+      <p class="slug">Tuition · Bangladesh</p>
+      <h1>The tutor keeps the whole salary. That’s the whole idea.</h1>
+      <p class="deck">Tuition media usually take 40 to 70 percent of a tutor’s first month. FreeLink takes none of it.</p>
+      <p class="byline">FreeLink is run by university students in Dhaka. Parents post free; tutors apply free.</p>
+      <div class="body2">
+        <p>Parents send us the class, subjects, area and what they can pay. We check it and put it on the board, usually the same day. Tutors who live close enough and teach the subject say they are interested, and we pass their details to the parent.</p>
+        <p>That is the free part, and it stays free. If a parent would rather not sort applicants, FreeLink Match phones the tutors, checks their results and sends three names within 24 hours, for a one-time Tk 300.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Post a tuition</a>
+        <a class="lnk" href="#">I want to teach →</a>
+      </div>
+    </article>
+
+    <aside class="ads" aria-label="Latest tuition posts">
+      <h2>Tutor wanted <span>গৃহশিক্ষক চাই</span></h2>
+      <div class="tickets">
+      <article class="ticket available open">
+        <button class="t-sum" type="button" aria-expanded="true">
+          <span class="t-l1"><span class="code">FL-0150</span><span class="t-title">AS Level · Economics</span><img class="t-logo" src="../../../assets/img/freelink-wordmark.png" alt="" width="68" height="18"></span>
+          <span class="t-l2"><span class="t-where">Dhanmondi 4 · 3 days · Home</span><span class="t-fee">Tk 9,000<small>/mo</small></span></span>
+        </button>
+        <div class="t-l3"><span class="pill available">Available</span><span class="interest"><span class="int-n">2 interested</span><span class="int-age">5h</span></span><button class="t-btn" type="button">I’m interested</button></div>
+        <div class="t-detail">
+          <div class="cur">English Medium (Cambridge) · Home tuition</div>
+          <div class="chips"><span class="chip">Economics</span></div>
+          <dl class="meta"><dt>Area</dt><dd>Dhanmondi 4</dd><dt>Days</dt><dd>3 days/week</dd><dt>Tutor</dt><dd>Any</dd><dt>Posted</dt><dd>5h ago</dd></dl>
+          <div class="t-brand"><span class="t-site"><b>freelinktuition.com</b><span>Tutors pay nothing</span></span><button class="t-share" type="button">Share link</button></div>
+        </div>
+      </article>
+      <article class="ticket available">
+        <button class="t-sum" type="button" aria-expanded="false">
+          <span class="t-l1"><span class="code">FL-0149</span><span class="t-title">Class 9 · Maths D, Add Maths</span><img class="t-logo" src="../../../assets/img/freelink-wordmark.png" alt="" width="68" height="18"></span>
+          <span class="t-l2"><span class="t-where">Suvastu, Shahjadpur · 3 days · Home</span><span class="t-fee">Tk 7,000<small>/mo</small></span></span>
+        </button>
+        <div class="t-l3"><span class="pill available">Available</span><span class="interest"><span class="int-n">1 interested</span><span class="int-age">11h</span></span><button class="t-btn" type="button">I’m interested</button></div>
+      </article>
+      <article class="ticket available">
+        <button class="t-sum" type="button" aria-expanded="false">
+          <span class="t-l1"><span class="code">FL-0148</span><span class="t-title">HSC 2nd year · Physics, Higher Maths</span><img class="t-logo" src="../../../assets/img/freelink-wordmark.png" alt="" width="68" height="18"></span>
+          <span class="t-l2"><span class="t-where">Sector 7, Uttara · 4 days · Home · Male tutor</span><span class="t-fee">Tk 8,000<small>/mo</small></span></span>
+        </button>
+        <div class="t-l3"><span class="pill available">Available</span><span class="interest"><span class="int-n">3 interested</span><span class="int-age">20h</span></span><button class="t-btn" type="button">I’m interested</button></div>
+      </article>
+      </div>
+      <a class="more" href="#">All open posts →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div>
+      <p class="slug">The arithmetic</p>
+      <h2>What a Tk 9,000 tuition pays the tutor in month one</h2>
+      <p class="pull">“The media fee was more than my first month’s rent.”<cite>Quote from a real tutor goes here, with their name and university (to collect)</cite></p>
+    </div>
+    <div>
+      <table class="ledger">
+        <caption>Month one, Tk 9,000 tuition</caption>
+        <tr><th>Through a typical tuition media (50% fee)</th><td>Tk 4,500</td></tr>
+        <tr><th>Through FreeLink</th><td class="hi">Tk 9,000</td></tr>
+        <tr><th>Parent pays FreeLink (optional Match)</th><td>Tk 300</td></tr>
+        <tr class="total"><th>Difference to the tutor</th><td>+ Tk 4,500</td></tr>
+      </table>
+      <p class="note">Fee range from R-003 (TBS News, The Daily Star): 40–70% of the first month.</p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* Match, Studio, Headhunting and About (ADR-0014). The page language lives in base.css; these are the
+   few page-specific pieces: example shortlists, prices, the reel slot, the month example, team. */
+
+/* example shortlist (Match) */
+.short{border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);background:#fff;overflow:hidden}
+.short .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:12px 16px;font-size:.85rem;color:var(--ink-soft);border-bottom:1px solid var(--line-soft)}
+.short .h b{color:var(--ink)}
+.short .h .ok{display:inline-flex;align-items:center;gap:5px}
+.short .h .i{color:var(--ok-ink)}
+.tu{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;border-bottom:1px solid var(--line-soft)}
+.tu:last-child{border-bottom:0}
+.tu b{font-size:1.05rem}
+.tu .fee{font-weight:700;text-align:right}
+.tu .fee small{font-weight:400;color:var(--ink-soft)}
+.tu > span:not(.fee){grid-column:1 / -1;font-size:.9rem;color:var(--ink-soft)}
+.tu .res2{color:var(--ok-ink) !important;font-weight:600;display:flex;align-items:center;gap:6px}
+
+/* prices by class (Match) */
+.prices{display:grid;gap:12px;margin-top:18px}
+@media (min-width:760px){.prices{grid-template-columns:repeat(3,1fr)}}
+.prices div{border-top:2px solid var(--ink);padding-top:10px}
+.prices b{display:block;font-size:2rem;letter-spacing:-.02em}
+.prices span{display:flex;align-items:center;gap:6px;font-weight:700}
+.prices span .i{color:var(--brand)}
+.prices small{color:var(--ink-soft)}
+
+/* reel slot (Studio) */
+.reel{aspect-ratio:9/16;max-width:260px;width:100%;justify-self:center;border-radius:12px;background:repeating-linear-gradient(135deg,#F4F6F9 0 12px,#E6EAF0 12px 24px);display:grid;place-items:center;text-align:center;padding:24px;font-size:.9rem;color:var(--ink-faint);font-weight:600}
+.reel .big{width:42px;height:42px;margin:0 auto 8px;display:block}
+@media (max-width:899px){.reel{max-width:200px;aspect-ratio:3/4}}
+.ask-side.reel-side{align-items:center}
+@media (min-width:900px){.ask-side.reel-side{grid-template-columns:1fr 260px;gap:64px}}
+
+/* example candidates (Headhunting) */
+.cand{display:grid;gap:12px;margin-top:4px}
+@media (min-width:900px){.cand{grid-template-columns:repeat(3,1fr)}}
+.cand article{border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:14px 16px;background:#fff}
+.cand .top{display:flex;justify-content:space-between;gap:8px}
+.cand b{font-size:1.02rem}
+.cand .pay{font-weight:700;white-space:nowrap}
+.cand p{font-size:.9rem;color:var(--ink-soft);margin-top:4px}
+.cand .ok{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.cand .ok span{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:600;color:var(--ok-ink);background:var(--ok-bg);border-radius:4px;padding:2px 8px}
+.res-h .ex{float:right;font-weight:400}
+
+/* the first-month example (About) */
+.month{border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);background:#fff;overflow:hidden}
+.month .h{padding:12px 16px;font-size:.85rem;color:var(--ink-soft);border-bottom:1px solid var(--line-soft)}
+.month .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px}
+.month .r + .r{border-top:1px solid var(--line-soft)}
+.month .r span{font-weight:600}
+.month .r small{display:block;font-weight:400;color:var(--ink-soft);font-size:.85rem}
+.month .r b{font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap}
+.month .r.them b{color:var(--stamp-red)}
+.month .r.us{background:var(--brand-tint)}
+.month .r.us b{color:var(--brand)}
+
+/* call / WhatsApp row at the end of a page */
+.contact-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* candidate sign-up (Headhunting) */
+.side-note{border:1px dashed var(--brand);border-radius:var(--radius-lg);padding:16px 18px;display:grid;gap:10px}
+@media (min-width:800px){.side-note{grid-template-columns:1fr auto;align-items:center;gap:24px}}
+.side-note h3{font-size:1.1rem}
+.side-note p{color:var(--ink-soft)}
+
+/* brief forms (Studio, Headhunting): status line after WhatsApp opens */
+.wa-status{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:.92rem}
+.wa-status pre{white-space:pre-wrap;margin-top:8px;font-size:.85rem;color:var(--ink-soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:40px;background:#fff;cursor:pointer;font-size:.92rem}
+.opts input{accent-color:var(--brand);width:18px;height:18px}
+.opts label:has(input:checked){border-color:var(--brand);background:var(--brand-tint)}
+fieldset.rowset{border:0;padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+@media (min-width:760px){fieldset.rowset{grid-template-columns:240px 1fr;gap:24px;align-items:center}}
+fieldset.rowset legend{float:left;font-weight:600;display:flex;align-items:center;gap:8px;padding:0}
+fieldset.rowset legend .i{color:var(--brand)}
+.kick + .steps{margin-top:8px}
+
+/* Two large plain choices (/business/, /how-it-works/) */
+.biz-pick{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;max-width:760px}
+@media (min-width:760px){.biz-pick{grid-template-columns:1fr 1fr}}
+main .biz-pick li a{text-decoration:none;display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;color:var(--ink);text-decoration:none}
+main .biz-pick li a:hover{color:var(--ink);border-color:var(--brand);box-shadow:var(--shadow)}
+.biz-pick a > .i{width:28px;height:28px;flex-shrink:0;color:var(--brand)}
+.biz-pick b{display:block;font-size:1.1rem;margin-bottom:4px}
+.biz-pick a span span{color:var(--ink-soft);font-size:.95rem}
+.ask .note{margin-top:18px;color:var(--ink-soft)}
+
+/* Business figures (business-facts.js): placeholders are highlighted in mock mode only */
+.fact-tbd{background:#FFF1B8;outline:1px dashed #C99A00;outline-offset:1px;border-radius:3px}
+/* Plain price and time line under the Studio / Headhunting headline */
+.facts-line{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none}
+.facts-line li{display:flex;align-items:flex-start;gap:8px;font-size:.98rem}
+.facts-line li .i{width:18px;height:18px;color:var(--brand);flex-shrink:0;margin-top:3px}
+.hero-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* Studio "What do you get?": what we do, and the client's part underneath */
+.included{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0 32px}
+@media (min-width:760px){.included{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.included{grid-template-columns:repeat(3,1fr)}}
+.included li{display:flex;gap:12px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.included li > .i{width:22px;height:22px;color:var(--brand);flex-shrink:0;margin-top:2px}
+.included b{display:block;font-size:1.05rem;margin-bottom:4px}
+.included p{margin:0;line-height:1.5}
+.included .you{margin-top:6px;color:var(--ink-soft);font-size:.92rem}

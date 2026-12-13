@@ -8,7 +8,7 @@
 --                close_my_post(uuid)           guardian closes their own request
 --                my_interests()                tutor application history
 -- Depends on:  20261203000100 .. 000300
--- Status:      *** NOT APPLIED *** (written 2026-12-03)
+-- Status:      APPLIED 2026-12-08 by the owner (apply-step3.sql, 0400 + 0500 together). Check: 17 functions, visitors cannot call admin functions.
 -- Mock mirror: assets/js/lib/accounts-mock.js (same names, same rules)
 -- Rollback:
 --   drop function if exists public.complete_onboarding(jsonb);
@@ -29,17 +29,23 @@ declare
   uid uuid := auth.uid();
   aud text := p->>'primary_audience';
   role_to_add public.app_role;
+  saved_age text;
+  age text;
 begin
   if uid is null then raise exception 'sign in first' using errcode = '42501'; end if;
   if not public.is_active_user() then raise exception 'account suspended' using errcode = '42501'; end if;
   if aud not in ('guardian','tutor','student','business') then raise exception 'pick who you are'; end if;
-  if coalesce(p->>'age_band','') not in ('13-17','18+') then
+  -- The age answer is given once. Running onboarding again cannot change it (security review
+  -- 2026-12-08: a 13-17 account could claim 18+ here and become a guardian account).
+  select age_band into saved_age from public.profiles where id = uid;
+  age := coalesce(saved_age, p->>'age_band');
+  if coalesce(age, '') not in ('13-17','18+') then
     raise exception 'FreeLink accounts are for people aged 13 or older';
   end if;
-  if p->>'age_band' = '13-17' and coalesce((p->>'guardian_consent')::boolean, false) is not true then
+  if saved_age is null and age = '13-17' and coalesce((p->>'guardian_consent')::boolean, false) is not true then
     raise exception 'under 18: a parent or guardian needs to agree first';
   end if;
-  if aud in ('guardian','business') and p->>'age_band' <> '18+' then
+  if aud in ('guardian','business') and age <> '18+' then
     raise exception 'guardian and business accounts are for adults (18+)';
   end if;
 
@@ -49,8 +55,8 @@ begin
     area              = left(nullif(trim(p->>'area'), ''), 80),
     primary_audience  = aud,
     student_level     = case when aud = 'student' then 'school' else null end,
-    age_band          = p->>'age_band',
-    guardian_consent_at = case when p->>'age_band' = '13-17' then coalesce(guardian_consent_at, now()) else null end,
+    age_band          = age,
+    guardian_consent_at = case when age = '13-17' then coalesce(guardian_consent_at, now()) else null end,
     onboarding        = coalesce(p->'onboarding', '{}'::jsonb),
     onboarded_at      = coalesce(onboarded_at, now()),
     terms_version     = p->>'terms_version',
@@ -135,6 +141,7 @@ $$;
 create or replace function public.close_my_post(p_post uuid)
 returns void language plpgsql security definer set search_path = public as $$
 begin
+  if not public.is_active_user() then raise exception 'account suspended' using errcode = '42501'; end if;
   update public.posts set status = 'unavailable', updated_at = now()
    where id = p_post and owner_profile_id = auth.uid()
      and status in ('pending','available') and deleted_at is null;

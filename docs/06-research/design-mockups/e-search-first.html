@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · Home</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:system-ui,'Segoe UI',sans-serif;--c-head:system-ui,'Segoe UI',sans-serif;--c-bg:#fff;--c-border:1px solid #DDE1E7;--c-bar:1px;--c-bar-color:#DDE1E7;--c-radius:10px;--c-shadow:0 1px 3px rgba(17,20,24,.08);--c-chip-radius:4px;--c-pill-radius:4px;--c-btn-radius:8px;--c-rule:1px solid #EEF1F5}
+/* E. SEARCH FIRST: the home page asks one question and answers it with real posts.
+   The "feature section" is a fill-in-the-blanks sentence that is the actual post form. */
+body{font-family:system-ui,'Segoe UI',sans-serif}
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.hd .fl-logo{--h:40px}
+.hd .r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.92rem}
+.hd .r a{text-decoration:none}
+.hd .r .hide{display:none}
+@media (min-width:800px){.hd .r .hide{display:inline}}
+.hd .r .b{color:var(--brand);font-weight:700}
+
+.ask{padding:36px 0 20px}
+@media (min-width:900px){.ask{padding:72px 0 28px}}
+.who{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;font-size:.9rem;font-weight:700}
+.who span{padding:8px 14px}
+.who .on{background:var(--ink);color:#fff}
+.q{margin-top:18px;font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.box{margin-top:16px;display:flex;border:2px solid var(--brand);border-radius:8px;overflow:hidden;max-width:760px;background:#fff}
+.box .in{flex:1;padding:16px 18px;font-size:1.15rem;color:var(--ink);min-width:0}
+.box .in i{font-style:normal;color:var(--ink-faint)}
+.box button{border:0;background:var(--brand);color:#fff;font:700 1rem system-ui;padding:0 22px}
+.sugg{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem}
+.sugg span{color:var(--ink-soft)}
+.sugg a{color:var(--brand);text-underline-offset:3px}
+.res{padding:8px 0 40px}
+.res h2{font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--card-line)}
+.res h2 b{color:var(--ink)}
+.rgrid{display:grid;gap:12px;align-items:start}
+.rgrid > *{min-width:0}
+@media (min-width:800px){.rgrid{grid-template-columns:1fr 1fr}}
+
+/* feature: mad-libs post form */
+.fill{background:var(--brand-tint);padding:44px 0 56px}
+.fill h2{font-size:1rem;font-weight:700;color:var(--brand)}
+.sentence{margin-top:12px;font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:1.9;max-width:900px;font-weight:500}
+.sentence u{text-decoration:none;border-bottom:2px solid var(--brand);color:var(--brand);font-weight:700;padding:0 4px;white-space:nowrap}
+.fill .go{margin-top:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fill .go a.btn{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px}
+.fill .go small{color:var(--ink-soft);font-size:.88rem}
+</style>
+</head>
+<body data-page="home">
+<main>
+  <section class="ask">
+    <div class="wrap">
+      <div class="who"><span class="on"><span data-i="home"></span>I need a tutor</span><span><span data-i="cap"></span>I want to teach</span></div>
+      <h1 class="q">What does your child need, and where?</h1>
+      <div class="box"><div class="in"><span data-i="search"></span><span class="tok"><span data-i="book"></span>Economics</span> <i>near</i> <span class="tok"><span data-i="pin"></span>Dhanmondi</span></div><button type="button">Search</button></div>
+      <p class="sugg"><span><span data-i="clock"></span> Asked this week:</span><a href="#">HSC Physics · Uttara</a><a href="#">O Level Chemistry · Bashundhara</a><a href="#">Class 9 Maths · Shahjadpur</a></p>
+    </div>
+  </section>
+  <section class="res">
+    <div class="wrap">
+      <h2><b>2 posts</b> close to that. Tutors keep their whole salary on every one.</h2>
+      <div class="rgrid"><div class="tickets" data-cards="FL-0150:open"></div><div class="tickets" data-cards="FL-0143 FL-0146"></div></div>
+    </div>
+  </section>
+  <section class="fill">
+    <div class="wrap">
+      <h2>Nothing close enough? Post your own. It’s free.</h2>
+      <p class="sentence">My child is in <u><span data-i="school"></span>Class 9 ▾</u>, studying <u>English Medium ▾</u>, and needs help with <u><span data-i="book"></span>Maths</u> in <u><span data-i="pin"></span>Mirpur 10</u>, <u><span data-i="cal"></span>3</u> days a week. We can pay up to <u>Tk 6,000</u> a month.</p>
+      <div class="go"><a class="btn" href="e-post-tuition.html">Post it</a><small>A person checks it and puts it on the board, usually the same day.</small></div>
+    </div>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

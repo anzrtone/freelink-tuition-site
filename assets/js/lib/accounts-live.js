@@ -2,9 +2,10 @@
 // NOT USED until ACCOUNTS_LIVE = true in config.js (after the migrations are applied and tested).
 // Same function names and return shapes as accounts-mock.js.
 import { getClient } from './supabase.js';
+import { friendly } from './page-guard.js';
 
 async function sb() { return getClient(); }
-function check({ data, error }) { if (error) throw new Error(error.message || 'Something went wrong'); return data; }
+function check({ data, error }) { if (error) { console.warn(error); throw new Error(friendly(error)); } return data; }
 async function rpc(name, args) { return check(await (await sb()).rpc(name, args)); }
 
 async function loadSession(client, user) {
@@ -26,8 +27,12 @@ export async function getSession() {
   return loadSession(client, data.session?.user);
 }
 
-export async function sendCode(email) {
-  check(await (await sb()).auth.signInWithOtp({ email, options: { shouldCreateUser: true } }));
+// The email carries a login link, and a 6-digit code too if the project's template has
+// {{ .Token }}. The link comes back to /login/, where supabase-js (detectSessionInUrl) picks up
+// the session. Its address must be in Supabase → Authentication → URL Configuration.
+export async function sendCode(email, next) {
+  const emailRedirectTo = location.origin + '/login/?next=' + encodeURIComponent(next || '/account/');
+  check(await (await sb()).auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo } }));
   return {};
 }
 

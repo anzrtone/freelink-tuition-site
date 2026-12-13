@@ -48,6 +48,8 @@ For each migration, in a quiet hour:
    **Rollback:** run the rollback block from the file header; if that fails, restore from the backup.
 
 ## 7. Auth settings (Phase 3)
+
+> **Superseded 2026-12-08** by [accounts-go-live.md](accounts-go-live.md) (6-digit code templates, custom SMTP, first-admin SQL). Kept for history.
 1. [ ] Auth → Providers → Email: enable, **OTP** (not only links), length 6, expiry 600 s.
 2. [ ] Auth → URL configuration: Site URL `https://freelinktuition.com`; redirect URLs: `https://freelinktuition.com/**`, `https://freelink.pages.dev/**`, `http://localhost:8000/**`.
 3. [ ] Auth → SMTP: custom SMTP before public launch (built-in email has low limits).

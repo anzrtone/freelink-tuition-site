@@ -1,4 +1,4 @@
-Status: Agreed with owner (cream look kept, OQ B-1 answered 2026-12-02); B-2 logo and B-6 accent still open · 2026-12-02 · Related: brand-colours SPEC, R-004
+Status: Superseded by ADR-0014 (owner picked the R-005 "search first" design on white, 2026-12-05) · 2026-12-02 · Related: brand-colours SPEC, R-004
 
 # ADR-0004 FreeLink blue is navy `#1B2A63`; keep the notebook look
 

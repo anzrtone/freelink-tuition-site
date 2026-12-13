@@ -1,3 +1,4 @@
+import { guardStart } from '../lib/page-guard.js';
 // Admin dashboard: approval queue, all posts, users, activity log, stats.
 // Reads/writes only through lib/accounts.js (mock now; audited RPCs once live).
 import '../mode.js';
@@ -321,4 +322,4 @@ async function start() {
   await load();
   await show();
 }
-start();
+guardStart(start);

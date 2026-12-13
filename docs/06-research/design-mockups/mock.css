@@ -1,0 +1,80 @@
+/* Shared base for the R-005 design mockups. Not used by the live site.
+   Palette: logo blue #0267F3 on white (owner request 2026-12-05, replaces ADR-0004 navy/cream for these mockups). Fonts: only the ones already
+   in assets/fonts plus system fonts (Georgia, Nirmala UI), so nothing new is downloaded. */
+@font-face{font-display:swap;font-family:'Space Grotesk';font-weight:500;src:url('../../../assets/fonts/space-grotesk-500.woff2') format('woff2')}
+@font-face{font-display:swap;font-family:'Space Grotesk';font-weight:700;src:url('../../../assets/fonts/space-grotesk-700.woff2') format('woff2')}
+@font-face{font-display:swap;font-family:'Inter';font-weight:400;src:url('../../../assets/fonts/inter-400.woff2') format('woff2')}
+@font-face{font-display:swap;font-family:'Inter';font-weight:600;src:url('../../../assets/fonts/inter-600.woff2') format('woff2')}
+@font-face{font-display:swap;font-family:'Inter';font-weight:700;src:url('../../../assets/fonts/inter-700.woff2') format('woff2')}
+:root{
+  /* Owner, 2026-12-05: logo blue as the one blue, plain white base (was navy on cream). */
+  --paper:#FFFFFF;--paper-dark:#F4F6F9;--ink:#111418;--ink-soft:#4A5260;--ink-faint:#5A6270;
+  --brand:#0267F3;--brand-hover:#0252C4;--brand-tint:#EAF1FE;--rule-blue:#A9C4F0;
+  --stamp-red:#B33427;--chalk-text:#FFFFFF;--chalk-muted:#FFFFFF;--highlight:#FFFFFF;--card-line:#DDE1E7;
+  /* contrast: blue on white 4.96, white on blue 4.96, red on white 6.11. NEVER red on blue (1.23). */
+  --bn:'Nirmala UI','Shonar Bangla','Vrinda',sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+ul,ol{list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.mock-flag{background:var(--ink);color:var(--paper);font:600 .75rem var(--body);padding:6px 18px;text-align:center}
+.mock-flag a{color:#8DB8FF}
+/* The real logo (assets/img/freelink-logo.png, unchanged). The PNG has transparent padding:
+   the artwork sits at x 99-927, y 24-411 of 1027x577, so it is cropped here with background maths.
+   Set --h to the height you want the artwork to be. */
+.fl-logo{--h:44px;display:block;flex:none;height:var(--h);width:calc(var(--h) * 828 / 387);
+  background:url('../../../assets/img/freelink-logo.png') no-repeat;
+  background-size:calc(var(--h) * 1027 / 387) auto;
+  background-position:calc(var(--h) * -99 / 387) calc(var(--h) * -24 / 387)}
+.wa-ico{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+
+/* ---------- tuition post card ----------
+   RULE (owner, 2026-12-05): a tuition post always keeps the board card's STRUCTURE and LAYOUT
+   (cardHtml() in assets/js/pages/posts.js: code chip + title + wordmark / area line + pay /
+   status pill + interest + "I'm interested" / open: curriculum, subject chips, Area-Days-Tutor-Posted,
+   freelinktuition.com + Share link). Its LOOK follows each page's design: every mockup sets the
+   --c-* variables below (fonts, corners, borders, button and pill shapes). */
+.ticket{
+  font-family:var(--c-body,'Inter',system-ui,sans-serif);color:var(--ink);position:relative;
+  background:var(--c-bg,#F7F9FC);border:var(--c-border,1.5px solid #C5CDD8);
+  border-left:var(--c-bar,6px) solid var(--c-bar-color,var(--brand));border-radius:var(--c-radius,10px);
+  box-shadow:var(--c-shadow,none);overflow:hidden;min-width:0;text-align:left}
+.ticket.matched{--c-bar-color:var(--ink-faint)}
+.t-sum{display:flex;flex-direction:column;gap:4px;width:100%;padding:10px 12px 4px;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.t-l1,.t-l2{display:flex;align-items:center;gap:8px;min-width:0;width:100%}
+.ticket .code{font-family:var(--c-head,'Space Grotesk',system-ui,sans-serif);font-weight:700;font-size:.74rem;background:var(--c-chip-bg,var(--brand));color:var(--c-chip-ink,#fff);border-radius:var(--c-chip-radius,6px);padding:2px 7px;letter-spacing:.5px;flex-shrink:0}
+.t-title{font-family:var(--c-head,'Space Grotesk',system-ui,sans-serif);font-weight:var(--c-head-weight,700);font-size:var(--c-title-size,1rem);text-transform:var(--c-head-tt,none);letter-spacing:var(--c-head-ls,0);line-height:1.25;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.t-logo{height:18px;width:auto;flex-shrink:0;margin-left:auto;padding-left:4px}
+.t-where{font-size:.85rem;color:var(--ink-soft);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-fee{font-family:var(--c-fee-font,var(--c-head,'Space Grotesk',system-ui,sans-serif));font-weight:700;font-size:var(--c-fee-size,.98rem);flex-shrink:0;white-space:nowrap;color:var(--ink)}
+.t-fee small{font-size:.72rem;font-weight:500;color:var(--ink-soft)}
+.t-l3{display:flex;align-items:center;gap:8px;padding:2px 12px 10px}
+.t-l3 .t-btn{margin-left:auto;flex-shrink:0}
+.ticket .pill{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:var(--c-pill-radius,20px);padding:3px 9px;white-space:nowrap}
+.ticket .pill.available{background:var(--c-pill-bg,var(--brand));color:var(--c-pill-ink,#fff);border:var(--c-pill-border,0)}
+.ticket .pill.matched{background:var(--brand-tint);color:#0250C0;border:1.5px solid var(--brand)}
+.interest{font-size:.78rem;line-height:1.3;color:var(--ink-soft);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.int-n + .int-age::before{content:" · "}
+.t-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:var(--c-btn-radius,6px);font:700 .85rem var(--c-body,'Inter',system-ui,sans-serif);text-transform:var(--c-btn-tt,none);letter-spacing:var(--c-btn-ls,0);background:var(--brand);color:#fff;border:2px solid var(--brand);cursor:pointer}
+.ticket.open .t-title,.ticket.open .t-where{white-space:normal}
+.t-detail{display:none;flex-direction:column;gap:10px;padding:10px 12px 12px;border-top:var(--c-rule,1.5px dashed var(--rule-blue));position:relative}
+.ticket.open .t-detail{display:flex}
+.t-detail .cur{font-size:.82rem;color:var(--ink-soft)}
+.ticket .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ticket .chip{font-size:.78rem;border:1px solid var(--c-chip-line,var(--rule-blue));background:#fff;border-radius:var(--c-tag-radius,999px);padding:2px 10px}
+.ticket .meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.88rem;margin:0}
+.ticket .meta dt{color:var(--ink-faint)}
+.ticket .meta dd{margin:0;font-weight:500}
+.t-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:var(--c-rule,1.5px dashed var(--rule-blue))}
+.t-site{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.t-site b{font-family:var(--c-head,'Space Grotesk',system-ui,sans-serif);font-size:.92rem;color:var(--brand);letter-spacing:-.01em;text-transform:none}
+.t-site span{font-size:.76rem;color:var(--ink-soft)}
+.t-share{min-height:44px;padding:0 12px;border:1.5px solid var(--brand);border-radius:var(--c-btn-radius,6px);background:#fff;color:var(--brand);font:700 .8rem var(--c-body,'Inter',system-ui,sans-serif);cursor:pointer}
+.tickets{display:flex;flex-direction:column;gap:var(--c-gap,12px)}
+

@@ -15,14 +15,15 @@
 --                admin_set_user_status(uuid, text)     active / suspended
 --                admin_stats()                         numbers for the dashboard tiles
 -- Depends on:  20261203000100 .. 000400
--- Status:      *** NOT APPLIED *** (written 2026-12-03)
+-- Status:      APPLIED 2026-12-08 by the owner (apply-step3.sql, 0400 + 0500 together). Check: 17 functions, visitors cannot call admin functions.
 -- Mock mirror: assets/js/lib/accounts-mock.js (same names, same rules, audit in mock store)
 -- Rollback:
 --   drop function if exists public.admin_create_post(jsonb), public.admin_update_post(uuid, jsonb),
 --     public.admin_approve_post(uuid), public.admin_set_post_status(uuid, text, text),
 --     public.admin_delete_post(uuid, text), public.admin_restore_post(uuid),
 --     public.admin_close_stale_posts(int), public.admin_set_role(uuid, text, boolean),
---     public.admin_set_user_status(uuid, text), public.admin_stats(), public.require_admin(),
+--     public.admin_set_user_status(uuid, text), public.admin_set_tutor_checked(uuid, boolean),
+--     public.admin_stats(), public.require_admin(),
 --     public.next_post_code();
 -- =============================================================================
 
@@ -168,7 +169,10 @@ begin
     values (p_profile, p_role::public.app_role, auth.uid()) on conflict do nothing;
   else
     if p_role = 'admin' and p_profile = auth.uid() then raise exception 'you cannot remove your own admin role'; end if;
-    if p_role = 'admin' and (select count(*) from public.profile_roles where role = 'admin') <= 1 then
+    -- Count only admins who can still act (a suspended admin is not an admin, see is_admin()).
+    if p_role = 'admin' and not exists (
+         select 1 from public.profile_roles r join public.profiles pr on pr.id = r.profile_id
+          where r.role = 'admin' and pr.status = 'active' and r.profile_id <> p_profile) then
       raise exception 'there must be at least one admin';
     end if;
     delete from public.profile_roles where profile_id = p_profile and role = p_role::public.app_role;
@@ -186,6 +190,21 @@ begin
   update public.profiles set status = p_status where id = p_profile;
   if not found then raise exception 'user not found'; end if;
   perform public.log_admin_action('user.' || p_status, 'profiles', p_profile::text, '{}'::jsonb);
+end $$;
+
+-- ---------- tutor ID check (security review 2026-12-08) ----------
+-- Admins no longer write tutor_details directly (that skipped the audit log).
+create or replace function public.admin_set_tutor_checked(p_profile uuid, p_checked boolean)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform public.require_admin();
+  update public.tutor_details set
+    checked_at = case when p_checked then now() else null end,
+    checked_by = case when p_checked then auth.uid() else null end
+  where profile_id = p_profile;
+  if not found then raise exception 'no tutor details for this user'; end if;
+  perform public.log_admin_action(case when p_checked then 'tutor.check' else 'tutor.uncheck' end,
+    'tutor_details', p_profile::text, '{}'::jsonb);
 end $$;
 
 -- ---------- dashboard numbers ----------
@@ -221,7 +240,8 @@ begin
     'admin_create_post(jsonb)', 'admin_update_post(uuid, jsonb)', 'admin_approve_post(uuid)',
     'admin_set_post_status(uuid, text, text)', 'admin_delete_post(uuid, text)',
     'admin_restore_post(uuid)', 'admin_close_stale_posts(int)',
-    'admin_set_role(uuid, text, boolean)', 'admin_set_user_status(uuid, text)', 'admin_stats()']
+    'admin_set_role(uuid, text, boolean)', 'admin_set_user_status(uuid, text)',
+    'admin_set_tutor_checked(uuid, boolean)', 'admin_stats()']
   loop
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
     execute format('grant execute on function public.%s to authenticated', f);

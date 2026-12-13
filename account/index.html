@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/assets/js/lang-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>My account — FreeLink Tuition</title>
@@ -17,13 +18,14 @@
 
 <main id="main" class="acc-page">
   <div class="wrap">
+    <div class="page-loading" id="pageLoading" role="status"><span class="spinner" aria-hidden="true"></span><span>Loading...</span></div>
     <div id="soon" class="notice" hidden><b>Accounts are coming soon.</b> <a href="/">Back to the home page</a>.</div>
     <div id="app" hidden>
       <header class="acc-head">
         <div>
           <div class="eyebrow" id="audLabel">My account</div>
-          <h1>Hi, <span class="hand" id="hiName"></span></h1>
-          <p class="acc-email" id="email"></p>
+          <h1>Hi, <span class="hand notranslate" id="hiName"></span></h1>
+          <p class="acc-email notranslate" id="email"></p>
         </div>
         <div class="acc-badges" id="badges"></div>
       </header>

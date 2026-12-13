@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E · Posts (the board)</title>
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="e-site.css">
+<style>
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
+.filters span{flex:none;border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:.88rem;font-weight:600;background:#fff}
+.filters span.on{border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
+.kept{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.92rem;color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--line)}
+.kept b{color:var(--ink)}
+.matchline{border:1px dashed var(--brand);border-radius:10px;padding:14px 16px;font-size:.95rem;background:#fff}
+.matchline a{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body data-page="posts">
+<main>
+  <section class="ask">
+    <div class="wrap">
+      <div class="seg"><span><span data-i="home"></span>I need a tutor</span><span class="on"><span data-i="cap"></span>I want to teach</span></div>
+      <h1 class="q">What can you teach, and where?</h1>
+      <div class="qbox"><div class="in"><span data-i="search"></span><span class="tok"><span data-i="book"></span>Physics</span> <i>near</i> <span class="tok"><span data-i="pin"></span>Uttara</span></div><button type="button">Search</button></div>
+      <p class="sugg"><span><span data-i="pin"></span> Areas with open posts:</span><a href="#">Dhanmondi</a><a href="#">Uttara</a><a href="#">Gulshan</a><a href="#">Bashundhara</a><a href="#">Mohammadpur</a><a href="#"><span data-i="laptop"></span>Online</a></p>
+    </div>
+  </section>
+  <section class="res">
+    <div class="wrap">
+      <div class="kept"><span><b>7 open</b> · 3 matched recently</span><span>Tutors keep <b>100%</b> of their pay. Most tuition media take 40–70% of the first month.</span></div>
+      <div class="filters"><span class="lab"><span data-i="filter"></span></span><span class="on">Newest</span><span>Highest pay</span><span>Class ▾</span><span>Curriculum ▾</span><span>Pay Tk 6,000+ ▾</span><span>Show matched</span></div>
+      <div class="two">
+        <div class="tickets" data-cards="FL-0150:open FL-0146 FL-0144"></div>
+        <div class="tickets"><div class="tickets" data-cards="FL-0149 FL-0148 FL-0143 FL-0141"></div><p class="matchline"><span data-i="target"></span> Parents: don’t want to sort through replies? <a href="e-match.html">Let a FreeLink matcher do it.</a></p><div class="tickets" data-cards="FL-0147"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Hear about new posts first. It’s free, and you keep every taka.</h2>
+      <p class="sentence">I can teach <u><span data-i="book"></span>Physics, Maths</u> to <u><span data-i="school"></span>HSC ▾</u> students in <u><span data-i="pin"></span>Uttara, Mirpur</u>. Text me on <u class="empty"><span data-i="phone"></span>your number</u>.</p>
+      <div class="go"><a class="btn" href="e-join-tutor.html">Become a tutor</a><small>Or just tap “I’m interested” on any post. No account needed.</small></div>
+    </div>
+  </section>
+</main>
+<script src="mock-cards.js"></script>
+<script src="e-shell.js"></script>
+<script src="e-icons.js"></script>
+</body>
+</html>

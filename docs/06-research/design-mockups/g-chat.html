@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup G: The conversation (experimental)</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* card look for this page: same card structure, styled to match (see mock.css .ticket) */
+:root{--c-body:system-ui,'Segoe UI',sans-serif;--c-head:system-ui,'Segoe UI',sans-serif;--c-bg:#fff;--c-border:1px solid var(--card-line);--c-bar:1px;--c-bar-color:var(--card-line);--c-radius:14px;--c-chip-radius:999px;--c-pill-radius:999px;--c-btn-radius:999px;--c-rule:1px solid #EEF1F5}
+/* G. THE CONVERSATION (experimental): Bangladesh runs on chat. The home page is a conversation
+   you steer by tapping answers; posts appear inside it as real cards. Desktop adds the live board. */
+body{font-family:system-ui,'Segoe UI',sans-serif;background:#F4F6F9}
+.bar{background:#fff;border-bottom:1px solid var(--card-line);position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid var(--card-line);display:grid;place-items:center;overflow:hidden;flex:none}
+.av .fl-logo{--h:15px}
+.bar .t b{display:block;font-size:1rem}
+.bar .t small{color:var(--ink-soft);font-size:.82rem}
+.bar .t small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1F9D55;margin-right:5px}
+.bar .r{margin-left:auto;display:flex;gap:14px;font-size:.9rem;align-items:center}
+.bar .r a{text-decoration:none;color:var(--brand);font-weight:600}
+.bar .r .hide{display:none}
+@media (min-width:900px){.bar .r .hide{display:inline}}
+.layout{display:grid;gap:28px;padding-top:20px;padding-bottom:120px}
+.layout > *{min-width:0}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 380px}}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:640px;min-width:0}
+.day{align-self:center;font-size:.78rem;color:var(--ink-faint);background:#fff;border-radius:999px;padding:3px 10px;margin:4px 0}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:1rem;line-height:1.45}
+.them{align-self:flex-start;background:#fff;border:1px solid var(--card-line);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:.72rem;opacity:.7;margin-top:3px;text-align:right}
+.msg b.big{font-size:1.5rem;display:block}
+.cardmsg{align-self:flex-start;width:min(100%,460px)}
+.replies{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-end;justify-content:flex-end}
+.replies span{border:1.5px solid var(--brand);color:var(--brand);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.92rem}
+.replies span.btnlike{background:var(--brand);color:#fff}
+.side h2{font-size:.85rem;font-weight:700;color:var(--ink-soft);margin-bottom:10px;display:flex;justify-content:space-between}
+.side{display:none}
+@media (min-width:1000px){.side{display:block;position:sticky;top:84px;align-self:start}}
+.composer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--card-line)}
+.composer .wrap{display:flex;gap:10px;align-items:center;min-height:68px}
+.composer .in{flex:1;border:1.5px solid #C5CDD8;border-radius:999px;padding:11px 16px;color:var(--ink-faint);font-size:.95rem}
+.composer .send{width:46px;height:46px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.composer .send svg{width:20px;height:20px;fill:#fff}
+</style>
+</head>
+<body>
+<div class="mock-flag">Mockup G · The conversation (experimental) · not the live site · <a href="index.html">all directions</a></div>
+<header class="bar">
+  <div class="wrap">
+    <span class="av"><span class="fl-logo" role="img" aria-label="FreeLink Tuition"></span></span>
+    <div class="t"><b>FreeLink Tuition</b><small><i></i>Students in Dhaka · usually reply in minutes</small></div>
+    <div class="r"><a class="hide" href="#">All posts</a><a class="hide" href="#">Businesses</a><a href="#"><img class="wa-ico" src="../../../assets/img/brand/whatsapp.svg" alt="">WhatsApp</a></div>
+  </div>
+</header>
+<main class="wrap layout">
+  <div class="chat" aria-label="Example conversation">
+    <span class="day">Today</span>
+    <div class="msg them">Hi! We match families with student tutors across Bangladesh. Tutors keep their whole salary; we take nothing from it. Who are you looking for?</div>
+    <div class="replies"><span>I’m a parent</span><span>I want to teach</span><span>I run a business</span></div>
+    <div class="msg me">I need a maths tutor for my son. Class 9, English Medium, we’re in Shahjadpur.<small>10:42</small></div>
+    <div class="msg them">Here’s a post just like that from this morning. Tutors nearby are already applying:</div>
+    <div class="cardmsg tickets" data-cards="FL-0149:open"></div>
+    <div class="msg them">Post yours the same way. It’s free, and a person checks it before it goes up.</div>
+    <div class="msg me">Is there any fee?<small>10:43</small></div>
+    <div class="msg them">Not for posting, and never for the tutor. If you’d like us to phone the tutors and send you three checked names within 24 hours, that’s <b class="big">Tk 300, once.</b></div>
+    <div class="replies"><span class="btnlike">Post my tuition</span><span>Tell me about Match</span><span>See all posts</span></div>
+  </div>
+  <aside class="side" aria-label="Open posts">
+    <h2><span>Open right now</span><span>7 posts</span></h2>
+    <div class="tickets" data-cards="FL-0150 FL-0148 FL-0146 FL-0143"></div>
+  </aside>
+</main>
+<div class="composer"><div class="wrap"><div class="in">Type a question, or tap an answer</div><span class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></span></div></div>
+<script src="mock-cards.js"></script>
+</body>
+</html>
