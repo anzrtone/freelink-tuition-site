@@ -6,6 +6,7 @@ Newest first. One line per change that users or the team would notice. Headings:
 
 ## 2026-12-14
 
+- **Chat bubble** (owner): a round Messenger button, bottom-right on every public page (including the parents' page; not on login or admin). Tapping it opens a small card with Chat on Messenger, Chat on Instagram and Call. It opens the apps themselves: Meta switched off its on-website chat plugin in May 2024, and nothing from Meta is loaded on the page. Built into `site-footer.js`.
 - **Tutor form is a standard form** (owner): labelled boxes in three groups (About you; What and where you teach; Your studies) instead of the fill-in-the-blanks sentence. Curriculum is now a dropdown with Other. Same fields sent to Supabase and the Sheet.
 - **Studio and Headhunting briefs are standard forms** (owner), no fill-in-the-blanks. "Send on Messenger" opens Messenger with the brief already typed (`m.me/freelinktuition?text=…`), no copy and paste; "Message on Instagram" just opens the chat (Instagram links can't carry a message). Copy-and-paste stays only on the parents' page.
 - **Fixed:** step descriptions on Headhunting and Studio broke onto three lines around figures like the fee; they read as one sentence again.

@@ -26,8 +26,40 @@ class SiteFooter extends HTMLElement {
     <p class="foot-lang" translate="no"><a href="?lang=bn" lang="bn" data-set-lang="bn">বাংলা</a> · <a href="?lang=en" lang="en" data-set-lang="en">English</a></p>
     <p class="fine">© 2026 FreeLink Tuition · Dhaka, Bangladesh · By students, for students.</p>
   </div>
-</footer>`;
+</footer>${TEAM_PAGE ? '' : chatBubble()}`;
+    if (!TEAM_PAGE) wireChatBubble(this.querySelector('.chat-fab'));
   }
+}
+
+// Floating Messenger bubble, bottom-right (owner 2026-12-14). Meta switched off its on-site chat plugin
+// in May 2024, so this opens a small card whose buttons open Messenger / Instagram / the phone app.
+// Nothing from Meta is loaded on the page. Not shown on the team's pages (login, admin).
+const TEAM_PAGE = /^\/(admin|login)(\/|$)/.test(location.pathname);
+function chatBubble() {
+  return `
+<div class="chat-fab">
+  <div class="chat-card" id="chatCard" role="dialog" aria-label="Message FreeLink" hidden>
+    <div class="head"><span class="av"><img src="/assets/img/freelink-logo.png" alt="" width="38" height="38"><i aria-hidden="true"></i></span><span><b>FreeLink Tuition</b><small>Usually replies the same day</small></span></div>
+    <p class="hi">Hi! Looking for a tutor, or want to teach? Message us and a person will reply.</p>
+    <a class="btn btn-msg" href="${MESSENGER_URL}" target="_blank" rel="noopener">${icon('msg')}Chat on Messenger</a>
+    <a class="btn btn-ig" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener">${icon('ig')}Chat on Instagram</a>
+    <a class="call" href="tel:${PHONE_INTL}">${icon('phone')}Or call ${PHONE_LOCAL}</a>
+  </div>
+  <button class="chat-btn" type="button" aria-expanded="false" aria-controls="chatCard" aria-label="Message us">${icon('msg')}<i class="on" aria-hidden="true"></i><span class="x" aria-hidden="true">×</span></button>
+</div>`;
+}
+function wireChatBubble(fab) {
+  const btn = fab.querySelector('.chat-btn');
+  const card = fab.querySelector('.chat-card');
+  const set = (open) => {
+    card.hidden = !open;
+    fab.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) card.querySelector('a')?.focus();
+  };
+  btn.addEventListener('click', () => set(card.hidden));
+  document.addEventListener('click', (e) => { if (!card.hidden && !fab.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus(); } });
 }
 customElements.define('site-footer', SiteFooter);
 
