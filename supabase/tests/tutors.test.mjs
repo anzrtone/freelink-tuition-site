@@ -61,8 +61,10 @@ await t('...the record keeps the first details', 'super', `select name, area, ti
   noErr(r => r[0].name === 'Nafisa Rahman' && r[0].area === 'Mirpur 10' && r[0].times_registered === 2 && r[0].n === 1 && r[0].ln === 'Impostor'));
 await t('name required', 'anon', `select register_tutor($1)`, isErr(/name is required/), reg({ phone: '01912345678' }));
 await t('bad phone refused', 'anon', `select register_tutor($1)`, isErr(/phone number is not valid/), reg({ name: 'X', phone: '12345' }));
-await t('odd gender ignored, not an error', 'anon', `select register_tutor($1) as r`, val('r', 'new'), reg({ name: 'Rafi', phone: '01712345678', gender: 'robot' }));
-await t('long text is cut, not an error', 'anon', `select register_tutor($1) as r`, val('r', 'new'), reg({ name: 'L'.repeat(200), phone: '01612345678', notes: 'n'.repeat(5000) }));
+await t('gender required (0800)', 'anon', `select register_tutor($1)`, isErr(/gender is required/), reg({ name: 'Rafi', phone: '01712345678' }));
+await t('odd gender refused (0800)', 'anon', `select register_tutor($1)`, isErr(/gender is required/), reg({ name: 'Rafi', phone: '01712345678', gender: 'robot' }));
+await t('male accepted', 'anon', `select register_tutor($1) as r`, val('r', 'new'), reg({ name: 'Rafi', phone: '01712345678', gender: 'Male' }));
+await t('long text is cut, not an error', 'anon', `select register_tutor($1) as r`, val('r', 'new'), reg({ name: 'L'.repeat(200), phone: '01612345678', gender: 'Female', notes: 'n'.repeat(5000) }));
 await t('...cut to the limits', 'super', `select char_length(name) a, char_length(notes) b from tutors where phone='01612345678'`, noErr(r => r[0].a === 80 && r[0].b === 600));
 
 console.log('\nVisitors and non-admins cannot read or change tutors');
@@ -92,7 +94,7 @@ await t('admin_stats', 'admin', `select admin_stats() as s`, noErr(r => r[0].s.t
 
 console.log('\nFlood brake');
 await t('(300 sign-ups this hour)', 'super', `insert into tutors (name, phone) select 'T', '0171' || lpad(g::text, 7, '0') from generate_series(1, 298) g`, noErr());
-await t('301st in an hour refused', 'anon', `select register_tutor($1)`, isErr(/too many sign-ups/), reg({ name: 'Late', phone: '01999999999' }));
+await t('301st in an hour refused', 'anon', `select register_tutor($1)`, isErr(/too many sign-ups/), reg({ name: 'Late', phone: '01999999999', gender: 'Male' }));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) { console.log('Failures:\n - ' + failures.join('\n - ')); process.exit(1); }

@@ -15,14 +15,7 @@
 .tu > span:not(.fee){grid-column:1 / -1;font-size:.9rem;color:var(--ink-soft)}
 .tu .res2{color:var(--ok-ink) !important;font-weight:600;display:flex;align-items:center;gap:6px}
 
-/* prices by class (Match) */
-.prices{display:grid;gap:12px;margin-top:18px}
-@media (min-width:760px){.prices{grid-template-columns:repeat(3,1fr)}}
-.prices div{border-top:2px solid var(--ink);padding-top:10px}
-.prices b{display:block;font-size:2rem;letter-spacing:-.02em}
-.prices span{display:flex;align-items:center;gap:6px;font-weight:700}
-.prices span .i{color:var(--brand)}
-.prices small{color:var(--ink-soft)}
+/* prices by class (Match): moved to components.css (home shows them too) */
 
 /* reel slot (Studio) */
 .reel{aspect-ratio:9/16;max-width:260px;width:100%;justify-self:center;border-radius:12px;background:repeating-linear-gradient(135deg,#F4F6F9 0 12px,#E6EAF0 12px 24px);display:grid;place-items:center;text-align:center;padding:24px;font-size:.9rem;color:var(--ink-faint);font-weight:600}

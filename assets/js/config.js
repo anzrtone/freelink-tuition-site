@@ -34,10 +34,10 @@ export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-
 // No WhatsApp for now. Neither link can carry a ready-made message reliably, so the site copies
 // the message first and then opens the app (lib/social.js).
 export const MESSENGER_URL = 'https://m.me/freelinktuition';
-export const INSTAGRAM_DM_URL = 'https://ig.me/m/freelinktuition';
+export const INSTAGRAM_DM_URL = 'https://ig.me/m/freelinkt';
 export const FACEBOOK_URL = 'https://www.facebook.com/freelinktuition';
 export const FACEBOOK_GROUP_URL = 'https://www.facebook.com/groups/580300287838586';
-export const INSTAGRAM_URL = 'https://www.instagram.com/freelinktuition/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/freelinkt/';
 export const PHONE_LOCAL = '01963774455';
 export const PHONE_INTL = '+8801963774455';
 export const EMAIL = 'freelinktuitions@gmail.com';

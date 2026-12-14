@@ -39,4 +39,14 @@ The founder changed direction on 2026-12-13:
 - **Database (migration `20261213000700_tutor_registry.sql`, staging only):** as planned, with one change for safety: a second registration with the same phone **does not overwrite** the record (anyone can type someone else's number); it is kept in `later` (newest 5) and counted in `times_registered`. A double click within 10 minutes changes nothing. Flood brake: 300 new registrations an hour for the whole site. No rollback block (it deletes the board on purpose). Tests: `supabase/tests/tutors.test.mjs` (39); the old chain's tests now run up to 0600.
 - **Admin:** Overview, Tutors (search, status and gender filters, detail with status and team notes, later sign-ups, delete with a reason, CSV of the filtered list), Team (make admin, suspend), Activity log. `/admin/post/` is now the "post card maker" (no board).
 
-Still open: the founder's answer on an opt-in "share my details with partners" box (not added); the Instagram auto-posting outside the website.
+## Changes after review (owner, 2026-12-14)
+
+- **No data sharing, and no opt-in box.** "We won't share data with anyone until foreseeable future." The tutor form has no "share my details with partners" box, and the privacy policy keeps "We do not sell your information".
+- **FreeLink Match is how FreeLink earns from tuition.** It stays on the parents' page (`/find-a-tutor/#match`) and is now also a section on the home page (`/#match`, with an "Ask for Match on Messenger" button that opens Messenger with the request typed).
+- **Gender is required** on the tutor form, and `register_tutor()` refuses a sign-up without Male or Female (migration `20261214000800_tutor_gender_required.sql`, staging only). The column stays nullable for older rows.
+- **Instagram handle is `freelinkt`:** profile `instagram.com/freelinkt/`, messages `ig.me/m/freelinkt` (`config.js` and every page). The Facebook page stays `freelinktuition`.
+- **Same-phone sign-ups** kept aside rather than overwriting: confirmed.
+- **Studio and Headhunting** briefs are standard forms; "Send on Messenger" opens Messenger with the brief typed (`m.me/freelinktuition?text=…`, owner tested it works on a phone). Copy-and-paste stays only on the parents' page.
+- **Instagram auto-posting:** scrapped.
+
+Still open: nothing from this ADR. Live launch steps are in the launch plan.

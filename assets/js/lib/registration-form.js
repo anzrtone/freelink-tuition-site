@@ -105,8 +105,8 @@ function done(form, result) {
     ? L('Thanks! You’re registered.', 'ধন্যবাদ! আপনার রেজিস্ট্রেশন হয়ে গেছে।')
     : L('Thanks! We already had this number, and we’ve noted your new details.', 'ধন্যবাদ! এই নম্বরটি আগে থেকেই আছে, নতুন তথ্যগুলো আমরা রেখে দিয়েছি।');
   msg.innerHTML = `<p><b></b></p><p>${L(
-    'We’ll get in touch when a tuition fits you. New tuitions are posted every day on our <a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener">Instagram</a>. To apply for one, message us its Tuition ID.',
-    'আপনার জন্য মানানসই টিউশন এলে আমরা যোগাযোগ করব। প্রতিদিন নতুন টিউশন পোস্ট হয় আমাদের <a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook</a> ও <a href="https://www.instagram.com/freelinktuition/" target="_blank" rel="noopener">Instagram</a>-এ। আবেদন করতে টিউশন আইডিসহ আমাদের মেসেজ করুন।',
+    'We’ll get in touch when a tuition fits you. New tuitions are posted every day on our <a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/freelinkt/" target="_blank" rel="noopener">Instagram</a>. To apply for one, message us its Tuition ID.',
+    'আপনার জন্য মানানসই টিউশন এলে আমরা যোগাযোগ করব। প্রতিদিন নতুন টিউশন পোস্ট হয় আমাদের <a href="https://www.facebook.com/freelinktuition" target="_blank" rel="noopener">Facebook</a> ও <a href="https://www.instagram.com/freelinkt/" target="_blank" rel="noopener">Instagram</a>-এ। আবেদন করতে টিউশন আইডিসহ আমাদের মেসেজ করুন।',
   )}</p>`;
   msg.querySelector('b').textContent = head;
   form.parentNode.insertBefore(msg, form.nextSibling);

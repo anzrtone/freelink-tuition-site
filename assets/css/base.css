@@ -1,6 +1,6 @@
 /* Reset, element defaults, layout helpers, and the "search first" page language (ADR-0014). */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}   /* #match etc. clear the sticky header */
 body{
   font-family:var(--font-body);color:var(--ink);background:var(--paper);
   line-height:1.5;-webkit-font-smoothing:antialiased;

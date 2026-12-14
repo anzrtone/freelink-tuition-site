@@ -72,6 +72,7 @@ export async function registerTutor(d) {
   const name = cut(d.name, 80);
   if (!name) fail('name is required');
   if (!/^01[3-9]\d{8}$/.test(phone)) fail('phone number is not valid');
+  if (!['Male', 'Female'].includes(d.gender)) fail('gender is required');   // 0800
   const f = {
     name, gender: ['Male', 'Female'].includes(d.gender) ? d.gender : null, area: cut(d.area, 80), curriculum: cut(d.curriculum, 60),
     subjects: cut(d.subjects, 300), school: cut(d.school, 120), college: cut(d.college, 120), university: cut(d.university, 120),

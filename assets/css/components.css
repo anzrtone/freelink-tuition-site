@@ -89,6 +89,15 @@ main p a:not(.btn):hover,main li a:not(.btn):hover{color:var(--brand-hover)}
 .btn-msg .i{color:#fff}
 .btn-ig .i{color:#E1306C}
 
+/* FreeLink Match prices by class (home and /find-a-tutor/) */
+.prices{display:grid;gap:12px;margin-top:18px}
+@media (min-width:760px){.prices{grid-template-columns:repeat(3,1fr)}}
+.prices div{border-top:2px solid var(--ink);padding-top:10px}
+.prices b{display:block;font-size:2rem;letter-spacing:-.02em}
+.prices span{display:flex;align-items:center;gap:6px;font-weight:700}
+.prices span .i{color:var(--brand)}
+.prices small{color:var(--ink-soft)}
+
 /* Floating chat bubble (site-footer.js): bottom-right on every public page. Opens a small card with
    Messenger, Instagram and Call; each opens the app itself (Meta's on-site chat plugin was switched off in 2024). */
 .chat-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
